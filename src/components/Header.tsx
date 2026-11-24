@@ -27,6 +27,7 @@ export function Header() {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [logoError, setLogoError] = useState(false);
   const isHome = pathname === '/';
 
   useEffect(() => {
@@ -56,12 +57,13 @@ export function Header() {
           className="font-editorial text-lg tracking-[0.26em] text-[#F3ECE0] transition-colors hover:text-[#B8975A] whitespace-nowrap shrink-0 lg:text-[1.35rem]"
           aria-label="Lebbeyk Turizm Ana Sayfa"
         >
-          {BRAND_ASSETS.officialLogoSvgUrl ? (
+          {BRAND_ASSETS.officialLogoSvgUrl && !logoError ? (
             <img
               src={BRAND_ASSETS.officialLogoSvgUrl}
               alt="Lebbeyk Turizm"
               referrerPolicy="no-referrer"
-              className="h-7 w-auto object-contain lg:h-8"
+              onError={() => setLogoError(true)}
+              className="h-12 w-auto max-w-[130px] object-contain sm:h-14 lg:h-[66px] lg:max-w-[160px]"
             />
           ) : (
             'LEBBEYK TURİZM'
