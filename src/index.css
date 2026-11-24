@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0A09;
+  --color-espresso: #1C1410;
+  --color-ivory: #F3ECE0;
+  --color-gold: #B8975A;
+  --color-sandstone: #D7C5A5;
+  --color-madinah: #16231C;
+  --color-madinah-light: #E9EFEA;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --obsidian: #0B0A09;
+  --espresso: #1C1410;
+  --ivory: #F3ECE0;
+  --gold: #B8975A;
+  --sandstone: #D7C5A5;
+}
+
+html {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-feature-settings: "kern" 1, "liga" 1;
+  letter-spacing: 0.01em;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.display-monumental {
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 6.4vw, 6.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.display-chapter {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+.micro-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine architectural hairline divider */
+.hairline-gold {
+  border-color: rgba(184, 151, 90, 0.24);
+}
+
+.hairline-ivory {
+  border-color: rgba(243, 236, 224, 0.12);
+}
+
+.hairline-dark {
+  border-color: rgba(28, 20, 16, 0.14);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #B8975A;
+  outline-offset: 3px;
+}
+
+/* Subtle architectural grid background (non-obtrusive) */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(215, 197, 165, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(215, 197, 165, 0.035) 1px, transparent 1px);
+  background-size: 112px 112px;
+}
+
+/* Editorial clip-path image reveal */
+@keyframes editorialMaskIn {
+  from {
+    opacity: 0.35;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.editorial-image-enter {
+  animation: editorialMaskIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

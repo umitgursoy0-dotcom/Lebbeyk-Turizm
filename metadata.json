@@ -1,0 +1,6 @@
+{
+  "name": "Lebbeyk Turizm — Dijital Umre Deneyimi",
+  "description": "Bir niyetle başlayan yolculuk. Mekke ve Medine 3D mimari keşfi, umre programları, rehberlik ve ön rezervasyon platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
