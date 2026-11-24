@@ -94,8 +94,8 @@ export function MakkahToMadinahTransition() {
         )
         .fromTo(
           horizonMarkerRef.current,
-          { xPercent: -50 },
-          { xPercent: 50, duration: 0.78, ease: 'none' },
+          { left: '0%', xPercent: -50 },
+          { left: '100%', xPercent: -50, duration: 0.78, ease: 'none' },
           0.19,
         )
         .fromTo(
@@ -248,7 +248,7 @@ export function MakkahToMadinahTransition() {
           <div
             ref={horizonMarkerRef}
             aria-hidden="true"
-            className="relative -mt-[5px] ml-[50%] h-[9px] w-[9px] rounded-full border border-[#B8975A] bg-[#B8975A]/20"
+            className="absolute top-[-4px] left-0 h-[9px] w-[9px] rounded-full border border-[#B8975A] bg-[#B8975A]/20"
           />
         </div>
 
