@@ -134,6 +134,7 @@ export function MakkahToMadinahTransition() {
             <img
               src={BRAND_ASSETS.makkahEditorialPhotoUrl}
               alt=""
+              onError={(event) => { event.currentTarget.style.display = 'none'; }}
               loading="lazy"
               className="h-full w-full object-cover opacity-80"
             />
@@ -261,7 +262,7 @@ export function MakkahToMadinahTransition() {
             <div ref={progressRef} className="h-full origin-left scale-x-0 bg-[#B8975A]" />
           </div>
           <span className="font-mono text-[10px] uppercase tracking-[0.17em] text-[#B8975A]">
-            KAYDIRARAK KEŞFET
+            TEMSİLÎ GÖRSEL · KAYDIRARAK KEŞFET
           </span>
         </div>
       </div>
