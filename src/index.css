@@ -353,6 +353,19 @@ button:disabled { cursor: not-allowed; }
   :root { --lbk-radius-panel: 18px; --lbk-radius-card: 22px; }
 }
 
+/* Hide the OS pointer only after the canvas controller has initialized.
+   Preserve native I-beam, form affordances, embedded canvases and text editing. */
+@media (hover: hover) and (pointer: fine) {
+  html.lbk-custom-cursor, html.lbk-custom-cursor body,
+  html.lbk-custom-cursor body * { cursor: none !important; }
+  html.lbk-custom-cursor :is(input,textarea,[contenteditable]:not([contenteditable="false"])) {
+    cursor: text !important;
+  }
+  html.lbk-custom-cursor :is(select,iframe,canvas:not(.lbk-sand-cursor),[data-native-cursor]),
+  html.lbk-custom-cursor [data-native-cursor] * {
+    cursor: auto !important;
+  }
+}
 /* Interactive sand cursor only on fine-pointer devices, behind overlays and
    above ordinary content. Native cursor and keyboard focus remain intact. */
 .lbk-sand-cursor {
