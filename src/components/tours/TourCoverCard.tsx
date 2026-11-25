@@ -21,6 +21,7 @@ export function TourCoverCard({ item, index, today }: { item: SourceFlight; inde
             alt={coverIndex % 2 === 0 ? 'Mekke tur kapak görseli' : 'Medine tur kapak görseli'}
             className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.025]"
           />
+          <span className="absolute right-3 top-3 rounded-full bg-[#FFFCF6]/90 px-2.5 py-1 font-mono text-[10px] text-[#71543B]">{String(index + 1).padStart(2, '0')}</span>
           <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#FFFCF6]/95 px-3 py-1.5 text-[10px] font-semibold tracking-[.08em] text-[#5A422B] shadow-sm">
             {item.days} GÜN · {item.nights} GECE
           </span>
