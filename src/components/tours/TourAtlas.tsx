@@ -6,7 +6,7 @@ import { BRAND_ASSETS } from '../../data/brandAssets';
 import { TourCoverCard } from './TourCoverCard';
 
 function getMonth(iso: string) { return iso.slice(0, 7); }
-function norm(v: string) { return v.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }
+function norm(v: string) { return v.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function sourceAirport(route: string) { return route.split('-')[0]; }
 const MONTHS = [...new Set(SOURCE_FLIGHTS.map((x) => getMonth(x.departureDate)))];
 const DURATIONS = [...new Set(SOURCE_FLIGHTS.map((x) => x.days))].sort((a,b)=>a-b);
