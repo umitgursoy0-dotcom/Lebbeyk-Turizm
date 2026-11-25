@@ -22,7 +22,7 @@ export function GuideHubPage() {
         description="İhram, mikat, tavaf, sa’y, Medine ziyaret adabı ve sağlık hazırlığı üzerine kapsamlı Türkçe umre rehberi."
       />
       <EditorialMasthead
-        index="03 / 20"
+        index="03"
         eyebrow="UMRE REHBERİ · İLİM VE HAZIRLIK"
         title="Bilgiyle başlayan huzur."
         description="İhramdan tavafa, yolculuk hazırlığından Medine ziyaret adabına uzanan rehberlik arşivi. Her bilgi özenle, kaynağıyla ve anlaşılır bir dille aktarılmalı."
