@@ -355,6 +355,21 @@ button:disabled { cursor: not-allowed; }
 
 /* Atmospheric sand remains non-interactive and above flat section backgrounds.
    It is visually subtle by design and never introduces page reflow. */
+/* Sand haze is painted into the beige surface itself, so it stays behind
+   text/cards (not as a visual overlay on interactive elements). */
+.lbk-sand-field {
+  background-image:
+    radial-gradient(ellipse 56% 43% at 12% 28%, rgba(190,150,94,.18) 0%, rgba(190,150,94,0) 76%),
+    radial-gradient(ellipse 48% 55% at 90% 77%, rgba(207,170,110,.16) 0%, rgba(207,170,110,0) 78%),
+    radial-gradient(ellipse 38% 42% at 51% 48%, rgba(255,251,239,.45) 0%, rgba(255,251,239,0) 83%);
+  background-repeat: no-repeat;
+  background-size: 115% 118%, 122% 125%, 110% 112%;
+  animation: lbk-sand-haze-drift 35s ease-in-out infinite alternate;
+}
+@keyframes lbk-sand-haze-drift {
+  from { background-position: 0% 0%, 100% 100%, 55% 42%; }
+  to { background-position: 12% 9%, 89% 86%, 45% 56%; }
+}
 .lbk-sand-atmosphere {
   position: fixed;
   inset: 0;
@@ -362,14 +377,15 @@ button:disabled { cursor: not-allowed; }
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  opacity: .66;
+  opacity: .85;
   contain: strict;
 }
 @media (max-width: 760px) {
-  .lbk-sand-atmosphere { opacity: .44; }
+  .lbk-sand-atmosphere { opacity: .70; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lbk-sand-atmosphere { opacity: .30; }
+  .lbk-sand-atmosphere { opacity: .55; }
+  .lbk-sand-field { animation: none; }
 }
 
 /* Small details that make the design language feel crafted. */
