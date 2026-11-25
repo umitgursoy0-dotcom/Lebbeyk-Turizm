@@ -32,7 +32,7 @@ export function HotelPropertyDetailPage() {
   return (
     <>
       <PageMeta title={hotel.name + ' — Konaklama'} description={hotel.summary} />
-      <section className="bg-[#F6F0E5] pb-20 pt-36 text-[#241A13] lg:pb-28 lg:pt-44">
+      <section className="lbk-sand-field bg-[#F6F0E5] pb-20 pt-36 text-[#241A13] lg:pb-28 lg:pt-44">
         <div className="lbk-container">
           <Link to="/otellerimiz" className="inline-flex items-center gap-3 text-sm font-medium text-[#77542D]">
             <ArrowLeft className="h-4 w-4"/> Otellerimiz
