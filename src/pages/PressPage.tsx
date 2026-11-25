@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Newspaper } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { publishedPress } from '../data/trustContent';
+import { USER_SUBMITTED_PRESS_LINKS } from '../data/pressArchiveLinks';
+import { SiteMedia, mediaPath } from '../components/media/SiteMedia';
+import { BRAND_ASSETS } from '../data/brandAssets';
 
 const mentions = publishedPress();
 
@@ -13,6 +16,9 @@ export function PressPage() {
         description="Lebbeyk Turizm hakkında kaynağı doğrulanmış haber, röportaj ve yayınların editoryal arşivi."
       />
       <section className="relative isolate overflow-hidden bg-[#F6F0E5] text-[#241A13]">
+        <SiteMedia src={mediaPath('press-atmosphere.webp')}
+          fallback={BRAND_ASSETS.madinahEditorialPhotoUrl}
+          alt="" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[70%] object-cover opacity-30" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-[60%] opacity-70"
@@ -32,8 +38,7 @@ export function PressPage() {
               Basında <span className="italic text-[#866137]">Biz.</span>
             </h1>
             <p className="mt-9 max-w-[670px] text-base leading-[1.9] text-[#514133] sm:text-lg">
-              Hikâyemizi bizim dışımızdan aktaran bağımsız kaynakların,
-              haberlerin ve söyleşilerin izini taşıyan editoryal bir arşiv.
+              Lebbeyk Turizm'in yer aldığı doğrulanmış haberler, advertorial yayınlar ve paylaştığınız medya bağlantılarından oluşan şeffaf bir yayın arşivi.
             </p>
           </div>
           <div className="hidden items-end justify-end lg:col-span-3 lg:flex">
@@ -108,6 +113,33 @@ export function PressPage() {
               ))}
             </div>
           )}
+          <section aria-labelledby="user-submitted-press" className="mt-24 border-t border-[#7B6347]/25 pt-14">
+            <p className="font-mono text-xs tracking-[.12em] text-[#8F6432]">MEDYA YAYIN DİZİNİ</p>
+            <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
+              <h3 id="user-submitted-press" className="font-editorial text-[clamp(2.8rem,4.7vw,5.7rem)] leading-[1.04] lg:col-span-7">
+                Basında yer alan <span className="italic text-[#8B6338]">diğer bağlantılar.</span>
+              </h3>
+              <p className="max-w-[510px] text-sm leading-[1.85] text-[#6F5B47] lg:col-span-5">
+                Aşağıdaki adresler Lebbeyk tarafından iletilen 6. Uluslararası Elmas Ödülleri haber bağlantılarıdır.
+                Bütün bağlantıların erişilebilirliği ve içerikleri ayrı ayrı doğrulanmış değildir;
+                aynı törenin yeniden yayımlanan haberleri bağımsız ödüller olarak sunulmaz.
+              </p>
+            </div>
+            <div className="mt-12 grid gap-x-10 md:grid-cols-2">
+              {USER_SUBMITTED_PRESS_LINKS.map(([publisher,href], index) => (
+                <a href={href} key={href} target="_blank" rel="noopener noreferrer"
+                  className="group flex items-center gap-5 border-b border-[#7B6347]/24 py-5 text-[#38271D] transition-colors hover:text-[#99642E]">
+                  <span className="w-8 shrink-0 font-mono text-[11px] text-[#AB8962]">{String(index+3).padStart(2,'0')}</span>
+                  <span className="flex-1">
+                    <span className="block text-sm font-semibold">{publisher}</span>
+                    <span className="mt-1 block text-xs text-[#816C57]">Elmas Ödülleri haberi · Kaynak bağlantısı</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true"/>
+                </a>
+              ))}
+            </div>
+          </section>
+
           <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
             <p className="max-w-[650px] text-sm leading-[1.8] text-[#756453]">
               Kaynak, yayın tarihi ve kullanım izinleri teyit edilen içerikler bu arşive eklenir.
