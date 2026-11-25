@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-rea
 import { COMPANY_CONFIG } from '../data/companyConfig';
 import { contactEnquirySchema, type SubmissionConfirmation } from '../lib/validation';
 import { PageMeta } from '../components/PageMeta';
+import { EditorialMasthead } from '../components/design/EditorialMasthead';
 
 export function ContactPage() {
   const [formData, setFormData] = useState({
@@ -68,24 +69,19 @@ export function ContactPage() {
         description="Lebbeyk Turizm danışmanlık ve iletişim kanalları. Doğrulanmış sunucu tabanlı iletişim formu ile sorularınızı iletin."
       />
 
-      <section className="border-b border-[#D7C5A5]/15 bg-[#0E0B09] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
-          <p className="text-xs tracking-[0.2em] text-[#B8975A]">İLETİŞİM · DANIŞMANLIK MASASI</p>
-          <h1 className="mt-3 font-editorial text-4xl text-[#F3ECE0] sm:text-5xl lg:text-6xl">
-            Her Sorunuzda Sakin ve Açık Bilgilendirme.
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D7C5A5]/82 sm:text-base">
-            Bireysel veya aile umresi, özel grup planlaması ya da hazırlık süreciyle ilgili tüm
-            sorularınızı aşağıdaki doğrulanmış form aracılığıyla iletebilirsiniz.
-          </p>
-        </div>
-      </section>
+      <EditorialMasthead
+        index="09 / 20"
+        eyebrow="İLETİŞİM · LEBBEYK DANIŞMANLIK MASASI"
+        title="Konuşarak başlayalım."
+        description="Bireysel veya aile umresi, özel grup planlaması ya da hazırlık süreciyle ilgili tüm sorularınızı aşağıdaki doğrulanmış form aracılığıyla iletebilirsiniz."
+        photo="madinah"
+      />
 
       <section className="bg-[#0B0A09] py-14 lg:py-20">
         <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-12 px-6 lg:grid-cols-12 lg:px-10">
           {/* Left: Verified Contact Channel Information */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="border border-[#D7C5A5]/15 bg-[#120E0B] p-7 space-y-6">
+            <div className="border-t border-[#D7C5A5]/20 bg-[#15100D]/35 p-7 space-y-6">
               <h2 className="font-editorial text-3xl text-[#F3ECE0]">Kurumsal Kanallar</h2>
 
               <div className="space-y-5 text-sm">
@@ -165,7 +161,7 @@ export function ContactPage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="border border-[#D7C5A5]/15 bg-[#120E0B] p-7 sm:p-10 space-y-6"
+                className="lbk-field border-t border-[#D7C5A5]/20 bg-[#15100D]/45 p-7 sm:p-10 space-y-6"
               >
                 <h2 className="font-editorial text-3xl text-[#F3ECE0]">Danışmanlık Mesajı Gönderin</h2>
 
