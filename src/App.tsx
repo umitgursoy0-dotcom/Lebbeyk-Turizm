@@ -3,6 +3,7 @@ import { ComparisonProvider } from './context/ComparisonContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ProgramsPage } from './pages/ProgramsPage';
+import { FlightJourneyDetailPage } from './pages/FlightJourneyDetailPage';
 import { ProgramDetailPage } from './pages/ProgramDetailPage';
 import { CalendarPage } from './pages/CalendarPage';
 import { MakkahMadinahPage } from './pages/MakkahMadinahPage';
@@ -65,6 +66,7 @@ export default function App() {
             <Route path="/umre-programlari" element={<ProgramsPage />} />
             {/* 03 Program Detayı */}
             <Route path="/umre-programlari/:slug" element={<ProgramDetailPage />} />
+            <Route path="/ucus-programlari/:id" element={<FlightJourneyDetailPage />} />
             {/* 04 Umre Takvimi */}
             <Route path="/umre-takvimi" element={<CalendarPage />} />
             {/* 05 Mekke & Medine */}
