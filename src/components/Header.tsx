@@ -88,7 +88,7 @@ export function Header() {
               <span className="font-editorial text-2xl text-[#D9BA81]">Lebbeyk Turizm</span>
             )}
             <span
-              className="hidden border-l border-[#B8975A]/35 pl-4 font-mono text-[9px] leading-[1.8] tracking-[0.16em] text-[#D7C5A5]/55 2xl:block"
+              className="hidden border-l border-[#B8975A]/35 pl-4 font-mono text-[11px] leading-[1.8] tracking-[0.16em] text-[#D7C5A5]/55 2xl:block"
               aria-hidden="true"
             >
               KUTSAL TOPRAKLARA
@@ -113,7 +113,7 @@ export function Header() {
           <div className="flex shrink-0 items-center gap-5">
             <Link
               to="/on-rezervasyon"
-              className="group hidden items-center gap-3.5 border-b border-[#B8975A]/70 pb-2 pt-2 font-mono text-[10px] uppercase tracking-[.12em] text-[#E0C58E] transition-colors hover:border-[#F6F0E5] hover:text-[#F6F0E5] sm:inline-flex"
+              className="group hidden items-center gap-3.5 border-b border-[#B8975A]/70 pb-2 pt-2 font-mono text-[12px] uppercase tracking-[.07em] text-[#E0C58E] transition-colors hover:border-[#F6F0E5] hover:text-[#F6F0E5] sm:inline-flex"
             >
               Ön Rezervasyon
               <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -157,7 +157,7 @@ export function Header() {
                 >
                   <span className="flex items-baseline gap-4">
                     <span className="lbk-number">0{index + 1}</span>
-                    <span className="font-editorial text-[clamp(2.2rem,7.4vw,4.8rem)] leading-[.99] tracking-[-.05em] transition-colors group-hover:text-[#E0C58E]">
+                    <span className="font-editorial text-[clamp(2.2rem,7.4vw,4.8rem)] leading-[1.05] tracking-[-.024em] transition-colors group-hover:text-[#E0C58E]">
                       {item.label}
                     </span>
                   </span>
