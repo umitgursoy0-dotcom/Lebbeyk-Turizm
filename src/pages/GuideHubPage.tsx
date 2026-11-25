@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ClipboardCheck } from 'lucide-react';
 import { GUIDE_ARTICLES } from '../data/editorialContent';
 import { PageMeta } from '../components/PageMeta';
 import { ArchitecturalPlate } from '../components/ArchitecturalPlate';
@@ -29,6 +29,9 @@ export function GuideHubPage() {
         photo="madinah"
         tone="light"
       >
+        <Link to="/yolculuk-merkezi" className="lbk-action">
+          Kişisel Yolculuk Merkezi <ClipboardCheck className="h-4 w-4" />
+        </Link>
         <Link to="/ziyaret-noktalari" className="lbk-action lbk-action--text">
           Ziyaret Noktaları <ArrowUpRight className="h-4 w-4" />
         </Link>
