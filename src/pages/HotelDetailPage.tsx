@@ -50,7 +50,7 @@ export function HotelDetailPage() {
           <p className="mt-9 max-w-[730px] text-lg leading-[1.85] text-[#574537]">
             {standard.summary}
           </p>
-          <div className="mt-14 grid gap-8 border-t border-[#8B7252]/25 pt-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="lbk-glass lbk-glass--ivory mt-14 grid gap-8 p-7 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <p className="font-mono text-xs text-[#77542D]">ŞEHİR</p>
               <p className="mt-3 font-editorial text-3xl">{standard.city}</p>
