@@ -48,6 +48,7 @@ jobs:
           npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=2000 http://127.0.0.1:4173/ucus-programlari/LBK-2026-27-041 /tmp/lebbeyk-atelier/tour-detail-desktop.png
           npx playwright screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=2000 http://127.0.0.1:4173/umre-programlari /tmp/lebbeyk-atelier/tours-mobile.png
           node scripts/e2e-tours-atlas.mjs
+          node scripts/e2e-social-dock.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

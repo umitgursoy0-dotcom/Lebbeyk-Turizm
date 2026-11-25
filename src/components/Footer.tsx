@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Youtube } from 'lucide-react';
+import { LEBBEYK_SOCIAL_LINKS, type LebbeykSocialPlatform } from '../data/socialLinks';
 import { COMPANY_CONFIG } from '../data/companyConfig';
 import { BRAND_ASSETS } from '../data/brandAssets';
 
@@ -42,6 +43,8 @@ const FOOTER_COLUMNS = [
     ],
   },
 ];
+
+const SOCIAL_ICONS = { instagram: Instagram, facebook: Facebook, youtube: Youtube } satisfies Record<LebbeykSocialPlatform, typeof Instagram>;
 
 export function Footer() {
   return (
@@ -99,6 +102,27 @@ export function Footer() {
                   : 'TÜRSAB belge bilgisi doğrulama bekliyor'}
               </p>
             </div>
+            <nav aria-label="Lebbeyk sosyal medya bağlantıları" className="border-t border-[#D7C5A5]/16 pt-6">
+              <p className="mb-4 font-mono text-[11px] tracking-[.1em] text-[#D9BA81]">SOSYAL MEDYADA LEBBEYK</p>
+              <div className="flex items-center gap-2.5">
+                {LEBBEYK_SOCIAL_LINKS.map((link) => {
+                  const Icon = SOCIAL_ICONS[link.id];
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={link.label}
+                      aria-label={'Lebbeyk Turizm ' + link.label + ' hesabını yeni sekmede aç'}
+                      className="flex h-11 w-11 items-center justify-center border border-[#B8975A]/32 text-[#E7D9C6] transition-[background-color,color] duration-300 hover:bg-[#B8975A]/15 hover:text-[#F9E7C5]"
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={1.65} />
+                    </a>
+                  );
+                })}
+              </div>
+            </nav>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_COLUMNS.map((column) => (
