@@ -64,7 +64,7 @@ export function Header() {
   }, [mobileOpen]);
 
   const backgroundClass = mobileOpen || scrolled || !isHome
-    ? 'border-b border-[#B8975A]/16 bg-[#0D0A08]/94 backdrop-blur-2xl'
+    ? 'lbk-glass--header'
     : 'border-b border-transparent bg-gradient-to-b from-[#080706]/82 via-[#080706]/36 to-transparent';
 
   return (
@@ -116,7 +116,7 @@ export function Header() {
                   >
                     {item.label}
                   </NavLink>
-                  <div className="invisible absolute left-[-24px] top-full z-[70] min-w-[220px] translate-y-2 border-t border-[#B8975A]/60 bg-[#18110C]/98 px-6 py-5 opacity-0 shadow-2xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <div className="lbk-glass lbk-glass--obsidian invisible absolute left-[-24px] top-full z-[70] min-w-[220px] translate-y-2 px-6 py-5 opacity-0 transition-[opacity,transform,visibility] duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                     {[
                       { to: '/hakkimizda', label: 'Hakkımızda' },
                       { to: '/basinda-biz', label: 'Basında Biz' },
@@ -172,7 +172,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="lebbeyk-navigation-panel"
-          className="fixed inset-0 z-40 overflow-y-auto bg-[#0D0A08] text-[#F6F0E5] xl:hidden"
+          className="lbk-glass--obsidian fixed inset-0 z-40 overflow-y-auto text-[#F6F0E5] xl:hidden"
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-35"
