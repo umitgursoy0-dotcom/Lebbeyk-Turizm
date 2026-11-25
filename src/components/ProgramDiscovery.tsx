@@ -27,9 +27,9 @@ export function ProgramDiscovery({ compact = false }: ProgramDiscoveryProps) {
   const resetFilters = () => setFilters(DEFAULT_PROGRAM_FILTERS);
 
   return (
-    <div className="space-y-10">
+    <div className="lbk-field space-y-12">
       {/* Functional Multi-Control Discovery Bar */}
-      <div className="border border-[#D7C5A5]/18 bg-[#120E0B] p-6 lg:p-8">
+      <div className="border-y border-[#D7C5A5]/18 bg-[#15100D]/55 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
         <div className="flex flex-col gap-4 border-b border-[#D7C5A5]/12 pb-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3 text-sm text-[#D7C5A5]">
             <SlidersHorizontal className="h-4 w-4 text-[#B8975A] shrink-0" />
@@ -278,7 +278,7 @@ export function ProgramDiscovery({ compact = false }: ProgramDiscoveryProps) {
             return (
               <article
                 key={program.id}
-                className="grid grid-cols-1 items-stretch border border-[#D7C5A5]/15 bg-[#110E0B] lg:grid-cols-12"
+                className="group grid grid-cols-1 items-stretch border-t border-[#D7C5A5]/20 bg-[#0B0A09] transition-colors duration-500 hover:bg-[#15100D] lg:grid-cols-12"
               >
                 {/* Asymmetric Editorial Plate */}
                 <div
@@ -289,6 +289,7 @@ export function ProgramDiscovery({ compact = false }: ProgramDiscoveryProps) {
                     verifiedImageUrl={program.verifiedImageUrl}
                     alt={program.title}
                     caption={`${program.durationDays} Gün · ${program.makkahNights} Gece Mekke / ${program.madinahNights} Gece Medine`}
+                    borderless
                     className="h-64 w-full lg:h-full"
                   />
                 </div>
@@ -344,7 +345,7 @@ export function ProgramDiscovery({ compact = false }: ProgramDiscoveryProps) {
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         to={`/umre-programlari/${program.slug}`}
-                        className="inline-flex items-center gap-2 bg-[#B8975A] px-5 py-2.5 text-xs font-medium tracking-[0.1em] text-[#0B0A09] transition-colors hover:bg-[#D7C5A5] whitespace-nowrap"
+                        className="lbk-action whitespace-nowrap"
                       >
                         <span>Program Detayını İncele</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -352,7 +353,7 @@ export function ProgramDiscovery({ compact = false }: ProgramDiscoveryProps) {
 
                       <Link
                         to={`/on-rezervasyon?program=${program.slug}&yolcu=${filters.travelerCount}`}
-                        className="inline-flex items-center border border-[#D7C5A5]/28 px-4 py-2.5 text-xs text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A] whitespace-nowrap"
+                        className="lbk-action lbk-action--text whitespace-nowrap"
                       >
                         Ön Talep Bırak
                       </Link>
