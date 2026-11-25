@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Calendar, Scale } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Scale } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { ProgramDiscovery } from '../components/ProgramDiscovery';
+import { EditorialMasthead } from '../components/design/EditorialMasthead';
 
 export function ProgramsPage() {
   return (
@@ -11,45 +12,34 @@ export function ProgramsPage() {
         description="Lebbeyk Turizm umre program kurgularını süre, dönem ve oda tercihlerinize göre filtreleyin, karşılaştırın ve ön talep oluşturun."
       />
 
-      <section className="border-b border-[#D7C5A5]/15 bg-[#0E0B09] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8 space-y-4">
-              <p className="text-xs tracking-[0.2em] text-[#B8975A]">
-                UMRE PROGRAMLARI · ŞEFFAF PLANLAMA
-              </p>
-              <h1 className="font-editorial text-4xl text-[#F3ECE0] sm:text-5xl lg:text-6xl">
-                İbadet Ritminize Uygun Umre Kurguları.
-              </h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#D7C5A5]/85 sm:text-base">
-                Her bir program kurgusu, Mekke ve Medine arasındaki dengeyi, dinlenme sürelerini ve
-                rehberlik akışını şeffaf biçimde incelemeniz için hazırlanmıştır. Kesin uçuş
-                tarihleri ve otel fiyatları yalnızca doğrulanmış sezon yayınıyla kesinleştirilir.
-              </p>
-            </div>
+      <EditorialMasthead
+        index="01"
+        eyebrow="YOLCULUK KOLEKSİYONU · UMRE PROGRAMLARI"
+        title="Her yolculuk bir niyetle başlar."
+        description="Kutsal topraklara uzanan farklı yolculuk ritimlerini keşfedin. Programların süre, konaklama ve rehberlik ayrıntılarını karşılaştırın; kesin tarih ve fiyatlar yalnızca doğrulandığında yayınlanır."
+        photo="makkah"
+      >
+        <Link to="/umre-takvimi" className="lbk-action">
+          Takvimi Keşfet <CalendarDays className="h-4 w-4" />
+        </Link>
+        <Link to="/program-karsilastir" className="lbk-action lbk-action--text">
+          Programları Karşılaştır <Scale className="h-4 w-4" />
+        </Link>
+      </EditorialMasthead>
 
-            <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
-              <Link
-                to="/umre-takvimi"
-                className="inline-flex items-center gap-2 border border-[#D7C5A5]/28 px-4 py-2.5 text-xs text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A] whitespace-nowrap"
-              >
-                <Calendar className="h-3.5 w-3.5" />
-                <span>Umre Takvimi</span>
-              </Link>
-              <Link
-                to="/program-karsilastir"
-                className="inline-flex items-center gap-2 border border-[#D7C5A5]/28 px-4 py-2.5 text-xs text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A] whitespace-nowrap"
-              >
-                <Scale className="h-3.5 w-3.5" />
-                <span>Karşılaştır</span>
-              </Link>
+      <section className="lbk-section bg-[#0B0A09]">
+        <div className="lbk-container">
+          <div data-motion-reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="lbk-overline">KİŞİSEL YOLCULUĞUNUZU ŞEKİLLENDİRİN</p>
+              <h2 className="lbk-section-title mt-4 max-w-[800px] text-[#F3ECE0]">
+                Size uygun <span className="italic text-[#D7C5A5]">ritmi bulun.</span>
+              </h2>
             </div>
+            <Link to="/on-rezervasyon" className="lbk-action lbk-action--text">
+              Birebir Danışmanlık <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-[#0B0A09] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
           <ProgramDiscovery />
         </div>
       </section>

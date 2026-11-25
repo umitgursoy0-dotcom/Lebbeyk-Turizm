@@ -11,10 +11,8 @@ interface ComparisonContextValue {
 const ComparisonContext = createContext<ComparisonContextValue | null>(null);
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([
-    '7-gunluk-huzur-umresi-kurgusu',
-    '10-gunluk-mekke-medine-dengeli-kurgu',
-  ]);
+  // The comparison tray is an explicit user action, never a prefilled demo state.
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
 
   const value = useMemo<ComparisonContextValue>(
     () => ({

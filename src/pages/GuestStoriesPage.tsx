@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Film, FileText, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Film, FileText } from 'lucide-react';
 import { GUEST_STORIES } from '../data/editorialContent';
 import { PageMeta } from '../components/PageMeta';
+import { EditorialMasthead } from '../components/design/EditorialMasthead';
 
 export function GuestStoriesPage() {
   const [format, setFormat] = useState<'all' | 'video-roportaj' | 'yazili-deneyim'>('all');
-
-  const stories =
-    format === 'all' ? GUEST_STORIES : GUEST_STORIES.filter((s) => s.format === format);
+  const stories = format === 'all'
+    ? GUEST_STORIES
+    : GUEST_STORIES.filter((story) => story.format === format);
 
   return (
     <>
@@ -16,25 +17,22 @@ export function GuestStoriesPage() {
         title="Misafir Deneyimleri"
         description="Lebbeyk Turizm gerçek misafir video röportajları ve doğrulanmış deneyim arşivi yayın ilkeleri."
       />
+      <EditorialMasthead
+        index="06"
+        eyebrow="MİSAFİR DENEYİMLERİ · BELGESEL ARŞİV"
+        title="Bir yolculuk. Binlerce his."
+        description="Bu bölümde hiçbir zaman kurgusal yorum veya stok portre kullanılmaz. Gerçek misafirlerimizin yazılı ve görüntülü izinleriyle kaydedilen röportajlar yayına hazırlandıkça arşivde yer alır."
+        photo="madinah"
+      />
 
-      <section className="border-b border-[#D7C5A5]/15 bg-[#0E0B09] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs tracking-[0.2em] text-[#B8975A]">
-                MİSAFİR DENEYİMLERİ · BELGESEL ARŞİV
-              </p>
-              <h1 className="font-editorial text-4xl text-[#F3ECE0] sm:text-5xl lg:text-6xl">
-                Yalnızca Gerçek Sesler ve Onaylı Tanıklıklar.
-              </h1>
-              <p className="text-sm leading-relaxed text-[#D7C5A5]/85 sm:text-base">
-                Bu bölümde hiçbir zaman kurgusal yorum veya stok portre kullanılmaz. Gerçek
-                misafirlerimizin yazılı ve görüntülü izinleriyle kaydedilen belgesel röportajları
-                yayına hazırlandıkça aşağıdaki arşivde yer alır.
-              </p>
+      <section className="lbk-section bg-[#0B0A09]">
+        <div className="lbk-container">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-9">
+            <div>
+              <p className="lbk-overline">KAYITLAR · YOLCULUK TANIKLIKLARI</p>
+              <h2 className="lbk-section-title mt-4">Gerçek <span className="italic text-[#D9BA81]">sesler.</span></h2>
             </div>
-
-            <div role="tablist" aria-label="Medya formatı" className="flex border border-[#D7C5A5]/20 bg-[#120E0B] p-1 self-start">
+            <div role="tablist" aria-label="Medya formatı" className="lbk-filter-rail">
               {[
                 { key: 'all' as const, label: 'Tümü' },
                 { key: 'video-roportaj' as const, label: 'Video Röportajlar' },
@@ -46,65 +44,58 @@ export function GuestStoriesPage() {
                   role="tab"
                   aria-selected={format === tab.key}
                   onClick={() => setFormat(tab.key)}
-                  className={`px-4 py-2 text-xs transition-colors whitespace-nowrap ${
-                    format === tab.key
-                      ? 'bg-[#B8975A] font-medium text-[#0B0A09]'
-                      : 'text-[#D7C5A5]/80 hover:text-[#F3ECE0]'
-                  }`}
+                  className="lbk-filter-tab"
                 >
                   {tab.label}
                 </button>
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="bg-[#0B0A09] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1380px] space-y-8 px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {stories.map((story) => (
+          <div className="border-t border-[#D7C5A5]/20">
+            {stories.map((story, index) => (
               <article
                 key={story.id}
-                className="flex flex-col justify-between border border-[#D7C5A5]/15 bg-[#120E0B] p-8 space-y-6"
+                data-motion-reveal
+                className="lbk-editorial-row grid gap-7 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs text-[#B8975A]">
-                    {story.format === 'video-roportaj' ? (
-                      <Film className="h-4 w-4" />
-                    ) : (
-                      <FileText className="h-4 w-4" />
-                    )}
-                    <span>{story.guestNameLabel}</span>
-                  </div>
-                  <h2 className="font-editorial text-3xl text-[#F3ECE0]">{story.title}</h2>
-                  <p className="text-sm leading-relaxed text-[#D7C5A5]/82">{story.summary}</p>
+                <div className="flex items-center gap-4 lg:col-span-2 lg:flex-col lg:items-start">
+                  <span className="lbk-number">{String(index + 1).padStart(2, '0')}</span>
+                  {story.format === 'video-roportaj'
+                    ? <Film className="h-5 w-5 text-[#B8975A]/65" />
+                    : <FileText className="h-5 w-5 text-[#B8975A]/65" />}
                 </div>
-
-                <div className="border-t border-[#D7C5A5]/12 pt-4 text-xs text-[#D7C5A5]/60">
-                  {story.journeyContext}
-                  {story.videoDurationSlot ? ` · ${story.videoDurationSlot}` : ''}
+                <div className="lg:col-span-6">
+                  <p className="lbk-overline">{story.guestNameLabel}</p>
+                  <h3 className="mt-4 font-editorial text-[clamp(2.7rem,4.6vw,5.8rem)] leading-[.99]">
+                    {story.title}
+                  </h3>
+                  <p className="mt-5 max-w-[580px] text-sm leading-[1.9] text-[#D7C5A5]/72">
+                    {story.summary}
+                  </p>
+                </div>
+                <div className="flex items-end lg:col-span-4">
+                  <p className="border-l border-[#B8975A]/38 pl-6 font-mono text-[11px] leading-[1.9] tracking-[.025em] text-[#D7C5A5]/65">
+                    {story.journeyContext}
+                    {story.videoDurationSlot ? ' · ' + story.videoDurationSlot : ''}
+                  </p>
                 </div>
               </article>
             ))}
           </div>
 
-          <div className="border border-[#D7C5A5]/15 bg-[#120E0B] p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-editorial text-2xl text-[#F3ECE0]">
-                Lebbeyk Turizm ile Yolculuğunuzu Paylaşmak İster misiniz?
+          <div className="mt-24 flex flex-col items-start justify-between gap-8 bg-[#17120E] px-8 py-12 sm:px-12 lg:flex-row lg:items-end lg:py-16">
+            <div className="max-w-[730px]">
+              <p className="lbk-overline">YOLCULUĞUNUZU PAYLAŞIN</p>
+              <h2 className="mt-5 font-editorial text-[clamp(2.45rem,4vw,5.3rem)]">
+                Anlatacak bir <span className="italic text-[#D9BA81]">hikâyeniz mi var?</span>
               </h2>
-              <p className="mt-1 text-sm text-[#D7C5A5]/78">
-                Daha önce bizimle umreye gitmiş misafirlerimiz geri bildirimlerini iletişim formu
-                üzerinden iletebilirler.
+              <p className="mt-5 text-sm leading-[1.9] text-[#D7C5A5]/72">
+                Daha önce bizimle umreye gitmiş misafirlerimiz geri bildirimlerini iletişim formu üzerinden iletebilir.
               </p>
             </div>
-            <Link
-              to="/iletisim"
-              className="inline-flex items-center gap-2 border border-[#B8975A] px-5 py-2.5 text-xs font-medium text-[#B8975A] hover:bg-[#B8975A] hover:text-[#0B0A09] whitespace-nowrap"
-            >
-              <span>Deneyimini İlet</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+            <Link to="/iletisim" className="lbk-action shrink-0">
+              Deneyiminizi İletin <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

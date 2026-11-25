@@ -1,0 +1,48 @@
+name: Lebbeyk Atelier visual smoke
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - '.github/workflows/atelier-visual-smoke.yml'
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install app
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Install visual test tooling
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Capture browser screenshots
+        shell: bash
+        run: |
+          set -e
+          mkdir -p /tmp/lebbeyk-atelier
+          npm run preview -- --host 127.0.0.1 > /tmp/lebbeyk-preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/umre-programlari /tmp/lebbeyk-atelier/programs-desktop.png
+          npx playwright screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=1800 http://127.0.0.1:4173/umre-programlari /tmp/lebbeyk-atelier/programs-mobile.png
+          npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/hakkimizda /tmp/lebbeyk-atelier/about-desktop.png
+          npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/ /tmp/lebbeyk-atelier/home-desktop.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lebbeyk-atelier-preview
+          path: /tmp/lebbeyk-atelier/*.png
+          if-no-files-found: warn
