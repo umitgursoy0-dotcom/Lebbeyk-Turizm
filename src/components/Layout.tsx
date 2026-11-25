@@ -4,6 +4,7 @@ import { Scale, X } from 'lucide-react';
 import { Header } from './Header';
 import { MotionDirector } from './motion/MotionDirector';
 import { SandAtmosphere } from './motion/SandAtmosphere';
+import { SandCursor } from './motion/SandCursor';
 import { SocialDock } from './SocialDock';
 import { Footer } from './Footer';
 import { useComparison } from '../context/ComparisonContext';
@@ -31,6 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <MotionDirector />
       <SandAtmosphere />
+      <SandCursor />
       <Header />
       <SocialDock />
 
