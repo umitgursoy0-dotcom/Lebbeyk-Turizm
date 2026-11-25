@@ -27,6 +27,7 @@ export function GuideHubPage() {
         title="Bilgiyle başlayan huzur."
         description="İhramdan tavafa, yolculuk hazırlığından Medine ziyaret adabına uzanan rehberlik arşivi. Her bilgi özenle, kaynağıyla ve anlaşılır bir dille aktarılmalı."
         photo="madinah"
+        tone="light"
       >
         <Link to="/ziyaret-noktalari" className="lbk-action lbk-action--text">
           Ziyaret Noktaları <ArrowUpRight className="h-4 w-4" />
