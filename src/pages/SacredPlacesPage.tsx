@@ -23,6 +23,7 @@ export function SacredPlacesPage() {
         title="Mekânların hafızası."
         description="Her durakta doğrulanmış tarihî gerçekler ile kaynak atfı gerektiren siyer rivayetleri açık biçimde ayrıştırılarak sunulur."
         photo="makkah"
+        tone="light"
       >
         <Link to="/mekke-medine" className="lbk-action lbk-action--text">
           Mekke & Medine'yi Keşfet <ArrowUpRight className="h-4 w-4" />
