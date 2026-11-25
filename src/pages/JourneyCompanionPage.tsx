@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BookOpen, Check, CircleHelp, Download, MapPin, Plane, Printer, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, Plane, Printer, Search } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { GUIDE_ARTICLES } from '../data/editorialContent';
 import { SACRED_PLACES } from '../data/sacredPlaces';
@@ -34,6 +34,7 @@ type Tab=typeof tabs[number][0];
 const pretty=(iso:string)=>new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'}).format(new Date(iso+'T12:00:00'));
 export function JourneyCompanionPage(){
  const [tab,setTab]=useState<Tab>(()=>{const p=new URLSearchParams(window.location.search).get('bolum');return tabs.some(t=>t[0]===p)?p as Tab:'hazirlik';});
+ useEffect(()=>{const onHistory=()=>{const v=new URLSearchParams(window.location.search).get('bolum');if(tabs.some(t=>t[0]===v))setTab(v as Tab);};window.addEventListener('popstate',onHistory);return()=>window.removeEventListener('popstate',onHistory);},[]);
  const [saved,setSaved]=useState<Saved>(initial);
  const [ready,setReady]=useState(false);
  const [query,setQuery]=useState('');
