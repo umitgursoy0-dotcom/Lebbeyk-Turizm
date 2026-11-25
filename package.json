@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/lib/programFilters.test.ts src/data/trustContent.test.ts"
+    "test": "tsx --test src/lib/programFilters.test.ts src/data/trustContent.test.ts src/data/lebbeykTourInventory.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
