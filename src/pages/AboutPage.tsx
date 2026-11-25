@@ -43,6 +43,7 @@ export function AboutPage() {
         title="Bir yolculuktan daha fazlası."
         description="Lebbeyk Turizm, umre yolculuğunu sıradan bir seyahat paketi olmaktan çıkarıp hazırlığıyla, bilgisiyle, mimari duyarlılığıyla ve insani özeniyle bütüncül bir deneyime dönüştürme gayesiyle şekillenmiştir."
         photo="madinah"
+        tone="light"
       >
         <Link to="/on-rezervasyon" className="lbk-action">
           Birlikte Yola Çıkalım <ArrowUpRight className="h-4 w-4" />
