@@ -84,7 +84,7 @@ export function PreReservationPage() {
       />
 
       <EditorialMasthead
-        index="08 / 20"
+        index="07"
         eyebrow="ÖN REZERVASYON · BAĞLAYICI OLMAYAN DANIŞMANLIK"
         title="Yolculuğunuz burada başlar."
         description="Bu form kesin satış veya ödeme taahhüdü oluşturmaz. Tercihleriniz sunucumuzda doğrulandıktan sonra güncel uçuş, otel ve tarife onayı için size dönüş yapılır."
