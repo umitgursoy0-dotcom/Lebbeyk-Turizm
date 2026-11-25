@@ -44,25 +44,25 @@ export function CinematicHero() {
         .fromTo(
           imageRef.current,
           { scale: 1.09, opacity: 0.52 },
-          { scale: 1, opacity: 1, duration: 2.2, ease: 'power2.out' },
+          { scale: 1, opacity: 1, duration: 1.85, ease: 'power2.out' },
         )
         .fromTo(
           '.lbk-hero-kicker',
           { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9 },
+          { y: 0, opacity: 1, duration: 0.72 },
           0.18,
         )
         .fromTo(
           '.lbk-hero-line',
           { yPercent: 110, opacity: 0.5 },
-          { yPercent: 0, opacity: 1, duration: 1.35, stagger: 0.15 },
-          0.3,
+          { yPercent: 0, opacity: 1, duration: 0.98, stagger: 0.12 },
+          0.2,
         )
         .fromTo(
           '.lbk-hero-sub',
           { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.0, stagger: 0.12 },
-          0.78,
+          { y: 0, opacity: 1, duration: 0.66, stagger: 0.1 },
+          0.55,
         );
 
       // A single scroll clock for the hero's image, typography, light and exit.
