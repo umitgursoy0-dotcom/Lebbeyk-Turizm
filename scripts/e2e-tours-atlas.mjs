@@ -12,9 +12,9 @@ try {
   await page.getByRole('heading',{name:/Her yolculuk bir niyet/i}).waitFor();
   assert.ok((await page.locator('body').innerText()).includes('43 kayıt'),'All 43 source records must be represented');
   await page.getByRole('checkbox',{name:/Geçmiş dönem uçuşlarını/i}).check();
-  assert.ok((await page.locator('body').innerText()).includes('43 eşleşen plan'),'All 43 should appear when past is enabled');
+  assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('43 eşleşen plan'),'All 43 should appear when past is enabled');
   await page.getByLabel('Dönem').selectOption('2027-01');
-  assert.ok((await page.locator('body').innerText()).includes('15 eşleşen plan'),'January must contain 15 distinct source departures');
+  assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('15 eşleşen plan'),'January must contain 15 distinct source departures');
   await page.getByLabel('Kalkış').selectOption('ESB');
   assert.equal(await page.locator('article').count(),2,'January ESB filter should return two records');
   await page.getByLabel('Kalkış').selectOption('all');
