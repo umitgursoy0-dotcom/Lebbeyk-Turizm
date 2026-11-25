@@ -46,7 +46,7 @@ export function SocialDock() {
     <>
       <aside
         aria-label="Lebbeyk sosyal medya hesapları"
-        className="fixed left-[11px] top-1/2 z-[35] hidden -translate-y-1/2 flex-col items-center gap-2 border border-[#B8975A]/30 bg-[#1A120D]/93 px-2.5 py-4 shadow-[0_12px_40px_rgba(0,0,0,.18)] backdrop-blur-xl lg:flex"
+        className="fixed left-[4px] top-1/2 z-[35] hidden -translate-y-1/2 flex-col items-center gap-1.5 border border-[#B8975A]/30 bg-[#1A120D]/93 px-0.5 py-3 shadow-[0_12px_40px_rgba(0,0,0,.18)] backdrop-blur-xl lg:flex"
       >
         <span
           className="mb-2 select-none font-mono text-[10px] tracking-[.18em] text-[#D9BA81]"
@@ -65,7 +65,7 @@ export function SocialDock() {
               rel="noopener noreferrer"
               aria-label={'Lebbeyk Turizm ' + link.label + ' hesabını yeni sekmede aç'}
               title={link.label + ' · ' + link.handle}
-              className="group inline-flex h-10 w-10 items-center justify-center text-[#EAD9BB] transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#B8975A]/17 hover:text-[#F9E7C5] focus-visible:bg-[#B8975A]/20"
+              className="group inline-flex h-8 w-8 items-center justify-center text-[#EAD9BB] transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#B8975A]/17 hover:text-[#F9E7C5] focus-visible:bg-[#B8975A]/20"
             >
               <Icon className="h-[19px] w-[19px]" aria-hidden="true" strokeWidth={1.65} />
             </a>
