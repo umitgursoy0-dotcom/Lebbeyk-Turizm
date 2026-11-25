@@ -18,6 +18,7 @@ export function ProgramsPage() {
         title="Her yolculuk bir niyetle başlar."
         description="Kutsal topraklara uzanan farklı yolculuk ritimlerini keşfedin. Programların süre, konaklama ve rehberlik ayrıntılarını karşılaştırın; kesin tarih ve fiyatlar yalnızca doğrulandığında yayınlanır."
         photo="makkah"
+        tone="light"
       >
         <Link to="/umre-takvimi" className="lbk-action">
           Takvimi Keşfet <CalendarDays className="h-4 w-4" />
