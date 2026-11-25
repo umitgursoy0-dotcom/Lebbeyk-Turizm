@@ -70,7 +70,7 @@ export function ContactPage() {
       />
 
       <EditorialMasthead
-        index="09 / 20"
+        index="08"
         eyebrow="İLETİŞİM · LEBBEYK DANIŞMANLIK MASASI"
         title="Konuşarak başlayalım."
         description="Bireysel veya aile umresi, özel grup planlaması ya da hazırlık süreciyle ilgili tüm sorularınızı aşağıdaki doğrulanmış form aracılığıyla iletebilirsiniz."
