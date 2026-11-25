@@ -63,7 +63,7 @@ export function AccommodationPage() {
         </div>
       </section>
 
-      <section className="bg-[#F6F0E5] py-20 text-[#241A13] lg:py-28">
+      <section className="lbk-sand-field bg-[#F6F0E5] py-20 text-[#241A13] lg:py-28">
         <div className="lbk-container">
           <div className="flex flex-wrap items-end justify-between gap-9 border-b border-[#8B7252]/25 pb-9">
             <div>
