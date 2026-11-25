@@ -31,15 +31,15 @@ export function SandAtmosphere() {
       canvas.style.height = height + 'px';
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       // Bound both density and draw calls for mobile and battery life.
-      const count = Math.min(width < 720 ? 30 : 88, Math.ceil(width * height / 18000));
+      const count = Math.min(width < 720 ? 60 : 175, Math.ceil(width * height / (width < 720 ? 9500 : 9500)));
       grains = Array.from({ length: count }, (_, index) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: index % 9 === 0 ? 1.6 : 0.45 + Math.random() * 0.65,
-        speed: 0.012 + Math.random() * 0.037,
+        radius: index % 11 === 0 ? 1.85 : 0.55 + Math.random() * 0.8,
+        speed: 0.014 + Math.random() * 0.042,
         drift: (Math.random() - 0.5) * 0.035,
-        alpha: 0.12 + Math.random() * 0.22,
-        gold: index % 3 !== 0,
+        alpha: 0.27 + Math.random() * 0.29,
+        gold: index % 4 !== 0,
         phase: Math.random() * Math.PI * 2,
       }));
     };
@@ -55,11 +55,11 @@ export function SandAtmosphere() {
           if (grain.x > width + 4) grain.x = -4;
           grain.phase += delta * 0.00025;
         }
-        const shimmer = 0.78 + Math.sin(grain.phase) * 0.22;
+        const shimmer = 0.84 + Math.sin(grain.phase) * 0.16;
         context.beginPath();
         context.fillStyle = grain.gold
-          ? 'rgba(174,127,58,' + (grain.alpha * shimmer) + ')'
-          : 'rgba(104,77,48,' + (grain.alpha * shimmer * 0.7) + ')';
+          ? 'rgba(165,112,40,' + (grain.alpha * shimmer) + ')'
+          : 'rgba(103,71,40,' + (grain.alpha * shimmer * 0.84) + ')';
         context.arc(grain.x, grain.y, grain.radius, 0, Math.PI * 2);
         context.fill();
       }
