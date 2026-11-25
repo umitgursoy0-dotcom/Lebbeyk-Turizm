@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { COMPANY_CONFIG } from '../data/companyConfig';
+import { BRAND_ASSETS } from '../data/brandAssets';
 
 const FOOTER_COLUMNS = [
   {
-    title: 'Umre Yolculuğu',
+    title: 'Yolculuk',
     links: [
       { to: '/umre-programlari', label: 'Umre Programları' },
       { to: '/umre-takvimi', label: 'Umre Takvimi' },
@@ -12,16 +14,16 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: 'Kutsal Topraklar',
+    title: 'Mekân',
     links: [
       { to: '/mekke-medine', label: 'Mekke & Medine' },
       { to: '/ziyaret-noktalari', label: 'Ziyaret Noktaları' },
-      { to: '/konaklama', label: 'Konaklama Standartları' },
+      { to: '/konaklama', label: 'Konaklama' },
       { to: '/hizmetler', label: 'Hizmetlerimiz' },
     ],
   },
   {
-    title: 'Rehberlik & Kültür',
+    title: 'Rehberlik',
     links: [
       { to: '/umre-rehberi', label: 'Umre Rehberi' },
       { to: '/rehberlerimiz', label: 'Rehberlerimiz' },
@@ -41,62 +43,73 @@ const FOOTER_COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#D7C5A5]/15 bg-[#0B0A09] text-[#D7C5A5]">
-      <div className="mx-auto max-w-[1380px] px-6 py-16 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-5">
-            <Link
-              to="/"
-              className="inline-block font-editorial text-2xl tracking-[0.22em] text-[#F3ECE0]"
-            >
-              {COMPANY_CONFIG.brandName}
-            </Link>
-            <p className="font-editorial text-xl italic text-[#B8975A]">
-              {COMPANY_CONFIG.slogan}
-            </p>
-            <p className="max-w-sm text-sm leading-relaxed text-[#D7C5A5]/75">
-              Yalnızca umre yolculuğuna odaklanan, bilgiye, mimari hafızaya ve misafir vakarina
-              dayalı dijital rehberlik ve planlama platformu.
-            </p>
+    <footer className="relative isolate overflow-hidden border-t border-[#B8975A]/18 bg-[#080706] text-[#F6F0E5]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse 56% 80% at 85% 0%,rgba(184,151,90,.11),transparent 76%)',
+        }}
+      />
 
-            <div className="pt-2 space-y-1.5 text-xs text-[#D7C5A5]/65">
+      <div className="lbk-container pb-9 pt-20 lg:pt-28">
+        <div className="flex flex-col items-start justify-between gap-10 border-b border-[#D7C5A5]/18 pb-20 lg:flex-row lg:items-end">
+          <div>
+            <p className="lbk-overline">LEBBEYK TURİZM · BİR NİYETLE BAŞLAYAN YOLCULUK</p>
+            <h2 className="mt-5 max-w-[1080px] font-editorial text-[clamp(4.2rem,10vw,11.5rem)] leading-[0.81] tracking-[-.065em]">
+              Hep birlikte <span className="block italic text-[#D9BA81]">Lebbeyk diyelim.</span>
+            </h2>
+          </div>
+          <Link
+            to="/on-rezervasyon"
+            className="lbk-action shrink-0"
+          >
+            Bir Yolculuk Planlayın
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-14 border-b border-[#D7C5A5]/14 py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
+          <div className="space-y-5 lg:col-span-4">
+            <Link to="/" aria-label="Lebbeyk Turizm ana sayfa" className="inline-flex items-center">
+              {BRAND_ASSETS.officialLogoSvgUrl ? (
+                <img
+                  src={BRAND_ASSETS.officialLogoSvgUrl}
+                  alt="Lebbeyk Turizm"
+                  className="h-[86px] w-auto max-w-[180px] object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <span className="font-editorial text-3xl text-[#D9BA81]">Lebbeyk Turizm</span>
+              )}
+            </Link>
+            <p className="max-w-[355px] text-sm leading-[1.95] text-[#D7C5A5]/70">
+              Kutsal topraklara uzanan yolculuğu bilgi, vakar ve özenle ele alan
+              umre odaklı rehberlik deneyimi.
+            </p>
+            <div className="space-y-1.5 pt-4 text-xs leading-relaxed text-[#D7C5A5]/75">
+              <p>{COMPANY_CONFIG.phone ?? 'Telefon: Doğrulama bekleniyor'}</p>
+              <p>{COMPANY_CONFIG.email ?? 'E-posta: Doğrulama bekleniyor'}</p>
               <p>
-                Telefon:{' '}
-                <span className="text-[#F3ECE0]/85">
-                  {COMPANY_CONFIG.phone ?? 'Doğrulanmış telefon numarası yapılandırılacak'}
-                </span>
-              </p>
-              <p>
-                E-posta:{' '}
-                <span className="text-[#F3ECE0]/85">
-                  {COMPANY_CONFIG.email ?? 'Doğrulanmış e-posta adresi yapılandırılacak'}
-                </span>
-              </p>
-              <p>
-                TÜRSAB Belge No:{' '}
-                <span className="text-[#F3ECE0]/85">
-                  {COMPANY_CONFIG.tursabBelgeNo ?? 'Doğrulama sonrası yayınlanacak'}
-                </span>
+                {COMPANY_CONFIG.tursabBelgeNo
+                  ? 'TÜRSAB Belge No: ' + COMPANY_CONFIG.tursabBelgeNo
+                  : 'TÜRSAB belge bilgisi doğrulama bekliyor'}
               </p>
             </div>
           </div>
-
-          {/* 4 Directory Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
-            {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title}>
-                <h2 className="font-sans text-xs font-medium tracking-[0.14em] text-[#B8975A]">
-                  {col.title}
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  {col.links.map((link) => (
-                    <li key={link.to}>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 lg:col-span-8">
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title} className="space-y-6">
+                <h3 className="lbk-overline !text-[10px]">{column.title}</h3>
+                <ul className="space-y-4">
+                  {column.links.map((item) => (
+                    <li key={item.to}>
                       <Link
-                        to={link.to}
-                        className="text-[#D7C5A5]/80 transition-colors hover:text-[#F3ECE0]"
+                        to={item.to}
+                        className="text-[13px] leading-relaxed text-[#F3ECE0]/66 transition-colors duration-300 hover:text-[#E0C58E]"
                       >
-                        {link.label}
+                        {item.label}
                       </Link>
                     </li>
                   ))}
@@ -106,10 +119,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-[#D7C5A5]/12 pt-8 text-xs text-[#D7C5A5]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Lebbeyk Turizm. Tüm hakları saklıdır.</p>
-          <p>
-            Dijital 3D sahneler yalnızca hazırlık ve eğitim amaçlıdır; ibadet yerine geçmez.
+        <div className="flex flex-col gap-4 pt-8 font-mono text-[10px] leading-[1.7] tracking-[.07em] text-[#D7C5A5]/45 sm:flex-row sm:items-start sm:justify-between">
+          <p>© {new Date().getFullYear()} LEBBEYK TURİZM · TÜM HAKLARI SAKLIDIR.</p>
+          <p className="max-w-[475px] sm:text-right">
+            3D mimari sahneler eğitim ve keşif amaçlı temsillerdir; ibadet yerine geçmez.
           </p>
         </div>
       </div>
