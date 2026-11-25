@@ -14,7 +14,7 @@ export function EditorialProgramCollection() {
     .slice(0, 4);
 
   return (
-    <section id="bolum-yolculuk" className="relative bg-[#F6F0E5] py-20 text-[#342719] lg:py-32">
+    <section id="bolum-yolculuk" className="lbk-sand-field relative bg-[#F6F0E5] py-20 text-[#342719] lg:py-32">
       <div className="lbk-container">
         <div className="mb-10 flex flex-col justify-between gap-7 lg:mb-14 lg:flex-row lg:items-end">
           <div>
