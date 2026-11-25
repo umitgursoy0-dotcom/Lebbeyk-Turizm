@@ -543,7 +543,7 @@ export function ArchitecturalExplorer3D({
               type="button"
               onClick={() => setInfoOpen((prev) => !prev)}
               aria-expanded={infoOpen}
-              className={`inline-flex items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.08em] transition-colors whitespace-nowrap ${
+              className={`lbk-glass--compact inline-flex items-center gap-2 border px-3.5 py-2 text-xs tracking-[0.08em] transition-colors whitespace-nowrap ${
                 isLightScene
                   ? 'border-[#1C1410]/25 bg-[#F5F1E9]/92 text-[#1C1410] hover:border-[#1E543B]'
                   : 'border-[#D7C5A5]/25 bg-[#120F0C]/90 text-[#F3ECE0] hover:border-[#B8975A]'
@@ -557,7 +557,7 @@ export function ArchitecturalExplorer3D({
               type="button"
               onClick={() => resetCameraRef.current?.()}
               aria-label="Kamerayı sıfırla"
-              className={`inline-flex items-center gap-1.5 border px-3 py-2 text-xs tracking-[0.06em] transition-colors whitespace-nowrap ${
+              className={`lbk-glass--compact inline-flex items-center gap-1.5 border px-3 py-2 text-xs tracking-[0.06em] transition-colors whitespace-nowrap ${
                 isLightScene
                   ? 'border-[#1C1410]/25 bg-[#F5F1E9]/92 text-[#1C1410] hover:border-[#1E543B]'
                   : 'border-[#D7C5A5]/25 bg-[#120F0C]/90 text-[#F3ECE0] hover:border-[#B8975A]'
@@ -587,7 +587,7 @@ export function ArchitecturalExplorer3D({
         {infoOpen && (
           <aside
             aria-label={`${activeViewpoint.title} tarihî ve mimari bilgi`}
-            className={`absolute right-6 top-44 z-30 max-h-[calc(100%-15rem)] w-[min(360px,calc(100vw-3rem))] overflow-y-auto border p-6 shadow-2xl lg:right-12 lg:top-44 ${
+            className={`lbk-glass lbk-glass--plate ${isLightScene ? "lbk-glass--ivory" : "lbk-glass--obsidian"} absolute right-6 top-44 z-30 max-h-[calc(100%-15rem)] w-[min(360px,calc(100vw-3rem))] overflow-y-auto border p-6 shadow-2xl lg:right-12 lg:top-44 ${
               isLightScene
                 ? 'border-[#1C1410]/18 bg-[#F6F1E7]/96 text-[#1C1410]'
                 : 'border-[#D7C5A5]/20 bg-[#110D0A]/96 text-[#F3ECE0]'
@@ -917,7 +917,7 @@ export function ArchitecturalExplorer3D({
             <div
               role="tablist"
               aria-label={`${config.title} bakış açıları`}
-              className={`pointer-events-auto flex max-w-[min(940px,94vw)] flex-wrap items-center justify-center gap-1.5 border p-2 shadow-xl ${
+              className={`lbk-glass lbk-glass--plate ${isLightScene ? "lbk-glass--ivory" : "lbk-glass--obsidian"} pointer-events-auto flex max-w-[min(940px,94vw)] flex-wrap items-center justify-center gap-1.5 border p-2 shadow-xl ${
                 isLightScene
                   ? 'border-[#1C1410]/18 bg-[#F5F1E9]/98'
                   : 'border-[#D7C5A5]/20 bg-[#120F0D]/96'
