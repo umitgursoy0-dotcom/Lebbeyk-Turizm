@@ -33,7 +33,7 @@ try {
   const button=mobile.getByRole('button',{name:'Lebbeyk sosyal medya bağlantılarını aç'});
   await button.waitFor({state:'visible'});
   await button.click();
-  assert.equal(await mobile.getByRole('navigation',{name:'Lebbeyk sosyal medya bağlantıları'}).locator('a').count(),3);
+  assert.equal(await mobile.locator('#lebbeyk-mobile-socials a').count(),3,'Only the three mobile panel links should be counted, not the footer links');
   assert.equal(await mobile.getByRole('button',{name:'Sosyal medya bağlantılarını kapat'}).getAttribute('aria-expanded'),'true');
   const horizontal=await mobile.evaluate(()=>({
     viewport:window.innerWidth,
