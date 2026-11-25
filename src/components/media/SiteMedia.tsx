@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BRAND_ASSETS } from '../../data/brandAssets';
 
 export const MEDIA_PATH = '/assets/lebbeyk/media/';
@@ -15,12 +15,11 @@ export function SiteMedia({
 }: {
   src: string; fallback?: string; alt: string; className?: string; loading?: 'lazy'|'eager'
 }) {
-  const [current, setCurrent] = useState(src);
   const [failed, setFailed] = useState(false);
-  if (current !== src && !failed) return <SiteMedia src={src} fallback={fallback} alt={alt} className={className} loading={loading} />;
+  useEffect(() => { setFailed(false); }, [src]);
   return (
     <img
-      src={failed ? fallback : current}
+      src={failed ? fallback : src}
       onError={() => { if (!failed) setFailed(true); }}
       alt={alt}
       className={className}
