@@ -1,0 +1,51 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, CalendarDays, CheckCircle2 } from 'lucide-react';
+import type { SourceFlight } from '../../data/lebbeykTourInventory';
+import { BRAND_ASSETS } from '../../data/brandAssets';
+import { SiteMedia, alternatingTourCover } from '../media/SiteMedia';
+
+const dateFormatter = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateLabel = (iso: string) => dateFormatter.format(new Date(iso + 'T12:00:00'));
+
+export function TourCoverCard({ item, index, today }: { item: SourceFlight; index: number; today: string }) {
+  const past = item.departureDate < today;
+  const coverIndex = Number(item.id.split('-').at(-1)) - 1;
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-[#B8975A]/20 bg-[#FFFCF6] shadow-[0_14px_40px_rgba(58,39,20,.06)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8975A]/45 hover:shadow-[0_22px_52px_rgba(58,39,20,.12)]">
+      <Link to={'/ucus-programlari/' + encodeURIComponent(item.id)} className="flex h-full flex-col" aria-label={dateLabel(item.departureDate) + ' tarihli ' + item.days + ' günlük tur detayları'}>
+        <div className="relative aspect-square w-full overflow-hidden bg-[#EDE2D2]">
+          {/* Artwork remains fully visible regardless of its original dimensions. */}
+          <SiteMedia
+            src={alternatingTourCover(coverIndex)}
+            fallback={coverIndex % 2 === 0 ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
+            alt={coverIndex % 2 === 0 ? 'Mekke tur kapak görseli' : 'Medine tur kapak görseli'}
+            className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.025]"
+          />
+          <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#FFFCF6]/95 px-3 py-1.5 text-[10px] font-semibold tracking-[.08em] text-[#5A422B] shadow-sm">
+            {item.days} GÜN · {item.nights} GECE
+          </span>
+        </div>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <span className="font-mono text-[10px] tracking-[.14em] text-[#936B3A]">
+            {coverIndex % 2 === 0 ? 'MEKKE' : 'MEDİNE'} / UMRE YOLCULUĞU
+          </span>
+          <h3 className="mt-2 font-editorial text-[clamp(1.6rem,2vw,2.2rem)] leading-[1.08] text-[#342719]">
+            {dateLabel(item.departureDate)}
+          </h3>
+          <p className="mt-3 text-xs leading-relaxed text-[#735D49]">
+            {item.departureRoute.replaceAll('-', ' → ')} · {item.carrier || 'Havayolu teyit edilecek'}
+          </p>
+          <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#9B7853]/20 pt-4 text-xs text-[#69513B]">
+            <span className="inline-flex items-center gap-1.5">
+              {past ? <CalendarDays className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5 text-[#94713E]" />}
+              {past ? 'Geçmiş dönem' : item.reviewFlags.length ? 'Detay teyidi gerekli' : 'Ön uçuş planı'}
+            </span>
+            <span className="inline-flex items-center gap-1 font-semibold text-[#6B4927]">
+              İncele <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
+        </div>
+      </Link>
+    </article>
+  );
+}
