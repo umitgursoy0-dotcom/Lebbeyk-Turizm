@@ -86,7 +86,7 @@ export function TourAtlas() {
           </div>
         </div>
 
-        <div className="lbk-panel lbk-light-panel relative px-5 py-6 sm:px-7 lg:px-10 lg:py-9">
+        <div className="lbk-glass lbk-glass--ivory relative px-5 py-6 sm:px-7 lg:px-10 lg:py-9">
           <div className="mb-6 flex items-center justify-between gap-5">
             <div className="flex items-center gap-3 text-[#72502F]">
               <SlidersHorizontal className="h-4 w-4" />
