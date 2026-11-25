@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, CalendarDays, CheckCircle2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { SOURCE_FLIGHTS, localTodayIso, type SourceFlight } from '../../data/lebbeykTourInventory';
 import { BRAND_ASSETS } from '../../data/brandAssets';
+import { SiteMedia, alternatingTourCover } from '../media/SiteMedia';
 
 const dateFormatter = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 function humanDate(iso: string) { return dateFormatter.format(new Date(iso + 'T12:00:00')); }
@@ -24,8 +25,16 @@ function JourneyRow({item, index, today}: {item: SourceFlight; index: number; to
         className="relative grid gap-4 px-3 py-7 transition-[padding] duration-500 ease-out hover:px-5 sm:px-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-9"
         aria-label={humanDate(item.departureDate) + ' çıkışlı ' + item.days + ' günlük uçuş planını incele'}
       >
-        <div className="hidden lg:col-span-1 lg:block">
-          <span className="font-mono text-[11px] text-[#9B7B57]">{String(index+1).padStart(2,'0')}</span>
+        <div className="relative overflow-hidden lg:col-span-1">
+          <SiteMedia
+            src={alternatingTourCover(Number(item.id.split('-').at(-1)) - 1)}
+            fallback={Number(item.id.split('-').at(-1)) % 2 === 1 ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
+            alt=""
+            className="h-36 w-full object-cover sm:h-32 lg:h-[112px] lg:w-full"
+          />
+          <span className="absolute bottom-2 left-2 bg-[#24180F]/76 px-2 py-1 font-mono text-[11px] text-[#F8E5C7]">
+            {String(index+1).padStart(2,'0')}
+          </span>
         </div>
         <div className="lg:col-span-4">
           <span className="font-mono text-[11px] tracking-[0.12em] text-[#8A6235]">UMRE YOLCULUĞU · {item.id.slice(-3)}</span>
