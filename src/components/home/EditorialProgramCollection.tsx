@@ -61,7 +61,8 @@ export function EditorialProgramCollection() {
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Asymmetric Editorial Chapter Header */}
-        <div className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:pb-16">
+        <div data-motion-reveal
+          className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:pb-16">
           <div className="lg:col-span-7">
             <p className="micro-kicker text-[#B8975A]">
               BÖLÜM 04 · UMRE YOLCULUĞU KOLEKSİYONU
@@ -233,7 +234,8 @@ export function EditorialProgramCollection() {
 
         {/* Monumental Editorial Stage OR Honest Empty State */}
         {activeProgram ? (
-          <div className="mt-12 lg:mt-16">
+          <div data-motion-reveal
+            className="mt-12 lg:mt-16">
             <div
               key={activeProgram.id}
               className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14"

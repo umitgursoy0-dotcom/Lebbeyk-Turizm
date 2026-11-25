@@ -16,7 +16,8 @@ export function EditorialClosingExperience() {
           ACT I — ASYMMETRIC SERVICE PHILOSOPHY LEDGER (ZERO BOXED CARDS)
          ===================================================================== */}
       <div className="border-t border-[#D7C5A5]/12 py-24 lg:py-36">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-6 lg:grid-cols-12 lg:px-12">
+        <div data-motion-reveal
+          className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-6 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28 space-y-6">
               <p className="micro-kicker text-[#B8975A]">BÖLÜM 05 · LEBBEYK DENEYİMİ</p>
@@ -72,7 +73,8 @@ export function EditorialClosingExperience() {
          ===================================================================== */}
       <div className="border-t border-[#D7C5A5]/12 bg-[#100C09] py-24 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div data-motion-reveal
+            className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="micro-kicker text-[#B8975A]">
                 BELGESEL ANLATILAR · GERÇEK MİSAFİR RÖPORTAJLARI
