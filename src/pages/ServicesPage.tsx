@@ -23,13 +23,13 @@ export function ServicesPage() {
         </Link>
       </EditorialMasthead>
 
-      <section className="lbk-section bg-[#0B0A09]">
+      <section className="lbk-section lbk-surface--light">
         <div className="lbk-container">
           <div data-motion-reveal className="mb-16 grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="lbk-overline">LEBBEYK HİZMET FELSEFESİ</p>
               <h2 className="lbk-section-title mt-5">
-                Yolculuğun dört <span className="italic text-[#D9BA81]">safhası.</span>
+                Yolculuğun dört <span className="italic text-[#886137]">safhası.</span>
               </h2>
             </div>
             <p className="lbk-lead max-w-[480px] lg:col-span-4">
@@ -37,7 +37,7 @@ export function ServicesPage() {
             </p>
           </div>
 
-          <div className="border-t border-[#D7C5A5]/18">
+          <div className="border-t border-[#382820]/18">
             {SERVICES.map((service) => (
               <article
                 key={service.id}
@@ -54,18 +54,18 @@ export function ServicesPage() {
                   </h3>
                 </div>
                 <div className="space-y-8 lg:col-span-7">
-                  <p className="max-w-[700px] text-[15px] leading-[2] text-[#F3ECE0]/78">
+                  <p className="max-w-[700px] text-base leading-[1.9] text-[#55483C]">
                     {service.summary}
                   </p>
                   <div className="grid grid-cols-1 gap-x-9 gap-y-4 sm:grid-cols-2">
                     {service.details.map((detail) => (
-                      <p key={detail} className="flex items-start gap-3 text-[13px] leading-[1.8] text-[#D7C5A5]/72">
+                      <p key={detail} className="flex items-start gap-3 text-[14px] leading-[1.9] text-[#655446]">
                         <span className="mt-2 h-px w-5 shrink-0 bg-[#B8975A]/70" aria-hidden="true" />
                         {detail}
                       </p>
                     ))}
                   </div>
-                  <p className="border-t border-[#D7C5A5]/12 pt-5 font-mono text-[10px] leading-[1.9] tracking-[.025em] text-[#D7C5A5]/50">
+                  <p className="border-t border-[#382820]/14 pt-5 font-mono text-[11px] leading-[1.9] tracking-[.025em] text-[#776656]">
                     {service.verificationNote}
                   </p>
                 </div>
@@ -73,9 +73,9 @@ export function ServicesPage() {
             ))}
           </div>
 
-          <div className="mt-24 grid gap-9 bg-[#17120D] px-8 py-12 sm:px-12 lg:grid-cols-12 lg:items-end lg:py-16">
+          <div className="mt-24 grid gap-9 bg-[#17120D] px-8 py-12 text-[#F6F0E5] sm:px-12 lg:grid-cols-12 lg:items-end lg:py-16">
             <div className="lg:col-span-8">
-              <p className="lbk-overline">BİREBİR DANIŞMANLIK</p>
+              <p className="lbk-overline !text-[#D9BA81]">BİREBİR DANIŞMANLIK</p>
               <h2 className="mt-5 font-editorial text-[clamp(2.6rem,4.2vw,5.4rem)]">
                 Her yolculuğun <span className="italic text-[#D9BA81]">ritmi farklıdır.</span>
               </h2>
