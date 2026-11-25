@@ -13,20 +13,20 @@ export function TourCoverCard({ item, index, today }: { item: SourceFlight; inde
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-[#B8975A]/20 bg-[#FFFCF6] shadow-[0_14px_40px_rgba(58,39,20,.06)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8975A]/45 hover:shadow-[0_22px_52px_rgba(58,39,20,.12)]">
       <Link to={'/ucus-programlari/' + encodeURIComponent(item.id)} className="flex h-full flex-col" aria-label={dateLabel(item.departureDate) + ' tarihli ' + item.days + ' günlük tur detayları'}>
-        <div className="relative aspect-square w-full overflow-hidden bg-[#EDE2D2]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EDE2D2]">
           {/* Artwork remains fully visible regardless of its original dimensions. */}
           <SiteMedia
             src={alternatingTourCover(coverIndex)}
             fallback={coverIndex % 2 === 0 ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
             alt={coverIndex % 2 === 0 ? 'Mekke tur kapak görseli' : 'Medine tur kapak görseli'}
-            className="absolute inset-0 h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.025]"
+            className="absolute inset-0 h-full w-full object-contain"
           />
           <span className="absolute right-3 top-3 rounded-full bg-[#FFFCF6]/90 px-2.5 py-1 font-mono text-[10px] text-[#71543B]">{String(index + 1).padStart(2, '0')}</span>
           <span className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#FFFCF6]/95 px-3 py-1.5 text-[10px] font-semibold tracking-[.08em] text-[#5A422B] shadow-sm">
             {item.days} GÜN · {item.nights} GECE
           </span>
         </div>
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex flex-1 flex-col border-t border-[#B8975A]/10 bg-[#FFFCF6] p-5 sm:p-6">
           <span className="font-mono text-[10px] tracking-[.14em] text-[#936B3A]">
             {coverIndex % 2 === 0 ? 'MEKKE' : 'MEDİNE'} / UMRE YOLCULUĞU
           </span>
