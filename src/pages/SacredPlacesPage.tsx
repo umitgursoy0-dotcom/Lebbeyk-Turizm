@@ -18,7 +18,7 @@ export function SacredPlacesPage() {
         description="Mekke ve Medine’deki mukaddes ziyaret noktaları, doğrulanmış tarihî bilgiler, mimari bağlam ve ziyaret adabı arşivi."
       />
       <EditorialMasthead
-        index="02 / 20"
+        index="02"
         eyebrow="ZİYARET NOKTALARI · TARİHÎ VE MİMARİ ARŞİV"
         title="Mekânların hafızası."
         description="Her durakta doğrulanmış tarihî gerçekler ile kaynak atfı gerektiren siyer rivayetleri açık biçimde ayrıştırılarak sunulur."
