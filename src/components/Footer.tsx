@@ -152,7 +152,7 @@ export function Footer() {
             <p className="font-mono text-[11px] uppercase tracking-[.16em] text-[#E0C58E]">LEBBEYK MOBİL UYGULAMASI · YAKINDA</p>
             <h3 className="mt-3 font-editorial text-3xl text-[#F6F0E5] sm:text-4xl">Yolculuğunuz artık <span className="italic text-[#D9BA81]">cebinizde.</span></h3>
             <p className="mt-2 text-xs leading-[1.8] text-[#D7C5A5]/70">Uygulama henüz mağazalarda yayımlanmadı. Mağazanızı seçerek iletişim sayfamızdan bilgi isteyebilirsiniz.</p>
-            <Link to="/?bolum=uygulama#lebbeyk-mobil-uygulama" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0C58E]">Uygulama ön izlemesi <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+            <a href="/#lebbeyk-mobil-uygulama" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0C58E]">Uygulama ön izlemesi <ArrowUpRight className="h-3.5 w-3.5" /></a>
           </div>
           <AppStoreBadges compact className="lg:max-w-[500px] lg:justify-end" />
         </div>
