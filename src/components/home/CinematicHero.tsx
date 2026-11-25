@@ -171,12 +171,12 @@ export function CinematicHero() {
           <div ref={titleRef} className="w-full max-w-[1050px]">
             <div className="lbk-hero-kicker mb-7 flex items-center gap-4">
               <span className="h-px w-9 bg-[#B8975A]" aria-hidden="true" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#D9BB7C] sm:text-xs">
+              <p className="font-mono text-[12px] uppercase tracking-[0.13em] text-[#D9BB7C] sm:text-xs">
                 LEBBEYK TURİZM / KUTSAL YOLCULUK
               </p>
             </div>
 
-            <h1 className="font-editorial text-[clamp(3.8rem,8.8vw,10.5rem)] font-normal leading-[0.82] tracking-[-0.045em] text-[#F3ECE0]">
+            <h1 className="font-editorial text-[clamp(3.8rem,8.3vw,10rem)] font-medium leading-[0.99] tracking-[-0.023em] text-[#F3ECE0]">
               <span className="block overflow-hidden pb-[0.15em]">
                 <span className="lbk-hero-line block">Bir niyetle</span>
               </span>
