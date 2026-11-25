@@ -8,12 +8,12 @@ const PRIMARY_NAV_ITEMS = [
   { to: '/mekke-medine', label: 'Mekke & Medine' },
   { to: '/otellerimiz', label: 'Otellerimiz' },
   { to: '/yolculuk-merkezi', label: 'Yolculuk Merkezi' },
-  { to: '/umre-rehberi', label: 'Umre Rehberi' },
   { to: '/hizmetler', label: 'Hizmetlerimiz' },
   { to: '/hakkimizda', label: 'Kurumsal' },
 ];
 
 const SECONDARY_ITEMS = [
+  { to: '/umre-rehberi', label: 'Umre Rehberi Arşivi' },
   { to: '/yolculuk-merkezi?bolum=hazirlik', label: 'Hazırlık Merkezi' },
   { to: '/yolculuk-merkezi?bolum=ibadet', label: 'İbadet Rehberi' },
   { to: '/yolculuk-merkezi?bolum=kutuphane', label: 'PDF Kütüphanesi' },
