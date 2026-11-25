@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PREFERRED_MONTH_OPTIONS, UMRAH_PROGRAMS } from '../data/programs';
 import { preReservationSchema, type SubmissionConfirmation } from '../lib/validation';
 import { PageMeta } from '../components/PageMeta';
+import { EditorialMasthead } from '../components/design/EditorialMasthead';
 import { COMPANY_CONFIG } from '../data/companyConfig';
 
 export function PreReservationPage() {
@@ -82,20 +83,13 @@ export function PreReservationPage() {
         description="Lebbeyk Turizm çok adımlı umre ön rezervasyon ve danışmanlık talep formu. Bağlayıcı ödeme olmadan dönem ve oda tercihinizi iletin."
       />
 
-      <section className="border-b border-[#D7C5A5]/15 bg-[#0E0B09] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1040px] px-6 lg:px-10">
-          <p className="text-xs tracking-[0.2em] text-[#B8975A]">
-            ÖN REZERVASYON · BAĞLAYICI OLMAYAN DANIŞMANLIK TALEBİ
-          </p>
-          <h1 className="mt-3 font-editorial text-4xl text-[#F3ECE0] sm:text-5xl">
-            Umre Yolculuğunuzu Planlayın.
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#D7C5A5]/82">
-            Bu form kesin satış veya ödeme taahhüdü oluşturmaz. Tercihleriniz sunucumuzda doğrulandıktan
-            sonra güncel uçuş, otel ve tarife onayı için size dönüş yapılır.
-          </p>
-        </div>
-      </section>
+      <EditorialMasthead
+        index="08 / 20"
+        eyebrow="ÖN REZERVASYON · BAĞLAYICI OLMAYAN DANIŞMANLIK"
+        title="Yolculuğunuz burada başlar."
+        description="Bu form kesin satış veya ödeme taahhüdü oluşturmaz. Tercihleriniz sunucumuzda doğrulandıktan sonra güncel uçuş, otel ve tarife onayı için size dönüş yapılır."
+        photo="makkah"
+      />
 
       <section className="bg-[#0B0A09] py-14 lg:py-20">
         <div className="mx-auto max-w-[1040px] px-6 lg:px-10">
@@ -150,12 +144,12 @@ export function PreReservationPage() {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-8">
+            <form onSubmit={handleSubmit} noValidate className="lbk-field space-y-8">
               {/* Step Indicator */}
               <div
                 role="tablist"
                 aria-label="Ön rezervasyon adımları"
-                className="grid grid-cols-3 border border-[#D7C5A5]/15 bg-[#120E0B]"
+                className="grid grid-cols-3 border-b border-[#D7C5A5]/20 bg-[#15100D]/45"
               >
                 {[
                   { id: 1 as const, num: '01', label: 'Dönem & Kurgu' },
@@ -197,7 +191,7 @@ export function PreReservationPage() {
                 </div>
               )}
 
-              <div className="border border-[#D7C5A5]/15 bg-[#120E0B] p-7 sm:p-10 space-y-6">
+              <div className="border-t border-[#D7C5A5]/20 bg-[#15100D]/60 p-7 sm:p-10 space-y-6">
                 {step === 1 && (
                   <>
                     <h2 className="font-editorial text-3xl text-[#F3ECE0]">
