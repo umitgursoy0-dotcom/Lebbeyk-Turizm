@@ -57,7 +57,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-10 border-b border-[#D7C5A5]/18 pb-20 lg:flex-row lg:items-end">
           <div>
             <p className="lbk-overline">LEBBEYK TURİZM · BİR NİYETLE BAŞLAYAN YOLCULUK</p>
-            <h2 className="mt-5 max-w-[1080px] font-editorial text-[clamp(4.2rem,10vw,11.5rem)] leading-[0.81] tracking-[-.065em]">
+            <h2 className="mt-5 max-w-[1080px] font-editorial text-[clamp(3.9rem,9vw,10rem)] leading-[1.01] tracking-[-.026em]">
               Hep birlikte <span className="block italic text-[#D9BA81]">Lebbeyk diyelim.</span>
             </h2>
           </div>
@@ -101,7 +101,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title} className="space-y-6">
-                <h3 className="lbk-overline !text-[10px]">{column.title}</h3>
+                <h3 className="lbk-overline !text-[12px]">{column.title}</h3>
                 <ul className="space-y-4">
                   {column.links.map((item) => (
                     <li key={item.to}>
@@ -119,7 +119,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-8 font-mono text-[10px] leading-[1.7] tracking-[.07em] text-[#D7C5A5]/45 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-4 pt-8 font-mono text-[11px] leading-[1.7] tracking-[.07em] text-[#D7C5A5]/45 sm:flex-row sm:items-start sm:justify-between">
           <p>© {new Date().getFullYear()} LEBBEYK TURİZM · TÜM HAKLARI SAKLIDIR.</p>
           <p className="max-w-[475px] sm:text-right">
             3D mimari sahneler eğitim ve keşif amaçlı temsillerdir; ibadet yerine geçmez.

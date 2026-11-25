@@ -75,6 +75,7 @@ export function ContactPage() {
         title="Konuşarak başlayalım."
         description="Bireysel veya aile umresi, özel grup planlaması ya da hazırlık süreciyle ilgili tüm sorularınızı aşağıdaki doğrulanmış form aracılığıyla iletebilirsiniz."
         photo="madinah"
+        tone="light"
       />
 
       <section className="bg-[#0B0A09] py-14 lg:py-20">

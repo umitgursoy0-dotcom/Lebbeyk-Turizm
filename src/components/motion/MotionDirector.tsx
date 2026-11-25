@@ -17,11 +17,19 @@ gsap.registerPlugin(ScrollTrigger);
 export function MotionDirector() {
   const { pathname } = useLocation();
   const curtainRef = useRef<HTMLDivElement | null>(null);
+  const hasNavigatedRef = useRef(false);
   const progressRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
     const curtain = curtainRef.current;
     if (!curtain) return;
+    // Never curtain-off the first frame of the site: the opening hero must be
+    // visible immediately. The cinematic hand-off is reserved for route changes.
+    if (!hasNavigatedRef.current) {
+      hasNavigatedRef.current = true;
+      gsap.set(curtain, { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 });
+      return;
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.set(curtain, { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 });
       return;

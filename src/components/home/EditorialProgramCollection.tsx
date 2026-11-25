@@ -111,7 +111,7 @@ export function EditorialProgramCollection() {
             <div className="lg:col-span-3">
               <label
                 htmlFor="home-filter-month"
-                className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
               >
                 Tercih Edilen Dönem
               </label>
@@ -134,7 +134,7 @@ export function EditorialProgramCollection() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="home-filter-duration"
-                className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
               >
                 Program Süresi
               </label>
@@ -159,7 +159,7 @@ export function EditorialProgramCollection() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="home-filter-occupancy"
-                className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
               >
                 Oda Düzeni
               </label>
@@ -185,7 +185,7 @@ export function EditorialProgramCollection() {
             <div className="lg:col-span-1">
               <label
                 htmlFor="home-filter-travelers"
-                className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
               >
                 Yolcu
               </label>
@@ -399,7 +399,7 @@ export function EditorialProgramCollection() {
                           selected ? 'text-[#F3ECE0]' : 'text-[#D7C5A5]/50 hover:text-[#D7C5A5]'
                         }`}
                       >
-                        <span className="font-mono text-[10px] tracking-[0.2em] tabular-nums text-[#B8975A]">
+                        <span className="font-mono text-[12px] tracking-[0.1em] tabular-nums text-[#B8975A]">
                           0{idx + 1} · {prog.durationDays} GÜN
                         </span>
                         <span className="font-editorial text-lg leading-snug whitespace-nowrap">

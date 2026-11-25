@@ -7,6 +7,7 @@ export interface EditorialMastheadProps {
   title: string;
   description?: string;
   photo?: 'makkah' | 'madinah' | 'none';
+  tone?: 'dark' | 'light';
   children?: ReactNode;
   className?: string;
 }
@@ -23,9 +24,11 @@ export function EditorialMasthead({
   title,
   description,
   photo = 'none',
+  tone = 'dark',
   children,
   className = '',
 }: EditorialMastheadProps) {
+  const isLight = tone === 'light';
   const src =
     photo === 'makkah'
       ? BRAND_ASSETS.makkahEditorialPhotoUrl
@@ -34,7 +37,7 @@ export function EditorialMasthead({
         : undefined;
 
   return (
-    <section className={'lbk-page-intro ' + className}>
+    <section className={'lbk-page-intro ' + (isLight ? 'lbk-page-intro--light ' : '') + className}>
       {src ? (
         <>
           <div className="lbk-page-intro__visual" aria-hidden="true">
@@ -59,7 +62,7 @@ export function EditorialMasthead({
           <span className="h-px w-8 bg-[#B8975A]/70" aria-hidden="true" />
           <p className="lbk-overline">{eyebrow}</p>
         </div>
-        <h1 className="lbk-page-intro__title max-w-[1020px] text-[#F6F0E5]">{title}</h1>
+        <h1 className={'lbk-page-intro__title max-w-[1020px] ' + (isLight ? 'text-[#241A13]' : 'text-[#F6F0E5]')}>{title}</h1>
         {description && <p className="lbk-lead max-w-[650px]">{description}</p>}
         {children && <div className="lbk-page-intro__actions">{children}</div>}
       </div>
