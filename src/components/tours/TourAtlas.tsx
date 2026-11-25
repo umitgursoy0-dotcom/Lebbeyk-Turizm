@@ -43,7 +43,7 @@ export function TourAtlas() {
   const visible=filtered.slice(0,limit);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#F6F0E5] text-[#2D1E15]" aria-labelledby="lbk-tour-heading">
+    <section className="lbk-sand-field relative isolate overflow-hidden bg-[#F6F0E5] text-[#2D1E15]" aria-labelledby="lbk-tour-heading">
       {/* This image is a cover, not a false per-tour hotel photograph. */}
       <div className="relative isolate min-h-[510px] overflow-hidden bg-[#21160F] text-[#FBF4E8] lg:min-h-[630px]">
         <img
