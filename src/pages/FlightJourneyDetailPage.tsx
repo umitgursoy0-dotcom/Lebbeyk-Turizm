@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Plane } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { BRAND_ASSETS } from '../data/brandAssets';
+import { SiteMedia, alternatingTourCover } from '../components/media/SiteMedia';
 import {
   SOURCE_FLIGHTS, PERIOD_PRICES, MAKKAH_VISITS, MADINAH_VISITS, INCLUDED_SERVICES,
 } from '../data/lebbeykTourInventory';
@@ -47,8 +48,12 @@ export function FlightJourneyDetailPage() {
         description={journey.days+' günlük Mekke–Medine umre uçuş planı. Uçuş, hizmet ve ziyaret detayları; kesin program koşulları teyide tabidir.'}
       />
       <section className="relative isolate min-h-[660px] overflow-hidden bg-[#19100A] text-[#F6F0E5]">
-        <img src={BRAND_ASSETS.makkahEditorialPhotoUrl} alt="" aria-hidden="true"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_center] opacity-70"/>
+        <SiteMedia
+          src={alternatingTourCover(Number(journey.id.split('-').at(-1)) - 1)}
+          fallback={Number(journey.id.split('-').at(-1)) % 2 === 1 ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_center] opacity-70"
+        />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#140D08]/94 via-[#140D08]/68 to-[#140D08]/15" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-[#140D08] to-transparent"/>
         <div className="lbk-container flex min-h-[660px] flex-col justify-end pb-20 pt-36 lg:pb-24">
