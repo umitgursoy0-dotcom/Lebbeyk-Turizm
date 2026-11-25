@@ -124,13 +124,16 @@ export function AppPromoSection() {
                 Mevcut Dijital Yolculuk Merkezi'ni keşfet <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
-            <div aria-label="Lebbeyk mobil uygulaması konsept ekran ön izlemesi" className="relative isolate mx-auto h-[430px] w-full min-w-0 max-w-[560px] overflow-visible sm:h-[530px] lg:h-[600px]">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_54%,rgba(234,191,121,.21),transparent_60%)]" />
-              <div className="pointer-events-none absolute bottom-[4%] left-[10%] right-[10%] h-12 rounded-full bg-black/45 blur-2xl" />
-              <PhoneFrame variant="journey" className="absolute left-[7%] top-[19%] z-[1] h-[65%] w-[34%] origin-center -rotate-[11deg] opacity-90"/>
-              <PhoneFrame variant="places" className="absolute right-[7%] top-[19%] z-[2] h-[65%] w-[34%] origin-center rotate-[11deg] opacity-90"/>
-              <PhoneFrame variant="home" className="absolute left-[30%] top-[9%] z-10 h-[79%] w-[40%]"/>
-              <div className="absolute bottom-[1%] left-1/2 z-20 inline-flex -translate-x-1/2 whitespace-nowrap items-center gap-2 rounded-full border border-[#D8B67E]/35 bg-[#1D1510]/78 px-5 py-2 font-mono text-[10px] tracking-[.09em] text-[#DDBF8D] backdrop-blur-md">
+            {/* Static grid intentionally avoids absolute offsets and transforms.
+                Each device owns its column and cannot escape the mockup viewport. */}
+            <div aria-label="Lebbeyk mobil uygulaması konsept ekran ön izlemesi" className="relative mx-auto w-full min-w-0 max-w-[610px] self-center py-5 sm:py-9 lg:py-12">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_50%_50%,rgba(234,191,121,.22),transparent_67%)]" />
+              <div className="relative grid w-full min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.24fr)_minmax(0,1fr)] items-center gap-2 sm:gap-3 lg:gap-4">
+                <PhoneFrame variant="journey" className="aspect-[9/19.5] w-full min-w-0 rounded-[25px] border-[3px] p-[3px] sm:rounded-[33px] sm:border-[4px]" />
+                <PhoneFrame variant="home" className="aspect-[9/19.5] w-full min-w-0 rounded-[29px] border-[4px] p-[4px] sm:rounded-[39px] sm:border-[5px]" />
+                <PhoneFrame variant="places" className="aspect-[9/19.5] w-full min-w-0 rounded-[25px] border-[3px] p-[3px] sm:rounded-[33px] sm:border-[4px]" />
+              </div>
+              <div className="relative mx-auto mt-5 w-fit max-w-full rounded-full border border-[#D8B67E]/35 bg-[#1D1510]/78 px-4 py-2 text-center font-mono text-[9px] tracking-[.09em] text-[#DDBF8D] backdrop-blur-md sm:text-[10px]">
                 KONSEPT UYGULAMA ÖN İZLEMESİ
               </div>
             </div>
