@@ -3,6 +3,7 @@ import { ArrowUpRight, Facebook, Instagram, Youtube } from 'lucide-react';
 import { LEBBEYK_SOCIAL_LINKS, type LebbeykSocialPlatform } from '../data/socialLinks';
 import { COMPANY_CONFIG } from '../data/companyConfig';
 import { BRAND_ASSETS } from '../data/brandAssets';
+import { AppStoreBadges } from './app/AppStoreBadges';
 
 const FOOTER_COLUMNS = [
   {
@@ -27,6 +28,7 @@ const FOOTER_COLUMNS = [
     title: 'Rehberlik',
     links: [
       { to: '/umre-rehberi', label: 'Umre Rehberi' },
+      { to: '/yolculuk-merkezi', label: 'Yolculuk Merkezi' },
       { to: '/rehberlerimiz', label: 'Rehberlerimiz' },
       { to: '/misafir-deneyimleri', label: 'Misafir Deneyimleri' },
       { to: '/sss', label: 'Sıkça Sorulan Sorular' },
@@ -143,6 +145,16 @@ export function Footer() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="flex flex-col gap-8 border-b border-[#D7C5A5]/14 py-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-[500px]">
+            <p className="font-mono text-[11px] uppercase tracking-[.16em] text-[#E0C58E]">LEBBEYK MOBİL UYGULAMASI · YAKINDA</p>
+            <h3 className="mt-3 font-editorial text-3xl text-[#F6F0E5] sm:text-4xl">Yolculuğunuz artık <span className="italic text-[#D9BA81]">cebinizde.</span></h3>
+            <p className="mt-2 text-xs leading-[1.8] text-[#D7C5A5]/70">Uygulama henüz mağazalarda yayımlanmadı. Mağazanızı seçerek iletişim sayfamızdan bilgi isteyebilirsiniz.</p>
+            <Link to="/?bolum=uygulama#lebbeyk-mobil-uygulama" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0C58E]">Uygulama ön izlemesi <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+          </div>
+          <AppStoreBadges compact className="lg:max-w-[500px] lg:justify-end" />
         </div>
 
         <div className="flex flex-col gap-4 pt-8 font-mono text-[11px] leading-[1.7] tracking-[.07em] text-[#D7C5A5]/45 sm:flex-row sm:items-start sm:justify-between">
