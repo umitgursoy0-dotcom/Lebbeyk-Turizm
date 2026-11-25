@@ -102,7 +102,7 @@ export function FlightJourneyDetailPage() {
             </div>
           </div>
           {journey.reviewFlags.length>0&&(
-            <div className="mt-12 border-l-2 border-[#B77247] bg-[#F1E1CE] px-6 py-6 text-sm leading-[1.85] text-[#734125]">
+            <div className="mt-12 lbk-glass lbk-glass--champagne border-l-2 border-[#B77247] px-6 py-6 text-sm leading-[1.85] text-[#734125]">
               <strong>Kaynak kontrol notu:</strong> {journey.reviewFlags.join('; ')}. Kesin program yayınından önce düzeltilmelidir.
             </div>
           )}
