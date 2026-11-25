@@ -19,13 +19,13 @@ function JourneyRow({item, index, today}: {item: SourceFlight; index: number; to
   const past = item.departureDate < today;
   const flagged = item.reviewFlags.length > 0;
   return (
-    <article className="group relative border-b border-[#77583A]/20 transition-colors duration-500 hover:bg-[#EDE1CE]">
+    <article className="group relative border-b border-[#77583A]/20 transition-colors duration-500 hover:bg-[#EDE1CE] hover:rounded-xl">
       <Link
         to={'/ucus-programlari/' + encodeURIComponent(item.id)}
         className="relative grid gap-4 px-3 py-7 transition-[padding] duration-500 ease-out hover:px-5 sm:px-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-9"
         aria-label={humanDate(item.departureDate) + ' çıkışlı ' + item.days + ' günlük uçuş planını incele'}
       >
-        <div className="relative overflow-hidden lg:col-span-1">
+        <div className="relative overflow-hidden rounded-xl lg:col-span-1">
           <SiteMedia
             src={alternatingTourCover(Number(item.id.split('-').at(-1)) - 1)}
             fallback={Number(item.id.split('-').at(-1)) % 2 === 1 ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
@@ -144,7 +144,7 @@ export function TourAtlas() {
           </div>
         </div>
 
-        <div className="relative border-y border-[#8C6B49]/24 bg-[#EFE4D3]/65 px-5 py-6 sm:px-7 lg:px-10 lg:py-9">
+        <div className="lbk-panel lbk-light-panel relative px-5 py-6 sm:px-7 lg:px-10 lg:py-9">
           <div className="mb-6 flex items-center justify-between gap-5">
             <div className="flex items-center gap-3 text-[#72502F]">
               <SlidersHorizontal className="h-4 w-4" />
@@ -161,13 +161,13 @@ export function TourAtlas() {
               <span className="relative block">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C7254]"/>
                 <input value={query} onChange={(e)=>{setQuery(e.target.value);setLimit(12);}} placeholder="Tarih, rota, uçuş..."
-                  className="h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] pl-10 pr-3 text-sm text-[#392719] placeholder:text-[#9A856F] focus:border-[#B8975A] focus:outline-none"/>
+                  className="lbk-control h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] pl-10 pr-3 text-sm text-[#392719] placeholder:text-[#9A856F] focus:border-[#B8975A] focus:outline-none"/>
               </span>
             </label>
             <label className="block space-y-2">
               <span className="text-xs font-semibold text-[#5C4633]">Dönem</span>
               <select value={month} onChange={(e)=>{setMonth(e.target.value);setLimit(12);}}
-                className="h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
+                className="lbk-control h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
                 <option value="all">Tüm dönemler</option>
                 {MONTHS.map((m)=><option key={m} value={m}>{new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric'}).format(new Date(m+'-01T12:00:00'))}</option>)}
               </select>
@@ -175,7 +175,7 @@ export function TourAtlas() {
             <label className="block space-y-2">
               <span className="text-xs font-semibold text-[#5C4633]">Süre</span>
               <select value={duration} onChange={(e)=>{setDuration(e.target.value);setLimit(12);}}
-                className="h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
+                className="lbk-control h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
                 <option value="all">Tüm süreler</option>
                 {DURATIONS.map((d)=><option key={d} value={d}>{d} gün</option>)}
               </select>
@@ -183,7 +183,7 @@ export function TourAtlas() {
             <label className="block space-y-2">
               <span className="text-xs font-semibold text-[#5C4633]">Kalkış</span>
               <select value={airport} onChange={(e)=>{setAirport(e.target.value);setLimit(12);}}
-                className="h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
+                className="lbk-control h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
                 <option value="all">Tüm havalimanları</option>
                 {AIRPORTS.map((a)=><option key={a} value={a}>{a}</option>)}
               </select>
@@ -191,7 +191,7 @@ export function TourAtlas() {
             <label className="block space-y-2">
               <span className="text-xs font-semibold text-[#5C4633]">Havayolu</span>
               <select value={airline} onChange={(e)=>{setAirline(e.target.value);setLimit(12);}}
-                className="h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
+                className="lbk-control h-[52px] w-full border border-[#A98B66]/35 bg-[#FEFBF5] px-3 text-sm text-[#392719] focus:border-[#B8975A] focus:outline-none">
                 <option value="all">Tümü</option>
                 {CARRIERS.map((a)=><option key={a} value={a}>{a}</option>)}
               </select>
