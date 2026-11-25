@@ -18,7 +18,7 @@ const FOOTER_COLUMNS = [
     links: [
       { to: '/mekke-medine', label: 'Mekke & Medine' },
       { to: '/ziyaret-noktalari', label: 'Ziyaret Noktaları' },
-      { to: '/konaklama', label: 'Konaklama' },
+      { to: '/otellerimiz', label: 'Otellerimiz & Konaklama' },
       { to: '/hizmetler', label: 'Hizmetlerimiz' },
     ],
   },
@@ -35,6 +35,8 @@ const FOOTER_COLUMNS = [
     title: 'Kurumsal',
     links: [
       { to: '/hakkimizda', label: 'Hakkımızda' },
+      { to: '/basinda-biz', label: 'Basında Biz' },
+      { to: '/odullerimiz', label: 'Ödüllerimiz' },
       { to: '/kurumsal-belgeler', label: 'Kurumsal Belgeler' },
       { to: '/iletisim', label: 'İletişim' },
     ],
