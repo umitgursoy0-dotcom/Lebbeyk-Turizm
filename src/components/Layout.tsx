@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Scale, X } from 'lucide-react';
 import { Header } from './Header';
 import { MotionDirector } from './motion/MotionDirector';
+import { SocialDock } from './SocialDock';
 import { Footer } from './Footer';
 import { useComparison } from '../context/ComparisonContext';
 
@@ -29,6 +30,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <MotionDirector />
       <Header />
+      <SocialDock />
 
       <main id="main-content" className="flex-1">
         {children}
