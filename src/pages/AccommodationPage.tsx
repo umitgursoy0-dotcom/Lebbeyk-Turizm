@@ -72,7 +72,7 @@ export function AccommodationPage() {
                 Size uygun <span className="italic text-[#8A6234]">mekânı keşfedin.</span>
               </h2>
             </div>
-            <div role="group" aria-label="Konaklama şehri filtresi" className="flex flex-wrap gap-x-5 gap-y-2">
+            <div role="group" aria-label="Konaklama şehri filtresi" className="lbk-glass lbk-glass--ivory lbk-glass--compact flex flex-wrap gap-x-5 gap-y-2 p-2">
               {options.map((option) => (
                 <button
                   key={option.value}
@@ -197,7 +197,7 @@ export function AccommodationPage() {
               </article>
             ))}
           </div>
-          <div className="mt-16 flex flex-wrap items-center justify-between gap-6 bg-[#261B14] px-8 py-10 text-[#F6F0E5] sm:px-12">
+          <div className="lbk-glass lbk-glass--obsidian mt-16 flex flex-wrap items-center justify-between gap-6 px-8 py-10 text-[#F6F0E5] sm:px-12">
             <div>
               <p className="font-mono text-xs text-[#D7BD88]">KONAKLAMA DANIŞMANLIĞI</p>
               <h3 className="mt-3 font-editorial text-4xl">Size uygun seçenekleri birlikte değerlendirelim.</h3>
