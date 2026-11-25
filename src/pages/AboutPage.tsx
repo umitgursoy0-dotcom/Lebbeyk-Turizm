@@ -38,7 +38,7 @@ export function AboutPage() {
         description="Lebbeyk Turizm’in kuruluş felsefesi, yalnızca umre odaklı yaklaşımı ve şeffaf rehberlik değerleri."
       />
       <EditorialMasthead
-        index="13 / 20"
+        index="05"
         eyebrow="LEBBEYK FELSEFESİ · KURUMSAL"
         title="Bir yolculuktan daha fazlası."
         description="Lebbeyk Turizm, umre yolculuğunu sıradan bir seyahat paketi olmaktan çıkarıp hazırlığıyla, bilgisiyle, mimari duyarlılığıyla ve insani özeniyle bütüncül bir deneyime dönüştürme gayesiyle şekillenmiştir."
