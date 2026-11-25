@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { publishedAwards } from '../data/trustContent';
+import { mediaPath } from '../components/media/SiteMedia';
 
 const awards = publishedAwards();
 
@@ -13,6 +14,11 @@ export function AwardsPage() {
         description="Lebbeyk Turizm'e ilişkin kaynağı ve veren kurumu doğrulanmış ödül ve takdir kayıtlarının arşivi."
       />
       <section className="relative isolate overflow-hidden bg-[#160F0B] text-[#F6F0E5]">
+        <img src={mediaPath('award-ceremony-real.webp')}
+          alt="" aria-hidden="true" loading="eager"
+          onError={(event) => { event.currentTarget.style.display = 'none'; }}
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-[70%] object-cover object-[center_35%] opacity-40" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#160F0B] via-[#160F0B]/80 to-[#160F0B]/25" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -31,7 +37,7 @@ export function AwardsPage() {
             </h1>
             <p className="mt-9 max-w-[650px] text-base leading-[1.95] text-[#E7D9C6]/83 sm:text-lg">
               Bizim için değerli olan her takdirin arkasında doğrulanabilir bir kurum, tarih ve emek bulunmalı.
-              Bu alan, teyit edilen ödüllerimizin kalıcı arşivi için hazırlanmıştır.
+              6. Uluslararası Elmas Ödülleri’nde alınan takdiri, gerçek tören fotoğrafımız ve yayımlanmış basın kaynaklarıyla belgeliyoruz.
             </p>
           </div>
           <div className="relative hidden h-60 items-center justify-center lg:col-span-3 lg:flex">
@@ -80,6 +86,11 @@ export function AwardsPage() {
                     <p className="mt-2 font-mono text-xs text-[#705D48]">{String(index + 1).padStart(2, '0')}</p>
                   </div>
                   <div className="lg:col-span-8">
+                    {award.approvedImageUrl && (
+                      <img src={award.approvedImageUrl} alt={award.awardName + ' ödül töreni – gerçek fotoğraf'}
+                        loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                        className="mb-9 aspect-[16/9] w-full object-cover object-[center_35%]" />
+                    )}
                     <p className="font-mono text-xs tracking-[.08em] text-[#75552D]">{award.awardingOrganization}</p>
                     <h3 className="mt-4 font-editorial text-[clamp(2.5rem,4.5vw,5.8rem)] leading-[1.04]">{award.awardName}</h3>
                     {award.category && <p className="mt-4 text-sm font-semibold text-[#59412B]">{award.category}</p>}

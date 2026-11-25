@@ -12,13 +12,17 @@ import {
   type VerifiedAward,
 } from './trustContent';
 
-test('No hotel, press mention or award appears before editorial verification', () => {
-  assert.deepEqual(publishedHotels(), []);
-  assert.deepEqual(publishedPress(), []);
-  assert.deepEqual(publishedAwards(), []);
-  assert.equal(HOTEL_PORTFOLIO.length, 0);
-  assert.equal(PRESS_MENTIONS.length, 0);
-  assert.equal(AWARDS.length, 0);
+test('Published portfolio contains six client-provided hotels, two reported stories and one sourced award', () => {
+  assert.equal(HOTEL_PORTFOLIO.length, 6);
+  assert.equal(PRESS_MENTIONS.length, 2);
+  assert.equal(AWARDS.length, 1);
+  assert.equal(publishedHotels().length, 6);
+  assert.equal(publishedPress().length, 2);
+  assert.equal(publishedAwards().length, 1);
+  assert.deepEqual(publishedHotels().filter(x=>x.city==='Mekke').length, 2);
+  assert.deepEqual(publishedHotels().filter(x=>x.city==='Medine').length, 4);
+  assert.match(AWARDS[0].awardName, /Güvenilir Umre/i);
+  assert.ok(AWARDS[0].evidenceUrl.includes('turkiyegazetesi.com.tr'));
 });
 
 const hotel: VerifiedHotel = {

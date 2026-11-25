@@ -2,6 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Check, MapPin } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { publishedHotels } from '../data/trustContent';
+import { SiteMedia } from '../components/media/SiteMedia';
+import { BRAND_ASSETS } from '../data/brandAssets';
 
 export function HotelPropertyDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -44,7 +46,10 @@ export function HotelPropertyDetailPage() {
           </div>
           <div className="mt-16 grid gap-4 md:grid-cols-12">
             {hotel.heroImageUrl ? (
-              <img src={hotel.heroImageUrl} alt={hotel.name + ' onaylı otel görseli'} className="max-h-[700px] w-full object-cover md:col-span-12" />
+              <SiteMedia src={hotel.heroImageUrl}
+                fallback={hotel.city === 'Mekke' ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
+                alt={hotel.name + ' · Lebbeyk tanıtım görseli'}
+                className="max-h-[700px] w-full object-cover object-top md:col-span-12" />
             ) : (
               <div className="flex min-h-[320px] items-center justify-center bg-[#DDD0BC] text-sm text-[#745D47] md:col-span-12">
                 Onaylı otel görseli bulunmuyor.
