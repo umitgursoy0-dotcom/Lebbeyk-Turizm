@@ -18,7 +18,7 @@ export function GuestStoriesPage() {
         description="Lebbeyk Turizm gerçek misafir video röportajları ve doğrulanmış deneyim arşivi yayın ilkeleri."
       />
       <EditorialMasthead
-        index="06 / 20"
+        index="06"
         eyebrow="MİSAFİR DENEYİMLERİ · BELGESEL ARŞİV"
         title="Bir yolculuk. Binlerce his."
         description="Bu bölümde hiçbir zaman kurgusal yorum veya stok portre kullanılmaz. Gerçek misafirlerimizin yazılı ve görüntülü izinleriyle kaydedilen röportajlar yayına hazırlandıkça arşivde yer alır."
