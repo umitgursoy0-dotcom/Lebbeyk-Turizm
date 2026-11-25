@@ -1,113 +1,198 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, Building2 } from 'lucide-react';
 import { HOTELS } from '../data/editorialContent';
+import { publishedHotels } from '../data/trustContent';
 import { PageMeta } from '../components/PageMeta';
-import { ArchitecturalPlate } from '../components/ArchitecturalPlate';
+
+const portfolio = publishedHotels();
+const options = [
+  { value: 'all', label: 'İki Şehir' },
+  { value: 'Mekke', label: 'Mekke' },
+  { value: 'Medine', label: 'Medine' },
+] as const;
 
 export function AccommodationPage() {
-  const [city, setCity] = useState<'all' | 'Mekke' | 'Medine'>('all');
-
-  const items = city === 'all' ? HOTELS : HOTELS.filter((h) => h.city === city);
+  const [city, setCity] = useState<(typeof options)[number]['value']>('all');
+  const hotels = city === 'all' ? portfolio : portfolio.filter((hotel) => hotel.city === city);
+  const standards = city === 'all' ? HOTELS : HOTELS.filter((hotel) => hotel.city === city);
 
   return (
     <>
       <PageMeta
-        title="Konaklama Standartları"
-        description="Mekke ve Medine konaklama standartlarımız, yürüme erişimi kriterlerimiz ve şeffaf otel doğrulama ilkemiz."
+        title="Otellerimiz & Konaklama — Lebbeyk Turizm"
+        description="Mekke ve Medine otelleri, konaklama yaklaşımımız, doğrulanmış otel kayıtları ve şehir bazında konaklama standartları."
       />
 
-      <section className="border-b border-[#D7C5A5]/15 bg-[#0E0B09] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs tracking-[0.2em] text-[#B8975A]">
-                KONAKLAMA · DOĞRULANMIŞ MESAFE VE HUZUR STANDARDI
-              </p>
-              <h1 className="font-editorial text-4xl text-[#F3ECE0] sm:text-5xl lg:text-6xl">
-                İbadet Arasında Sakin Bir Dinlenme Alanı.
-              </h1>
-              <p className="text-sm leading-relaxed text-[#D7C5A5]/82 sm:text-base">
-                Sözleşmesi henüz kesinleşmemiş otel isimlerini veya tahmini mesafe rakamlarını
-                yayınlamıyoruz. Aşağıda Mekke ve Medine’de uyguladığımız konaklama sınıflarını
-                inceleyebilir, döneminize göre doğrulanmış otel listesi talep edebilirsiniz.
-              </p>
-            </div>
-
-            <div role="tablist" aria-label="Konaklama şehri" className="flex border border-[#D7C5A5]/20 bg-[#120E0B] p-1 self-start">
-              {(['all', 'Mekke', 'Medine'] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  role="tab"
-                  aria-selected={city === option}
-                  onClick={() => setCity(option)}
-                  className={`px-4 py-2 text-xs transition-colors ${
-                    city === option
-                      ? 'bg-[#B8975A] font-medium text-[#0B0A09]'
-                      : 'text-[#D7C5A5]/80 hover:text-[#F3ECE0]'
-                  }`}
-                >
-                  {option === 'all' ? 'İki Şehir' : option}
-                </button>
-              ))}
-            </div>
+      {/* Calm spatial editorial hero: hotel-like atmosphere, NOT a false hotel photograph. */}
+      <section className="relative isolate min-h-[600px] overflow-hidden bg-[#E9DDCA] text-[#241A13] lg:min-h-[730px]">
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-[68%] opacity-90"
+          aria-hidden="true"
+          style={{
+            background:
+              'radial-gradient(ellipse 47% 50% at 80% 50%,rgba(221,185,123,.7),transparent 80%),linear-gradient(118deg,transparent 10%,rgba(172,126,65,.13) 67%,rgba(83,56,30,.27) 100%)',
+          }}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[-14%] hidden w-[58%] items-end justify-center lg:flex">
+          <div className="absolute bottom-[-120px] h-[92%] w-[83%] rounded-t-[45%] border-[42px] border-[#B89C73]/17 bg-gradient-to-t from-[#B08C5A]/20 to-[#F6F0E5]/10 shadow-[0_0_130px_rgba(136,95,45,.07)]" />
+          <div className="absolute bottom-[-120px] h-[76%] w-[59%] rounded-t-[46%] border-[20px] border-[#896642]/12" />
+        </div>
+        <div className="lbk-container relative z-10 flex min-h-[600px] flex-col justify-end pb-24 pt-36 lg:min-h-[730px] lg:pb-28">
+          <p className="font-mono text-xs tracking-[.13em] text-[#77542D]">
+            LEBBEYK / MEKKE & MEDİNE KONAKLAMA
+          </p>
+          <h1 className="mt-7 max-w-[990px] font-editorial text-[clamp(4.4rem,9.3vw,10rem)] leading-[.97] tracking-[-.025em]">
+            Otellerimiz <span className="block italic text-[#84603A]">& Konaklama.</span>
+          </h1>
+          <p className="mt-8 max-w-[680px] text-base leading-[1.9] text-[#514133] sm:text-lg">
+            Kutsal şehirlerde rahat bir dinlenme, ibadete ayrılan zamanı da güzelleştirir.
+            Konaklama yaklaşımımızı ve teyit edilen otel seçeneklerimizi keşfedin.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-7 text-xs font-medium tracking-[.04em] text-[#715A43]">
+            <span>MEKKE</span><span className="text-[#987E5B]">/</span><span>MEDİNE</span><span className="text-[#987E5B]">/</span><span>ŞEFFAF BİLGİ</span>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#0B0A09] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1380px] space-y-8 px-6 lg:px-10">
-          {items.map((hotel) => (
-            <article
-              key={hotel.id}
-              className="grid grid-cols-1 items-stretch border border-[#D7C5A5]/15 bg-[#120E0B] lg:grid-cols-12"
-            >
-              <div className="lg:col-span-5">
-                <ArchitecturalPlate
-                  variant={hotel.visualPlate}
-                  verifiedImageUrl={hotel.verifiedImageUrl}
-                  alt={hotel.name}
-                  caption={`${hotel.city} · ${hotel.categoryLabel}`}
-                  className="h-64 w-full lg:h-full"
-                />
-              </div>
-              <div className="flex flex-col justify-between p-7 lg:col-span-7 lg:p-10 space-y-6">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#B8975A]">
-                    <span>{hotel.city}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{hotel.categoryLabel}</span>
-                  </div>
-                  <h2 className="font-editorial text-3xl text-[#F3ECE0]">
-                    <Link
-                      to={`/konaklama/${hotel.slug}`}
-                      className="transition-colors hover:text-[#B8975A]"
-                    >
-                      {hotel.name}
-                    </Link>
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[#D7C5A5]/85">{hotel.summary}</p>
-                  <p className="text-xs text-[#D7C5A5]/65">
-                    Erişim Notu: {hotel.distanceContext} · {hotel.walkingAccessNote}
-                  </p>
-                </div>
+      <section className="bg-[#F6F0E5] py-20 text-[#241A13] lg:py-28">
+        <div className="lbk-container">
+          <div className="flex flex-wrap items-end justify-between gap-9 border-b border-[#8B7252]/25 pb-9">
+            <div>
+              <p className="font-mono text-xs tracking-[.1em] text-[#77542D]">KONAKLAMA ATLASI</p>
+              <h2 className="mt-4 font-editorial text-[clamp(3rem,5.4vw,6rem)] leading-[1.02]">
+                Size uygun <span className="italic text-[#8A6234]">mekânı keşfedin.</span>
+              </h2>
+            </div>
+            <div role="group" aria-label="Konaklama şehri filtresi" className="flex flex-wrap gap-x-5 gap-y-2">
+              {options.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={city === option.value}
+                  onClick={() => setCity(option.value)}
+                  className={
+                    'border-b-2 px-1 py-3 text-sm font-semibold transition-colors duration-300 ' +
+                    (city === option.value
+                      ? 'border-[#825C2E] text-[#241A13]'
+                      : 'border-transparent text-[#866F58] hover:border-[#B8975A] hover:text-[#38271B]')
+                  }
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D7C5A5]/12 pt-5">
-                  <p className="text-xs text-[#D7C5A5]/70">
-                    {hotel.suitabilityTags.join(' · ')}
-                  </p>
-                  <Link
-                    to={`/konaklama/${hotel.slug}`}
-                    className="inline-flex items-center gap-2 text-xs font-medium text-[#B8975A] hover:text-[#F3ECE0] whitespace-nowrap"
-                  >
-                    <span>Standart Detayını Gör</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+          <div className="mt-14 flex flex-wrap items-end justify-between gap-7">
+            <div>
+              <p className="font-mono text-xs tracking-[.12em] text-[#75522D]">DOĞRULANMIŞ OTEL PORTFÖYÜ</p>
+              <h3 className="mt-3 font-editorial text-[clamp(2.3rem,4.1vw,4.9rem)] leading-[1.07]">
+                Seçkin konaklama <span className="italic">seçenekleri.</span>
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-[#776351]">
+              {String(hotels.length).padStart(2, '0')} DOĞRULANMIŞ OTEL
+            </span>
+          </div>
+
+          {hotels.length === 0 ? (
+            <div className="mt-9 grid gap-8 border-y border-[#8B7252]/22 py-12 lg:grid-cols-12 lg:items-center">
+              <Building2 className="h-12 w-12 text-[#927247]/55 lg:col-span-2" strokeWidth={.9} aria-hidden="true" />
+              <div className="lg:col-span-7">
+                <h4 className="font-editorial text-3xl leading-[1.15] sm:text-4xl">Otel kayıtları doğrulanıyor.</h4>
+                <p className="mt-4 max-w-[650px] text-base leading-[1.85] text-[#65513E]">
+                  Şu anda teyit edilmiş otel portföyü yayımlanmıyor. Kesin otel adı, görsel,
+                  erişim mesafesi ve hizmet koşulları onaylanınca burada şehir bazında listelenecek.
+                  Aşağıda konaklama kriterlerimizi inceleyebilirsiniz.
+                </p>
               </div>
-            </article>
-          ))}
+              <Link to="/iletisim" className="inline-flex items-center gap-3 border-b border-[#75512D] pb-2 text-sm font-semibold text-[#593A1D] lg:col-span-3 lg:justify-self-end">
+                Otel Bilgisi İsteyin <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-10 grid gap-9 md:grid-cols-2">
+              {hotels.map((hotel) => (
+                <article key={hotel.id} className="group overflow-hidden bg-[#E9DDCB]">
+                  <div className="relative aspect-[5/3] overflow-hidden bg-[#D6C6AD]">
+                    {hotel.heroImageUrl ? (
+                      <img src={hotel.heroImageUrl} alt={hotel.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-[#795E3F]/45">
+                        <Building2 className="h-20 w-20" strokeWidth={.7} aria-hidden="true" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-8 sm:p-10">
+                    <p className="font-mono text-xs tracking-[.1em] text-[#7B572F]">{hotel.city}{hotel.district ? ' / ' + hotel.district : ''}</p>
+                    <h4 className="mt-4 font-editorial text-[clamp(2.25rem,3.5vw,4rem)] leading-[1.04]">{hotel.name}</h4>
+                    <p className="mt-5 text-base leading-[1.8] text-[#5D4C3E]">{hotel.summary}</p>
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#8B7252]/25 pt-6">
+                      <span className="inline-flex items-center gap-2 text-xs text-[#6E563E]">
+                        <MapPin className="h-4 w-4" /> {hotel.city}
+                      </span>
+                      <Link to={'/otellerimiz/' + hotel.slug} className="inline-flex items-center gap-2 text-sm font-semibold text-[#67451F]">
+                        Otel Detayı <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-24 flex flex-wrap items-end justify-between gap-7">
+            <div>
+              <p className="font-mono text-xs tracking-[.12em] text-[#75522D]">KONAKLAMA ANLAYIŞIMIZ</p>
+              <h3 className="mt-4 font-editorial text-[clamp(2.9rem,5vw,5.9rem)] leading-[1.05]">
+                İki şehir. <span className="italic text-[#8A6234]">Özenli bir yaklaşım.</span>
+              </h3>
+            </div>
+            <p className="max-w-[380px] text-sm leading-[1.9] text-[#665343]">
+              Aşağıdaki kayıtlar belirli bir otele ait değildir;
+              planlama sırasında değerlendirdiğimiz konaklama kriterlerini açıklar.
+            </p>
+          </div>
+
+          <div className="mt-12 border-t border-[#886A4A]/25">
+            {standards.map((standard, index) => (
+              <article key={standard.id} data-motion-reveal className="group grid gap-6 border-b border-[#886A4A]/25 py-11 lg:grid-cols-12 lg:items-start lg:gap-10 lg:py-14">
+                <div className="lg:col-span-1">
+                  <p className="font-mono text-xs text-[#825C2E]">{String(index + 1).padStart(2,'0')}</p>
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="font-mono text-xs tracking-[.09em] text-[#8C663A]">{standard.city} / KONAKLAMA KRİTERİ</p>
+                  <h4 className="mt-5 max-w-[600px] font-editorial text-[clamp(2.45rem,4.1vw,5rem)] leading-[1.045] transition-colors duration-500 group-hover:text-[#946C3C]">
+                    {standard.name}
+                  </h4>
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="text-base leading-[1.9] text-[#594737]">{standard.summary}</p>
+                  <p className="mt-5 font-mono text-xs leading-[1.8] text-[#826A53]">{standard.distanceContext}</p>
+                  <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
+                    {standard.suitabilityTags.map((tag) => <span key={tag} className="text-xs text-[#7A624A]">{tag}</span>)}
+                  </div>
+                </div>
+                <Link
+                  to={'/konaklama/' + standard.slug}
+                  aria-label={standard.name + ' kriterlerini incele'}
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#8C6B45]/50 text-[#63401F] transition-transform hover:translate-x-1 lg:col-span-1 lg:justify-self-end"
+                >
+                  <ArrowUpRight className="h-5 w-5" />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-6 bg-[#261B14] px-8 py-10 text-[#F6F0E5] sm:px-12">
+            <div>
+              <p className="font-mono text-xs text-[#D7BD88]">KONAKLAMA DANIŞMANLIĞI</p>
+              <h3 className="mt-3 font-editorial text-4xl">Size uygun seçenekleri birlikte değerlendirelim.</h3>
+            </div>
+            <Link to="/on-rezervasyon" className="lbk-action">
+              Yolculuğu Planlayın <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </>

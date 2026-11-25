@@ -10,6 +10,9 @@ import { SacredPlacesPage } from './pages/SacredPlacesPage';
 import { SacredPlaceDetailPage } from './pages/SacredPlaceDetailPage';
 import { AccommodationPage } from './pages/AccommodationPage';
 import { HotelDetailPage } from './pages/HotelDetailPage';
+import { HotelPropertyDetailPage } from './pages/HotelPropertyDetailPage';
+import { PressPage } from './pages/PressPage';
+import { AwardsPage } from './pages/AwardsPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { GuideHubPage } from './pages/GuideHubPage';
 import { GuideArticlePage } from './pages/GuideArticlePage';
@@ -74,6 +77,12 @@ export default function App() {
             <Route path="/konaklama" element={<AccommodationPage />} />
             {/* 19 Otel Detayı */}
             <Route path="/konaklama/:slug" element={<HotelDetailPage />} />
+            {/* Named and source-verified hotel inventory — separate from planning standards */}
+            <Route path="/otellerimiz" element={<AccommodationPage />} />
+            <Route path="/otellerimiz/:slug" element={<HotelPropertyDetailPage />} />
+            {/* Institutionally verified public recognition */}
+            <Route path="/basinda-biz" element={<PressPage />} />
+            <Route path="/odullerimiz" element={<AwardsPage />} />
             {/* 08 Hizmetlerimiz */}
             <Route path="/hizmetler" element={<ServicesPage />} />
             {/* 09 Umre Rehberi */}

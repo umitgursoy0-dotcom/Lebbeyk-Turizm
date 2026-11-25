@@ -14,12 +14,14 @@ const PRIMARY_NAV_ITEMS = [
 const SECONDARY_ITEMS = [
   { to: '/umre-takvimi', label: 'Umre Takvimi' },
   { to: '/ziyaret-noktalari', label: 'Ziyaret Noktaları' },
-  { to: '/konaklama', label: 'Konaklama' },
+  { to: '/otellerimiz', label: 'Otellerimiz & Konaklama' },
   { to: '/rehberlerimiz', label: 'Rehberlerimiz' },
   { to: '/misafir-deneyimleri', label: 'Misafir Deneyimleri' },
   { to: '/program-karsilastir', label: 'Program Karşılaştırma' },
   { to: '/sss', label: 'Sıkça Sorulan Sorular' },
   { to: '/kurumsal-belgeler', label: 'Kurumsal Belgeler' },
+  { to: '/basinda-biz', label: 'Basında Biz' },
+  { to: '/odullerimiz', label: 'Ödüllerimiz' },
   { to: '/iletisim', label: 'İletişim' },
 ];
 
@@ -98,16 +100,44 @@ export function Header() {
           </Link>
 
           <nav aria-label="Ana menü" className="hidden items-center gap-[clamp(12px,1.5vw,28px)] xl:flex">
-            {PRIMARY_NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                data-active={pathname === item.to || pathname.startsWith(item.to + '/') ? 'true' : 'false'}
-                className="lbk-nav-link whitespace-nowrap"
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {PRIMARY_NAV_ITEMS.map((item) =>
+              item.to === '/hakkimizda' ? (
+                <div key={item.to} className="group relative">
+                  <NavLink
+                    to={item.to}
+                    data-active={['/hakkimizda','/basinda-biz','/odullerimiz','/kurumsal-belgeler'].includes(pathname) ? 'true' : 'false'}
+                    className="lbk-nav-link whitespace-nowrap"
+                  >
+                    {item.label}
+                  </NavLink>
+                  <div className="invisible absolute left-[-24px] top-full z-[70] min-w-[220px] translate-y-2 border-t border-[#B8975A]/60 bg-[#18110C]/98 px-6 py-5 opacity-0 shadow-2xl backdrop-blur-xl transition-[opacity,transform,visibility] duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    {[
+                      { to: '/hakkimizda', label: 'Hakkımızda' },
+                      { to: '/basinda-biz', label: 'Basında Biz' },
+                      { to: '/odullerimiz', label: 'Ödüllerimiz' },
+                      { to: '/kurumsal-belgeler', label: 'Kurumsal Belgeler' },
+                    ].map((link) => (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        className="block border-b border-[#E7D9C6]/12 py-3 text-[13px] text-[#F3ECE0]/80 transition-colors hover:text-[#E0C58E] last:border-0"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  data-active={pathname === item.to || pathname.startsWith(item.to + '/') ? 'true' : 'false'}
+                  className="lbk-nav-link whitespace-nowrap"
+                >
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
           <div className="flex shrink-0 items-center gap-5">

@@ -40,6 +40,11 @@ jobs:
           npx playwright screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=1800 http://127.0.0.1:4173/umre-programlari /tmp/lebbeyk-atelier/programs-mobile.png
           npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/hakkimizda /tmp/lebbeyk-atelier/about-desktop.png
           npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/ /tmp/lebbeyk-atelier/home-desktop.png
+          npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/otellerimiz /tmp/lebbeyk-atelier/hotels-desktop.png
+          npx playwright screenshot --browser chromium --viewport-size="390,844" --wait-for-timeout=1800 http://127.0.0.1:4173/otellerimiz /tmp/lebbeyk-atelier/hotels-mobile.png
+          npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/basinda-biz /tmp/lebbeyk-atelier/press-desktop.png
+          npx playwright screenshot --browser chromium --viewport-size="1440,900" --wait-for-timeout=1800 http://127.0.0.1:4173/odullerimiz /tmp/lebbeyk-atelier/awards-desktop.png
+          node scripts/e2e-hospitality-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

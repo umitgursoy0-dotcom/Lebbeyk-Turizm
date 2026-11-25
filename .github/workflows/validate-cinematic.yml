@@ -24,5 +24,7 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: TypeScript check
         run: npm run lint
+      - name: Unit tests (tour filters and editorial provenance)
+        run: npm test
       - name: Build production frontend
         run: npm run build
