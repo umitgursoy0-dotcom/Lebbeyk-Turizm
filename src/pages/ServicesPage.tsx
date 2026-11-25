@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data/editorialContent';
 import { PageMeta } from '../components/PageMeta';
+import { EditorialMasthead } from '../components/design/EditorialMasthead';
 
 export function ServicesPage() {
   return (
@@ -10,68 +11,83 @@ export function ServicesPage() {
         title="Hizmetlerimiz"
         description="Lebbeyk Turizm umre hizmet yaklaşımı: hazırlık, ulaşım, Mekke ve Medine rehberlik eşliği ve dönüş organizasyonu."
       />
+      <EditorialMasthead
+        index="04 / 20"
+        eyebrow="HİZMETLERİMİZ · DÖRT AŞAMALI REFAKAT"
+        title="Her adımda özen."
+        description="Lebbeyk Turizm tüm operasyonunu yalnızca umre yolculuğunun hassasiyetine göre kurgular. Her hizmet kalemi kesin program kayıt aşamasında yazılı olarak teyit edilir."
+        photo="madinah"
+      >
+        <Link to="/on-rezervasyon" className="lbk-action">
+          Yolculuğunuzu Planlayın <ArrowUpRight className="h-4 w-4" />
+        </Link>
+      </EditorialMasthead>
 
-      <section className="border-b border-[#D7C5A5]/15 bg-[#0E0B09] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 lg:px-10">
-          <p className="text-xs tracking-[0.2em] text-[#B8975A]">
-            HİZMETLERİMİZ · DÖRT AŞAMALI REFAKAT
-          </p>
-          <h1 className="mt-3 max-w-3xl font-editorial text-4xl text-[#F3ECE0] sm:text-5xl lg:text-6xl">
-            Yolculuğun Her Safhasında Sakin, Planlı ve Şeffaf Destek.
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D7C5A5]/85 sm:text-base">
-            Lebbeyk Turizm tüm operasyonunu yalnızca umre yolculuğunun hassasiyetine göre kurgular.
-            Her hizmet kalemi kesin program kayıt aşamasında yazılı olarak teyit edilir.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-[#0B0A09] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1380px] space-y-8 px-6 lg:px-10">
-          {SERVICES.map((service) => (
-            <article
-              key={service.id}
-              className="grid grid-cols-1 gap-8 border border-[#D7C5A5]/15 bg-[#120E0B] p-8 lg:grid-cols-12 lg:p-10"
-            >
-              <div className="lg:col-span-4 space-y-2">
-                <p className="font-mono text-xs text-[#B8975A] tabular-nums">
-                  {service.number} · {service.stage}
-                </p>
-                <h2 className="font-editorial text-3xl text-[#F3ECE0]">{service.title}</h2>
-              </div>
-              <div className="lg:col-span-8 space-y-5">
-                <p className="text-base leading-relaxed text-[#F3ECE0]/85">{service.summary}</p>
-                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm text-[#D7C5A5]/82">
-                  {service.details.map((detail) => (
-                    <li key={detail} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-1.5 w-1.5 bg-[#B8975A] shrink-0" aria-hidden="true" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="border-t border-[#D7C5A5]/10 pt-4 text-xs text-[#D7C5A5]/60">
-                  {service.verificationNote}
-                </p>
-              </div>
-            </article>
-          ))}
-
-          <div className="flex flex-wrap items-center justify-between gap-6 border border-[#B8975A]/30 bg-[#14100C] p-8">
-            <div>
-              <h2 className="font-editorial text-3xl text-[#F3ECE0]">
-                Program Kapsamı Hakkında Birebir Görüşün
+      <section className="lbk-section bg-[#0B0A09]">
+        <div className="lbk-container">
+          <div data-motion-reveal className="mb-16 grid items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="lbk-overline">LEBBEYK HİZMET FELSEFESİ</p>
+              <h2 className="lbk-section-title mt-5">
+                Yolculuğun dört <span className="italic text-[#D9BA81]">safhası.</span>
               </h2>
-              <p className="mt-1 text-sm text-[#D7C5A5]/80">
+            </div>
+            <p className="lbk-lead max-w-[480px] lg:col-span-4">
+              Hazırlıktan dönüşe uzanan süreçte bilgi ve refakat, her aşamada görünür olmalı.
+            </p>
+          </div>
+
+          <div className="border-t border-[#D7C5A5]/18">
+            {SERVICES.map((service) => (
+              <article
+                key={service.id}
+                data-motion-reveal
+                className="lbk-editorial-row group grid grid-cols-1 gap-8 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16"
+              >
+                <div className="lg:col-span-1">
+                  <span className="lbk-number">{service.number}</span>
+                </div>
+                <div className="space-y-5 lg:col-span-4">
+                  <p className="lbk-overline">{service.stage}</p>
+                  <h3 className="font-editorial text-[clamp(2.6rem,3.9vw,5rem)] leading-[1.01] transition-colors duration-300 group-hover:text-[#D9BA81]">
+                    {service.title}
+                  </h3>
+                </div>
+                <div className="space-y-8 lg:col-span-7">
+                  <p className="max-w-[700px] text-[15px] leading-[2] text-[#F3ECE0]/78">
+                    {service.summary}
+                  </p>
+                  <div className="grid grid-cols-1 gap-x-9 gap-y-4 sm:grid-cols-2">
+                    {service.details.map((detail) => (
+                      <p key={detail} className="flex items-start gap-3 text-[13px] leading-[1.8] text-[#D7C5A5]/72">
+                        <span className="mt-2 h-px w-5 shrink-0 bg-[#B8975A]/70" aria-hidden="true" />
+                        {detail}
+                      </p>
+                    ))}
+                  </div>
+                  <p className="border-t border-[#D7C5A5]/12 pt-5 font-mono text-[10px] leading-[1.9] tracking-[.025em] text-[#D7C5A5]/50">
+                    {service.verificationNote}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-24 grid gap-9 bg-[#17120D] px-8 py-12 sm:px-12 lg:grid-cols-12 lg:items-end lg:py-16">
+            <div className="lg:col-span-8">
+              <p className="lbk-overline">BİREBİR DANIŞMANLIK</p>
+              <h2 className="mt-5 font-editorial text-[clamp(2.6rem,4.2vw,5.4rem)]">
+                Her yolculuğun <span className="italic text-[#D9BA81]">ritmi farklıdır.</span>
+              </h2>
+              <p className="mt-5 max-w-[560px] text-sm leading-[1.9] text-[#D7C5A5]/75">
                 Özel grup, aile veya bireysel umre planlamanız için ön talep oluşturabilirsiniz.
               </p>
             </div>
-            <Link
-              to="/on-rezervasyon"
-              className="inline-flex items-center gap-2 bg-[#B8975A] px-6 py-3 text-xs font-semibold text-[#0B0A09] hover:bg-[#D7C5A5]"
-            >
-              <span>Ön Rezervasyon</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="lg:col-span-4 lg:text-right">
+              <Link to="/on-rezervasyon" className="lbk-action">
+                Ön Rezervasyon <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
