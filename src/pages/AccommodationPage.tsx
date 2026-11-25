@@ -122,7 +122,7 @@ export function AccommodationPage() {
           ) : (
             <div className="mt-10 grid gap-9 md:grid-cols-2">
               {hotels.map((hotel) => (
-                <article key={hotel.id} className="group overflow-hidden bg-[#E9DDCB]">
+                <article key={hotel.id} className="lbk-card lbk-light-card group transition-shadow duration-500">
                   <div className="relative aspect-[5/3] overflow-hidden bg-[#D6C6AD]">
                     {hotel.heroImageUrl ? (
                       <SiteMedia
