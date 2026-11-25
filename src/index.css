@@ -366,6 +366,65 @@ button:disabled { cursor: not-allowed; }
     cursor: auto !important;
   }
 }
+/* LEBBEYK SANDSTONE GLASS SYSTEM
+   Scoped components only: no full-page glass and no blur on imagery.
+   Solid fallback is first, translucent surface comes second. */
+.lbk-glass {
+  --lbk-glass-radius: 22px;
+  position: relative;
+  border-radius: var(--lbk-glass-radius);
+  background-color: #EEE4D4;
+  border: 1px solid rgba(152, 117, 69, .28);
+  box-shadow: 0 15px 45px rgba(66, 44, 23, .09), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.lbk-glass--ivory {
+  color: #342719;
+  background-color: rgba(255, 250, 240, .82);
+  border-color: rgba(255,255,255,.72);
+  box-shadow: 0 16px 48px rgba(68,48,29,.09), inset 0 1px 0 rgba(255,255,255,.86);
+}
+.lbk-glass--champagne {
+  color: #352516;
+  background-color: rgba(224, 193, 140, .84);
+  border-color: rgba(255, 235, 191, .72);
+  box-shadow: 0 18px 48px rgba(59,39,17,.13), inset 0 1px 0 rgba(255,248,224,.66);
+}
+.lbk-glass--obsidian {
+  color: #F8EEDF;
+  background-color: rgba(26,21,17,.90);
+  border-color: rgba(213,177,113,.36);
+  box-shadow: 0 19px 54px rgba(10,8,6,.25), inset 0 1px 0 rgba(242,209,143,.1);
+}
+.lbk-glass--ivory, .lbk-glass--champagne, .lbk-glass--obsidian {
+  -webkit-backdrop-filter: blur(14px) saturate(112%);
+  backdrop-filter: blur(14px) saturate(112%);
+}
+.lbk-glass--obsidian {
+  -webkit-backdrop-filter: blur(19px) saturate(116%);
+  backdrop-filter: blur(19px) saturate(116%);
+}
+.lbk-glass--compact { --lbk-glass-radius: 14px; }
+.lbk-glass--plate { --lbk-glass-radius: 18px; }
+.lbk-glass--header {
+  background-color: rgba(18, 14, 11, .84);
+  border-bottom: 1px solid rgba(213,177,113,.24);
+  box-shadow: 0 12px 32px rgba(0,0,0,.13), inset 0 1px 0 rgba(246,220,166,.09);
+  -webkit-backdrop-filter: blur(18px) saturate(116%);
+  backdrop-filter: blur(18px) saturate(116%);
+}
+@media (max-width: 767px) {
+  .lbk-glass--ivory, .lbk-glass--champagne, .lbk-glass--obsidian,
+  .lbk-glass--header {
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lbk-glass--ivory { background-color: #FFFAF0; }
+  .lbk-glass--champagne { background-color: #E7C997; }
+  .lbk-glass--obsidian, .lbk-glass--header { background-color: #1B1510; }
+  .lbk-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 /* Interactive sand cursor only on fine-pointer devices, behind overlays and
    above ordinary content. Native cursor and keyboard focus remain intact. */
 .lbk-sand-cursor {
