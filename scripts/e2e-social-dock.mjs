@@ -20,6 +20,10 @@ try {
   const desktopUrls=await dock.locator('a').evaluateAll(nodes=>nodes.map(x=>x.getAttribute('href')));
   assert.deepEqual(desktopUrls,expected,'Desktop persistent dock must use the real social links');
   assert.equal(await dock.locator('a[target="_blank"][rel="noopener noreferrer"]').count(),3);
+  const heroH1 = page.getByRole('heading', { level: 1 });
+  const [dockBox, titleBox] = await Promise.all([dock.boundingBox(), heroH1.boundingBox()]);
+  assert.ok(dockBox && titleBox && dockBox.x + dockBox.width + 5 < titleBox.x,
+    'Fixed social rail must not overlap the cinematic hero title');
 
   const footer=page.getByRole('navigation',{name:'Lebbeyk sosyal medya bağlantıları'});
   assert.equal(await footer.locator('a').count(),3,'Footer must always expose social links');
