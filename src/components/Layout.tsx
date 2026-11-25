@@ -40,7 +40,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div
           role="region"
           aria-label="Program karşılaştırma çubuğu"
-          className="fixed bottom-4 right-6 z-30 flex items-center gap-4 border border-[#B8975A]/45 bg-[#16110E] px-5 py-3 shadow-2xl"
+          className="lbk-panel fixed bottom-4 right-6 z-30 flex items-center gap-4 border border-[#B8975A]/45 bg-[#16110E] px-5 py-3 shadow-2xl"
         >
           <div className="flex items-center gap-3 text-xs text-[#F3ECE0]">
             <Scale className="h-4 w-4 text-[#B8975A] shrink-0" />
@@ -51,7 +51,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/program-karsilastir"
-              className="bg-[#B8975A] px-3.5 py-1.5 text-xs font-medium text-[#0B0A09] transition-colors hover:bg-[#D7C5A5] whitespace-nowrap"
+              className="lbk-control bg-[#B8975A] px-3.5 py-1.5 text-xs font-medium text-[#0B0A09] transition-colors hover:bg-[#D7C5A5] whitespace-nowrap"
             >
               Karşılaştır
             </Link>
