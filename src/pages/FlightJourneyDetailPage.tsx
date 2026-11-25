@@ -90,7 +90,7 @@ export function FlightJourneyDetailPage() {
                 {icon:CalendarDays,label:'SÜRE',value:journey.nights+' gece · '+journey.days+' gün',note:'Kaynak uçuş listesindeki süre'},
                 {icon:Clock3,label:'HAVAYOLU',value:journey.carrier || 'Teyit edilecek',note:'Sadece kaynakta belirtilen havayolu gösterilir'},
               ].map((item)=>(
-                <div key={item.label} className="border-t border-[#8E6B42]/23 py-4">
+                <div key={item.label} className="lbk-glass lbk-glass--ivory p-5">
                   <div className="mb-4 flex items-center gap-3 text-[#8E683D]">
                     <item.icon className="h-4 w-4" strokeWidth={1.5}/>
                     <span className="font-mono text-xs tracking-[.12em]">{item.label}</span>
