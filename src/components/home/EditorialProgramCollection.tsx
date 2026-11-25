@@ -57,23 +57,23 @@ export function EditorialProgramCollection() {
   return (
     <section
       id="bolum-yolculuk"
-      className="relative bg-[#0E0B09] py-24 text-[#F3ECE0] lg:py-36"
+      className="relative bg-[#F6F0E5] py-24 text-[#342719] lg:py-36"
     >
       <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
         {/* Asymmetric Editorial Chapter Header */}
         <div data-motion-reveal
           className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12 lg:pb-16">
           <div className="lg:col-span-7">
-            <p className="micro-kicker text-[#B8975A]">
+            <p className="micro-kicker text-[#875E31]">
               BÖLÜM 04 · UMRE YOLCULUĞU KOLEKSİYONU
             </p>
-            <h2 className="mt-4 display-chapter text-[#F3ECE0]">
+            <h2 className="mt-4 display-chapter text-[#342719]">
               Yolculuğunuzun Ritmini Birlikte Kuralım.
             </h2>
           </div>
 
           <div className="flex flex-col gap-5 lg:col-span-5 lg:items-end lg:text-right">
-            <p className="max-w-md text-sm leading-relaxed text-[#D7C5A5]/78">
+            <p className="max-w-md text-sm leading-relaxed text-[#65513E]/78">
               Her kurgu, Mekke ve Medine arasındaki dingin dengeyi göstermek için hazırlanmış
               şeffaf bir planlama taslağıdır. Kesin tarih ve fiyatlar yalnızca doğrulanmış sezon
               yayınıyla ilan edilir.
@@ -81,23 +81,23 @@ export function EditorialProgramCollection() {
             <div className="flex flex-wrap items-center gap-6 text-xs tracking-[0.1em] uppercase">
               <Link
                 to="/umre-programlari"
-                className="inline-flex items-center gap-1.5 text-[#B8975A] transition-colors hover:text-[#F3ECE0] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-[#875E31] transition-colors hover:text-[#342719] whitespace-nowrap"
               >
                 <span>Detaylı Arama Sayfası</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/umre-takvimi"
-                className="text-[#D7C5A5]/72 transition-colors hover:text-[#F3ECE0] whitespace-nowrap"
+                className="text-[#65513E]/72 transition-colors hover:text-[#342719] whitespace-nowrap"
               >
                 Umre Takvimi
               </Link>
               {selectedSlugs.length > 0 && (
                 <Link
                   to="/program-karsilastir"
-                  className="inline-flex items-center gap-1.5 text-[#F3ECE0] underline underline-offset-4 hover:text-[#B8975A] whitespace-nowrap tabular-nums"
+                  className="inline-flex items-center gap-1.5 text-[#342719] underline underline-offset-4 hover:text-[#875E31] whitespace-nowrap tabular-nums"
                 >
-                  <Scale className="h-3.5 w-3.5 text-[#B8975A]" />
+                  <Scale className="h-3.5 w-3.5 text-[#875E31]" />
                   <span>Karşılaştır ({selectedSlugs.length})</span>
                 </Link>
               )}
@@ -106,12 +106,12 @@ export function EditorialProgramCollection() {
         </div>
 
         {/* Compact Refined Hairline Filter Strip (Zero dashboard boxes) */}
-        <div className="border-y border-[#D7C5A5]/14 py-5">
+        <div className="border-y border-[#8B7252]/14 py-5">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-3">
               <label
                 htmlFor="home-filter-month"
-                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#65513E]/60"
               >
                 Tercih Edilen Dönem
               </label>
@@ -121,10 +121,10 @@ export function EditorialProgramCollection() {
                 onChange={(e) =>
                   setFilters((prev) => ({ ...prev, preferredMonth: e.target.value }))
                 }
-                className="mt-1.5 w-full border-b border-[#D7C5A5]/25 bg-transparent py-2 text-sm text-[#F3ECE0] focus:border-[#B8975A] focus:outline-none"
+                className="mt-1.5 w-full border-b border-[#8B7252]/25 bg-transparent py-2 text-sm text-[#342719] focus:border-[#B8975A] focus:outline-none"
               >
                 {PREFERRED_MONTH_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-[#120E0B] text-[#F3ECE0]">
+                  <option key={opt.value} value={opt.value} className="bg-[#F6F0E5] text-[#342719]">
                     {opt.label}
                   </option>
                 ))}
@@ -134,7 +134,7 @@ export function EditorialProgramCollection() {
             <div className="lg:col-span-2">
               <label
                 htmlFor="home-filter-duration"
-                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#65513E]/60"
               >
                 Program Süresi
               </label>
@@ -147,19 +147,19 @@ export function EditorialProgramCollection() {
                     durationRange: e.target.value as ProgramFilterState['durationRange'],
                   }))
                 }
-                className="mt-1.5 w-full border-b border-[#D7C5A5]/25 bg-transparent py-2 text-sm text-[#F3ECE0] focus:border-[#B8975A] focus:outline-none"
+                className="mt-1.5 w-full border-b border-[#8B7252]/25 bg-transparent py-2 text-sm text-[#342719] focus:border-[#B8975A] focus:outline-none"
               >
-                <option value="all" className="bg-[#120E0B]">Tüm Süreler</option>
-                <option value="short" className="bg-[#120E0B]">Kısa (7–8 Gün)</option>
-                <option value="medium" className="bg-[#120E0B]">Dengeli (9–12 Gün)</option>
-                <option value="long" className="bg-[#120E0B]">Derinlik (13+ Gün)</option>
+                <option value="all" className="bg-[#F6F0E5]">Tüm Süreler</option>
+                <option value="short" className="bg-[#F6F0E5]">Kısa (7–8 Gün)</option>
+                <option value="medium" className="bg-[#F6F0E5]">Dengeli (9–12 Gün)</option>
+                <option value="long" className="bg-[#F6F0E5]">Derinlik (13+ Gün)</option>
               </select>
             </div>
 
             <div className="lg:col-span-2">
               <label
                 htmlFor="home-filter-occupancy"
-                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#65513E]/60"
               >
                 Oda Düzeni
               </label>
@@ -172,20 +172,20 @@ export function EditorialProgramCollection() {
                     roomOccupancy: e.target.value as RoomOccupancyOption | 'all',
                   }))
                 }
-                className="mt-1.5 w-full border-b border-[#D7C5A5]/25 bg-transparent py-2 text-sm text-[#F3ECE0] focus:border-[#B8975A] focus:outline-none"
+                className="mt-1.5 w-full border-b border-[#8B7252]/25 bg-transparent py-2 text-sm text-[#342719] focus:border-[#B8975A] focus:outline-none"
               >
-                <option value="all" className="bg-[#120E0B]">Tüm Oda Tipleri</option>
-                <option value="2-kisilik" className="bg-[#120E0B]">2 Kişilik Oda</option>
-                <option value="3-kisilik" className="bg-[#120E0B]">3 Kişilik Oda</option>
-                <option value="4-kisilik" className="bg-[#120E0B]">4 Kişilik Oda</option>
-                <option value="aile-odasi" className="bg-[#120E0B]">Aile Odası</option>
+                <option value="all" className="bg-[#F6F0E5]">Tüm Oda Tipleri</option>
+                <option value="2-kisilik" className="bg-[#F6F0E5]">2 Kişilik Oda</option>
+                <option value="3-kisilik" className="bg-[#F6F0E5]">3 Kişilik Oda</option>
+                <option value="4-kisilik" className="bg-[#F6F0E5]">4 Kişilik Oda</option>
+                <option value="aile-odasi" className="bg-[#F6F0E5]">Aile Odası</option>
               </select>
             </div>
 
             <div className="lg:col-span-1">
               <label
                 htmlFor="home-filter-travelers"
-                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#D7C5A5]/60"
+                className="block font-mono text-[12px] tracking-[0.1em] uppercase text-[#65513E]/60"
               >
                 Yolcu
               </label>
@@ -201,12 +201,12 @@ export function EditorialProgramCollection() {
                     travelerCount: Math.max(1, Math.min(20, Number(e.target.value) || 1)),
                   }))
                 }
-                className="mt-1.5 w-full border-b border-[#D7C5A5]/25 bg-transparent py-2 text-sm text-[#F3ECE0] tabular-nums focus:border-[#B8975A] focus:outline-none"
+                className="mt-1.5 w-full border-b border-[#8B7252]/25 bg-transparent py-2 text-sm text-[#342719] tabular-nums focus:border-[#B8975A] focus:outline-none"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 lg:col-span-4 lg:justify-end">
-              <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#D7C5A5]/82">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs text-[#65513E]/82">
                 <input
                   type="checkbox"
                   checked={filters.verifiedOnly}
@@ -222,7 +222,7 @@ export function EditorialProgramCollection() {
                 <button
                   type="button"
                   onClick={() => setFilters(DEFAULT_PROGRAM_FILTERS)}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#B8975A] hover:text-[#F3ECE0] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#875E31] hover:text-[#342719] whitespace-nowrap"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Sıfırla</span>
@@ -241,7 +241,7 @@ export function EditorialProgramCollection() {
               className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14"
             >
               {/* Dominant 7-Column Full-Bleed Architectural Plate */}
-              <div className="relative overflow-hidden lg:col-span-7">
+              <div className="lbk-card relative lg:col-span-7">
                 <div className="editorial-image-enter h-[360px] w-full sm:h-[460px] lg:h-[600px]">
                   <ArchitecturalPlate
                     variant={activeProgram.visualPlate}
@@ -260,7 +260,7 @@ export function EditorialProgramCollection() {
                 {/* Quiet overlapping editorial coordinates */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-[#0B0A09]/92 via-[#0B0A09]/45 to-transparent p-6 lg:p-8">
                   <div>
-                    <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#B8975A] tabular-nums">
+                    <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#E0C58E] tabular-nums">
                       0{activeIndex + 1} / 0{filteredPrograms.length} · {activeProgram.durationDays}{' '}
                       GÜN
                     </p>
@@ -269,7 +269,7 @@ export function EditorialProgramCollection() {
                       Medine
                     </p>
                   </div>
-                  <p className="hidden text-xs text-[#D7C5A5]/75 sm:block">
+                  <p className="hidden text-xs text-[#E8DAC5]/90 sm:block">
                     {activeProgram.departureSeasonLabel}
                   </p>
                 </div>
@@ -278,54 +278,54 @@ export function EditorialProgramCollection() {
               {/* 5-Column Asymmetric Editorial Narrative */}
               <div className="flex flex-col justify-between py-2 lg:col-span-5">
                 <div className="space-y-6">
-                  <div className="flex items-center gap-3 text-xs text-[#B8975A]">
+                  <div className="flex items-center gap-3 text-xs text-[#875E31]">
                     <span className="font-mono tracking-[0.2em] uppercase">
                       {activeProgram.status === 'verified'
                         ? 'Doğrulanmış Sezon'
                         : 'Planlama Kurgusu'}
                     </span>
-                    <span aria-hidden="true" className="text-[#D7C5A5]/35">
+                    <span aria-hidden="true" className="text-[#65513E]/35">
                       ·
                     </span>
-                    <span className="text-[#D7C5A5]/70 tabular-nums">
+                    <span className="text-[#65513E]/70 tabular-nums">
                       {filters.travelerCount} Yolcu Tercihi
                     </span>
                   </div>
 
-                  <h3 className="font-editorial text-4xl leading-[1.06] text-[#F3ECE0] sm:text-5xl">
+                  <h3 className="font-editorial text-4xl leading-[1.06] text-[#342719] sm:text-5xl">
                     {activeProgram.title}
                   </h3>
 
-                  <p className="text-base leading-relaxed text-[#D7C5A5]/84">
+                  <p className="text-base leading-relaxed text-[#65513E]/84">
                     {activeProgram.summary}
                   </p>
 
                   {/* Hairline Architectural Specifications (zero boxes) */}
-                  <dl className="divide-y divide-[#D7C5A5]/12 border-y border-[#D7C5A5]/12 text-xs">
+                  <dl className="divide-y divide-[#8B7252]/12 border-y border-[#8B7252]/12 text-xs">
                     <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <dt className="font-mono uppercase tracking-[0.16em] text-[#D7C5A5]/55">
+                      <dt className="font-mono uppercase tracking-[0.16em] text-[#65513E]/55">
                         Tarih Durumu
                       </dt>
-                      <dd className="text-right text-[#F3ECE0]/90">{activeProgram.dateLabel}</dd>
+                      <dd className="text-right text-[#342719]/90">{activeProgram.dateLabel}</dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <dt className="font-mono uppercase tracking-[0.16em] text-[#D7C5A5]/55">
+                      <dt className="font-mono uppercase tracking-[0.16em] text-[#65513E]/55">
                         Tarife
                       </dt>
-                      <dd className="text-right text-[#F3ECE0]/90">{activeProgram.priceLabel}</dd>
+                      <dd className="text-right text-[#342719]/90">{activeProgram.priceLabel}</dd>
                     </div>
                     <div className="flex items-baseline justify-between gap-4 py-3.5">
-                      <dt className="font-mono uppercase tracking-[0.16em] text-[#D7C5A5]/55">
+                      <dt className="font-mono uppercase tracking-[0.16em] text-[#65513E]/55">
                         Oda Düzeni
                       </dt>
-                      <dd className="text-right text-[#F3ECE0]/90">
+                      <dd className="text-right text-[#342719]/90">
                         {activeProgram.occupancyOptions.map(formatOccupancyLabel).join(' · ')}
                       </dd>
                     </div>
                   </dl>
 
                   {/* Highlights as refined quiet lines */}
-                  <ul className="space-y-2 text-sm text-[#D7C5A5]/78">
+                  <ul className="space-y-2 text-sm text-[#65513E]/78">
                     {activeProgram.highlights.slice(0, 2).map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <span className="mt-2 h-px w-4 shrink-0 bg-[#B8975A]" aria-hidden="true" />
@@ -336,10 +336,10 @@ export function EditorialProgramCollection() {
                 </div>
 
                 {/* Primary & Secondary Editorial Actions */}
-                <div className="mt-10 flex flex-wrap items-center gap-4 pt-6 border-t border-[#D7C5A5]/12">
+                <div className="mt-10 flex flex-wrap items-center gap-4 pt-6 border-t border-[#8B7252]/12">
                   <Link
                     to={`/umre-programlari/${activeProgram.slug}`}
-                    className="inline-flex items-center gap-3 bg-[#B8975A] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#0B0A09] transition-colors hover:bg-[#D7C5A5] whitespace-nowrap"
+                    className="lbk-action inline-flex items-center gap-3 bg-[#B8975A] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#0B0A09] transition-colors hover:bg-[#E0C58E] whitespace-nowrap"
                   >
                     <span>Kurgusu ve Akışı İncele</span>
                     <ArrowRight className="h-4 w-4" />
@@ -347,7 +347,7 @@ export function EditorialProgramCollection() {
 
                   <Link
                     to={`/on-rezervasyon?program=${activeProgram.slug}&yolcu=${filters.travelerCount}`}
-                    className="inline-flex items-center gap-2 border border-[#D7C5A5]/35 px-5 py-3.5 text-xs tracking-[0.14em] uppercase text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A] whitespace-nowrap"
+                    className="lbk-control inline-flex items-center gap-2 border border-[#8B7252]/35 px-5 py-3.5 text-xs tracking-[0.14em] uppercase text-[#342719] transition-colors hover:border-[#B8975A] hover:text-[#875E31] whitespace-nowrap"
                   >
                     Ön Talep Bırak
                   </Link>
@@ -358,8 +358,8 @@ export function EditorialProgramCollection() {
                     aria-pressed={isSelected(activeProgram.slug)}
                     className={`inline-flex items-center gap-2 py-2 text-xs transition-colors whitespace-nowrap ${
                       isSelected(activeProgram.slug)
-                        ? 'text-[#B8975A]'
-                        : 'text-[#D7C5A5]/68 hover:text-[#F3ECE0]'
+                        ? 'text-[#875E31]'
+                        : 'text-[#65513E]/68 hover:text-[#342719]'
                     }`}
                   >
                     {isSelected(activeProgram.slug) ? (
@@ -379,7 +379,7 @@ export function EditorialProgramCollection() {
             </div>
 
             {/* Interactive Horizontal Filmstrip Navigation Rail */}
-            <div className="mt-12 border-t border-[#D7C5A5]/14 pt-6">
+            <div className="mt-12 border-t border-[#8B7252]/14 pt-6">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div
                   role="tablist"
@@ -396,10 +396,10 @@ export function EditorialProgramCollection() {
                         aria-selected={selected}
                         onClick={() => setActiveIndex(idx)}
                         className={`group relative flex min-w-[200px] flex-col items-start gap-1 pb-3 text-left transition-colors ${
-                          selected ? 'text-[#F3ECE0]' : 'text-[#D7C5A5]/50 hover:text-[#D7C5A5]'
+                          selected ? 'text-[#342719]' : 'text-[#65513E]/50 hover:text-[#65513E]'
                         }`}
                       >
-                        <span className="font-mono text-[12px] tracking-[0.1em] tabular-nums text-[#B8975A]">
+                        <span className="font-mono text-[12px] tracking-[0.1em] tabular-nums text-[#875E31]">
                           0{idx + 1} · {prog.durationDays} GÜN
                         </span>
                         <span className="font-editorial text-lg leading-snug whitespace-nowrap">
@@ -408,7 +408,7 @@ export function EditorialProgramCollection() {
                         <span
                           aria-hidden="true"
                           className={`absolute inset-x-0 bottom-0 h-px transition-all duration-300 ${
-                            selected ? 'bg-[#B8975A]' : 'bg-transparent group-hover:bg-[#D7C5A5]/30'
+                            selected ? 'bg-[#B8975A]' : 'bg-transparent group-hover:bg-[#E0C58E]/30'
                           }`}
                         />
                       </button>
@@ -422,7 +422,7 @@ export function EditorialProgramCollection() {
                     type="button"
                     onClick={goPrev}
                     aria-label="Önceki program kurgusu"
-                    className="inline-flex h-11 w-11 items-center justify-center border border-[#D7C5A5]/25 text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A]"
+                    className="lbk-control inline-flex h-11 w-11 items-center justify-center border border-[#8B7252]/25 text-[#342719] transition-colors hover:border-[#B8975A] hover:text-[#875E31]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -430,7 +430,7 @@ export function EditorialProgramCollection() {
                     type="button"
                     onClick={goNext}
                     aria-label="Sonraki program kurgusu"
-                    className="inline-flex h-11 w-11 items-center justify-center border border-[#D7C5A5]/25 text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A]"
+                    className="lbk-control inline-flex h-11 w-11 items-center justify-center border border-[#8B7252]/25 text-[#342719] transition-colors hover:border-[#B8975A] hover:text-[#875E31]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -440,15 +440,15 @@ export function EditorialProgramCollection() {
           </div>
         ) : (
           /* Honest Enquiry-Focused Empty State (Zero fabricated dates or pricing) */
-          <div className="mt-16 grid grid-cols-1 gap-10 border-b border-[#D7C5A5]/14 pb-16 lg:grid-cols-12 lg:items-end">
+          <div className="mt-16 grid grid-cols-1 gap-10 border-b border-[#8B7252]/14 pb-16 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="micro-kicker text-[#B8975A]">DOĞRULANMIŞ SEZON BİLGİLENDİRMESİ</p>
-              <h3 className="mt-4 font-editorial text-3xl text-[#F3ECE0] sm:text-5xl">
+              <p className="micro-kicker text-[#875E31]">DOĞRULANMIŞ SEZON BİLGİLENDİRMESİ</p>
+              <h3 className="mt-4 font-editorial text-3xl text-[#342719] sm:text-5xl">
                 {filters.verifiedOnly
                   ? 'Kesin Tarihli Sezon Yayını Hazırlık Aşamasında.'
                   : 'Seçtiğiniz Ölçütlere Uyan Kurgu Bulunamadı.'}
               </h3>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D7C5A5]/82">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#65513E]/82">
                 {filters.verifiedOnly
                   ? 'Lebbeyk Turizm, doğrulanmamış uçuş saatleri, sözleşmesiz otel vaatleri veya tahmini fiyatlar yayınlamaz. Ön talebinizi bıraktığınızda sezon takvimi kesinleştiği anda öncelikli olarak bilgilendirilirsiniz.'
                   : 'Filtrelerinizi genişletebilir veya istediğiniz dönem ve aile düzeni için doğrudan kişisel danışmanlık talep edebilirsiniz.'}
@@ -457,7 +457,7 @@ export function EditorialProgramCollection() {
             <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
               <Link
                 to={`/on-rezervasyon?yolcu=${filters.travelerCount}`}
-                className="inline-flex items-center gap-3 bg-[#B8975A] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#0B0A09] transition-colors hover:bg-[#D7C5A5] whitespace-nowrap"
+                className="lbk-action inline-flex items-center gap-3 bg-[#B8975A] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#0B0A09] transition-colors hover:bg-[#E0C58E] whitespace-nowrap"
               >
                 <span>Ön Talep Oluştur</span>
                 <ArrowRight className="h-4 w-4" />
@@ -465,7 +465,7 @@ export function EditorialProgramCollection() {
               <button
                 type="button"
                 onClick={() => setFilters(DEFAULT_PROGRAM_FILTERS)}
-                className="border border-[#D7C5A5]/30 px-5 py-3.5 text-xs tracking-[0.12em] uppercase text-[#F3ECE0] hover:border-[#B8975A] whitespace-nowrap"
+                className="lbk-control border border-[#8B7252]/30 px-5 py-3.5 text-xs tracking-[0.12em] uppercase text-[#342719] hover:border-[#B8975A] whitespace-nowrap"
               >
                 Planlama Kurgularını Göster
               </button>
