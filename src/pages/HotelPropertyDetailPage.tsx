@@ -75,7 +75,7 @@ export function HotelPropertyDetailPage() {
               </p>
             )}
           </div>
-          <div className="space-y-12 lg:col-span-7">
+          <div className="lbk-glass lbk-glass--obsidian space-y-12 p-7 lg:col-span-7">
             <div>
               <h3 className="font-editorial text-4xl">Oda & Olanaklar</h3>
               <ul className="mt-7 grid gap-5 sm:grid-cols-2">
