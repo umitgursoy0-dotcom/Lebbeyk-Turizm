@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight, MapPin, Building2 } from 'lucide-react';
 import { HOTELS } from '../data/editorialContent';
 import { publishedHotels } from '../data/trustContent';
 import { PageMeta } from '../components/PageMeta';
+import { SiteMedia, mediaPath } from '../components/media/SiteMedia';
+import { BRAND_ASSETS } from '../data/brandAssets';
 
 const portfolio = publishedHotels();
 const options = [
@@ -26,6 +28,12 @@ export function AccommodationPage() {
 
       {/* Calm spatial editorial hero: hotel-like atmosphere, NOT a false hotel photograph. */}
       <section className="relative isolate min-h-[600px] overflow-hidden bg-[#E9DDCA] text-[#241A13] lg:min-h-[730px]">
+        <SiteMedia
+          src={mediaPath('hospitality-atmosphere.webp')}
+          fallback={BRAND_ASSETS.madinahEditorialPhotoUrl}
+          alt=""
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-[72%] object-cover opacity-35"
+        />
         <div
           className="pointer-events-none absolute inset-y-0 right-0 w-[68%] opacity-90"
           aria-hidden="true"
@@ -88,11 +96,11 @@ export function AccommodationPage() {
             <div>
               <p className="font-mono text-xs tracking-[.12em] text-[#75522D]">DOĞRULANMIŞ OTEL PORTFÖYÜ</p>
               <h3 className="mt-3 font-editorial text-[clamp(2.3rem,4.1vw,4.9rem)] leading-[1.07]">
-                Seçkin konaklama <span className="italic">seçenekleri.</span>
+                Konaklama <span className="italic">portföyümüz.</span>
               </h3>
             </div>
             <span className="font-mono text-xs text-[#776351]">
-              {String(hotels.length).padStart(2, '0')} DOĞRULANMIŞ OTEL
+              {String(hotels.length).padStart(2, '0')} TANITILAN OTEL
             </span>
           </div>
 
@@ -117,7 +125,12 @@ export function AccommodationPage() {
                 <article key={hotel.id} className="group overflow-hidden bg-[#E9DDCB]">
                   <div className="relative aspect-[5/3] overflow-hidden bg-[#D6C6AD]">
                     {hotel.heroImageUrl ? (
-                      <img src={hotel.heroImageUrl} alt={hotel.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                      <SiteMedia
+                        src={hotel.heroImageUrl}
+                        fallback={hotel.city === 'Mekke' ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
+                        alt={hotel.name + ' – Lebbeyk tarafından sağlanan otel tanıtım postu'}
+                        className="h-full w-full object-cover object-top transition-transform duration-1000 group-hover:scale-105"
+                      />
                     ) : (
                       <div className="flex h-full items-center justify-center text-[#795E3F]/45">
                         <Building2 className="h-20 w-20" strokeWidth={.7} aria-hidden="true" />
