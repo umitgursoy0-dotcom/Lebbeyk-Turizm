@@ -95,8 +95,8 @@ export function AppPromoSection() {
         <div className="relative isolate overflow-hidden rounded-[32px] border border-[#A68A60]/35 bg-[#241912] shadow-[0_40px_100px_rgba(40,27,17,.18)] lg:rounded-[42px]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{background:'radial-gradient(ellipse 65% 65% at 78% 32%,rgba(190,139,76,.30),transparent 68%),radial-gradient(ellipse 52% 70% at 3% 94%,rgba(145,94,47,.15),transparent 72%),linear-gradient(132deg,#251A13 15%,#392719 65%,#1A130F 100%)'}}/>
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-6 h-px bg-gradient-to-r from-transparent via-[#D9B987]/35 to-transparent" />
-          <div className="relative grid items-center gap-12 px-6 pb-10 pt-14 sm:px-10 lg:min-h-[730px] lg:grid-cols-[.95fr_1.05fr] lg:gap-5 lg:px-14 lg:pb-12 lg:pt-14 xl:px-20">
-            <div className="relative z-10">
+          <div className="relative grid min-w-0 items-center gap-12 px-6 pb-10 pt-14 sm:px-10 lg:min-h-[730px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6 lg:px-14 lg:pb-12 lg:pt-14 xl:px-20">
+            <div className="relative z-10 min-w-0">
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#D6B57B]/30 bg-[#D9B987]/10 px-4 py-2 font-mono text-[10px] uppercase tracking-[.15em] text-[#E3C18F]">
                 <Sparkles className="h-3.5 w-3.5" /> ÇOK YAKINDA · LEBBEYK APP
               </div>
@@ -124,13 +124,13 @@ export function AppPromoSection() {
                 Mevcut Dijital Yolculuk Merkezi'ni keşfet <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
-            <div aria-label="Lebbeyk mobil uygulaması konsept ekran ön izlemesi" className="relative mx-auto flex h-[470px] w-full max-w-[620px] items-center justify-center sm:h-[550px] lg:h-[650px]">
+            <div aria-label="Lebbeyk mobil uygulaması konsept ekran ön izlemesi" className="relative isolate mx-auto h-[430px] w-full min-w-0 max-w-[560px] overflow-visible sm:h-[530px] lg:h-[600px]">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_54%,rgba(234,191,121,.21),transparent_60%)]" />
               <div className="pointer-events-none absolute bottom-[4%] left-[10%] right-[10%] h-12 rounded-full bg-black/45 blur-2xl" />
-              <PhoneFrame variant="journey" className="absolute left-[1%] top-[17%] h-[66%] w-[40%] rotate-[-13deg] opacity-90 sm:left-[5%] sm:w-[35%] lg:left-[4%]"/>
-              <PhoneFrame variant="places" className="absolute right-[1%] top-[16%] h-[68%] w-[40%] rotate-[12deg] opacity-90 sm:right-[4%] sm:w-[35%] lg:right-[3%]"/>
-              <PhoneFrame variant="home" className="absolute left-1/2 top-[6%] z-10 h-[87%] w-[51%] -translate-x-1/2 sm:w-[46%] lg:w-[47%]"/>
-              <div className="absolute bottom-[1%] z-20 inline-flex items-center gap-2 rounded-full border border-[#D8B67E]/35 bg-[#1D1510]/78 px-5 py-2 font-mono text-[10px] tracking-[.09em] text-[#DDBF8D] backdrop-blur-md">
+              <PhoneFrame variant="journey" className="absolute left-[7%] top-[19%] z-[1] h-[65%] w-[34%] origin-center -rotate-[11deg] opacity-90"/>
+              <PhoneFrame variant="places" className="absolute right-[7%] top-[19%] z-[2] h-[65%] w-[34%] origin-center rotate-[11deg] opacity-90"/>
+              <PhoneFrame variant="home" className="absolute left-[30%] top-[9%] z-10 h-[79%] w-[40%]"/>
+              <div className="absolute bottom-[1%] left-1/2 z-20 inline-flex -translate-x-1/2 whitespace-nowrap items-center gap-2 rounded-full border border-[#D8B67E]/35 bg-[#1D1510]/78 px-5 py-2 font-mono text-[10px] tracking-[.09em] text-[#DDBF8D] backdrop-blur-md">
                 KONSEPT UYGULAMA ÖN İZLEMESİ
               </div>
             </div>
