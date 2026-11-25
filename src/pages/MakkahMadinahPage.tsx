@@ -116,7 +116,7 @@ export function MakkahMadinahPage() {
                 İki Kutsal Mescidi 3D Ortamda Karşılaştırın
               </h2>
             </div>
-            <div role="tablist" aria-label="3D şehir seçimi" className="flex border border-[#D7C5A5]/22 p-1 bg-[#0B0A09]">
+            <div role="tablist" aria-label="3D şehir seçimi" className="lbk-glass lbk-glass--obsidian lbk-glass--compact flex gap-1 p-1">
               <button
                 type="button"
                 role="tab"
