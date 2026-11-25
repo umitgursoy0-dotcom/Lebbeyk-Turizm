@@ -353,6 +353,28 @@ button:disabled { cursor: not-allowed; }
   :root { --lbk-radius-panel: 18px; --lbk-radius-card: 22px; }
 }
 
+/* Interactive sand cursor only on fine-pointer devices, behind overlays and
+   above ordinary content. Native cursor and keyboard focus remain intact. */
+.lbk-sand-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  contain: strict;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .lbk-sand-cursor { display: none; }
+}
+@media print {
+  header, footer, nav, .lbk-sand-atmosphere, .lbk-sand-cursor, button, .lbk-print-sheet ~ *, .lbk-print-sheet + * { display:none !important; }
+  html, body, #root, main { background: #fff !important; color: #111 !important; }
+  .lbk-print-sheet { display: block !important; position: fixed !important; inset: 0 !important; width:100% !important; height:auto !important; border:0 !important; box-shadow:none !important; background:white !important; color:black !important; padding: 12mm !important; z-index:9999 !important; }
+  .lbk-print-sheet * { color: #111 !important; }
+  @page { size: A4; margin: 12mm; }
+}
+
 /* Atmospheric sand remains non-interactive and above flat section backgrounds.
    It is visually subtle by design and never introduces page reflow. */
 /* Sand haze is painted into the beige surface itself, so it stays behind
