@@ -50,7 +50,7 @@ export function EditorialClosingExperience() {
                   <span className="font-mono text-xs tabular-nums text-[#B8975A]">
                     {srv.number}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#D7C5A5]/55">
+                  <span className="font-mono text-[12px] tracking-[0.09em] uppercase text-[#D7C5A5]/55">
                     {srv.stage}
                   </span>
                 </div>
@@ -170,7 +170,7 @@ export function EditorialClosingExperience() {
                         selected ? 'text-[#F3ECE0]' : 'text-[#D7C5A5]/58 hover:text-[#D7C5A5]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.2em] uppercase">
+                      <div className="flex items-center justify-between gap-3 font-mono text-[12px] tracking-[0.09em] uppercase">
                         <span className={selected ? 'text-[#B8975A]' : 'text-[#D7C5A5]/45'}>
                           0{idx + 1} · {story.journeyContext}
                         </span>
