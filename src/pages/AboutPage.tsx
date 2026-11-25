@@ -50,13 +50,13 @@ export function AboutPage() {
         </Link>
       </EditorialMasthead>
 
-      <section className="lbk-section bg-[#0B0A09]">
+      <section className="lbk-section lbk-surface--light">
         <div className="lbk-container">
           <div data-motion-reveal className="grid gap-8 pb-16 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <p className="lbk-overline">BİZİ BİZ YAPAN DÖRT İLKE</p>
               <h2 className="lbk-section-title mt-5">
-                Güvenin <span className="italic text-[#D9BA81]">sessiz dili.</span>
+                Güvenin <span className="italic text-[#8B6132]">sessiz dili.</span>
               </h2>
             </div>
             <div className="flex items-end lg:col-span-7">
@@ -67,7 +67,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="border-t border-[#D7C5A5]/20">
+          <div className="border-t border-[#382820]/18">
             {VALUES.map((value) => (
               <article
                 key={value.number}
@@ -77,19 +77,19 @@ export function AboutPage() {
                 <div className="lg:col-span-1">
                   <span className="lbk-number">{value.number}</span>
                 </div>
-                <h3 className="font-editorial text-[clamp(2.2rem,3.4vw,4.5rem)] leading-[1.02] text-[#F3ECE0] lg:col-span-5">
+                <h3 className="font-editorial text-[clamp(2.2rem,3.4vw,4.5rem)] leading-[1.07] text-[#241A13] lg:col-span-5">
                   {value.title}
                 </h3>
-                <p className="max-w-[610px] text-sm leading-[2] text-[#D7C5A5]/75 lg:col-span-6">
+                <p className="max-w-[610px] text-base leading-[1.9] text-[#5F4D3D] lg:col-span-6">
                   {value.description}
                 </p>
               </article>
             ))}
           </div>
 
-          <div data-motion-reveal className="mt-20 flex flex-col items-start justify-between gap-8 bg-[#16110E] px-8 py-12 sm:px-12 lg:flex-row lg:items-end lg:py-16">
+          <div data-motion-reveal className="mt-20 flex flex-col items-start justify-between gap-8 bg-[#16110E] px-8 py-12 text-[#F6F0E5] sm:px-12 lg:flex-row lg:items-end lg:py-16">
             <div>
-              <p className="lbk-overline">BELGELER VE ŞEFFAFLIK</p>
+              <p className="lbk-overline !text-[#D9BA81]">BELGELER VE ŞEFFAFLIK</p>
               <h2 className="mt-5 max-w-[780px] font-editorial text-[clamp(2.3rem,4vw,5rem)]">
                 Verdiğimiz sözün <span className="italic text-[#D9BA81]">arkasındayız.</span>
               </h2>
