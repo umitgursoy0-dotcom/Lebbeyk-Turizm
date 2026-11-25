@@ -13,7 +13,7 @@ export function ProgramsPage() {
       />
 
       <EditorialMasthead
-        index="01 / 20"
+        index="01"
         eyebrow="YOLCULUK KOLEKSİYONU · UMRE PROGRAMLARI"
         title="Her yolculuk bir niyetle başlar."
         description="Kutsal topraklara uzanan farklı yolculuk ritimlerini keşfedin. Programların süre, konaklama ve rehberlik ayrıntılarını karşılaştırın; kesin tarih ve fiyatlar yalnızca doğrulandığında yayınlanır."
