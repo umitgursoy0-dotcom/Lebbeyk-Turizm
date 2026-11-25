@@ -13,12 +13,12 @@ try {
   assert.ok((await page.locator('body').innerText()).includes('43 kayıt'),'All 43 source records must be represented');
   await page.getByRole('checkbox',{name:/Geçmiş dönem uçuşlarını/i}).check();
   assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('43 eşleşen plan'),'All 43 should appear when past is enabled');
-  await page.getByLabel('Dönem').selectOption('2027-01');
+  await page.getByRole('combobox',{name:/^Dönem/}).selectOption('2027-01');
   assert.ok((await page.locator('body').innerText()).replace(/\s+/g,' ').includes('15 eşleşen plan'),'January must contain 15 distinct source departures');
-  await page.getByLabel('Kalkış').selectOption('ESB');
+  await page.getByRole('combobox',{name:/^Kalkış/}).selectOption('ESB');
   assert.equal(await page.locator('article').count(),2,'January ESB filter should return two records');
-  await page.getByLabel('Kalkış').selectOption('all');
-  await page.getByLabel('Süre').selectOption('12');
+  await page.getByRole('combobox',{name:/^Kalkış/}).selectOption('all');
+  await page.getByRole('combobox',{name:/^Süre/}).selectOption('12');
   assert.equal(await page.locator('article').count(),1,'12-day source should be unique in January');
   await page.getByRole('link',{name:/uçuş planını incele/i}).first().click();
   await page.getByRole('heading',{name:/12 Günlük Umre/i,level:1}).waitFor();
@@ -36,7 +36,7 @@ try {
   await mobile.goto(base+'/umre-programlari',{waitUntil:'networkidle'});
   const sizes=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,window:window.innerWidth}));
   assert.ok(sizes.scroll<=sizes.window+3,'Mobile atlas overflow '+JSON.stringify(sizes));
-  await mobile.getByLabel('Dönem').selectOption('2027-01');
+  await mobile.getByRole('combobox',{name:/^Dönem/}).selectOption('2027-01');
   assert.ok((await mobile.locator('body').innerText()).includes('eşleşen plan'));
   assert.deepEqual(errors,[],'No browser errors');
   console.log('TOUR ATLAS E2E: PASS');
