@@ -15,6 +15,10 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Keep component tokens in Tailwind's components layer so existing utility
+   classes retain their intended final say on individual elements. */
+@layer components {
+
 :root {
   color-scheme: dark;
   --obsidian: #0B0A09;
@@ -388,4 +392,6 @@ button:disabled { cursor: not-allowed; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
 }
