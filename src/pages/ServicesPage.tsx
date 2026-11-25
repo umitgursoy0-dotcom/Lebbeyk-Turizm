@@ -12,7 +12,7 @@ export function ServicesPage() {
         description="Lebbeyk Turizm umre hizmet yaklaşımı: hazırlık, ulaşım, Mekke ve Medine rehberlik eşliği ve dönüş organizasyonu."
       />
       <EditorialMasthead
-        index="04 / 20"
+        index="04"
         eyebrow="HİZMETLERİMİZ · DÖRT AŞAMALI REFAKAT"
         title="Her adımda özen."
         description="Lebbeyk Turizm tüm operasyonunu yalnızca umre yolculuğunun hassasiyetine göre kurgular. Her hizmet kalemi kesin program kayıt aşamasında yazılı olarak teyit edilir."
