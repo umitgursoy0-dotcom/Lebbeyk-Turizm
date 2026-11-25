@@ -589,8 +589,8 @@ export function ArchitecturalExplorer3D({
             aria-label={`${activeViewpoint.title} tarihî ve mimari bilgi`}
             className={`lbk-glass lbk-glass--plate ${isLightScene ? "lbk-glass--ivory" : "lbk-glass--obsidian"} absolute right-6 top-44 z-30 max-h-[calc(100%-15rem)] w-[min(360px,calc(100vw-3rem))] overflow-y-auto border p-6 shadow-2xl lg:right-12 lg:top-44 ${
               isLightScene
-                ? 'border-[#1C1410]/18 bg-[#F6F1E7]/96 text-[#1C1410]'
-                : 'border-[#D7C5A5]/20 bg-[#110D0A]/96 text-[#F3ECE0]'
+                ? 'text-[#1C1410]'
+                : 'text-[#F3ECE0]'
             }`}
           >
             <div className="flex items-center justify-between gap-4 border-b pb-3 border-current/12">
@@ -919,8 +919,8 @@ export function ArchitecturalExplorer3D({
               aria-label={`${config.title} bakış açıları`}
               className={`lbk-glass lbk-glass--plate ${isLightScene ? "lbk-glass--ivory" : "lbk-glass--obsidian"} pointer-events-auto flex max-w-[min(940px,94vw)] flex-wrap items-center justify-center gap-1.5 border p-2 shadow-xl ${
                 isLightScene
-                  ? 'border-[#1C1410]/18 bg-[#F5F1E9]/98'
-                  : 'border-[#D7C5A5]/20 bg-[#120F0D]/96'
+                  ? 'text-[#1C1410]'
+                  : 'text-[#F3ECE0]'
               }`}
             >
               {config.viewpoints.map((vp, idx) => {
