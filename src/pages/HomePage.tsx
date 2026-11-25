@@ -7,6 +7,7 @@ import { CinematicHero } from '../components/home/CinematicHero';
 import { MakkahToMadinahTransition } from '../components/home/MakkahToMadinahTransition';
 import { EditorialProgramCollection } from '../components/home/EditorialProgramCollection';
 import { EditorialClosingExperience } from '../components/home/EditorialClosingExperience';
+import { BrandTrustChapter } from '../components/home/BrandTrustChapter';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,8 +134,11 @@ export function HomePage() {
          ===================================================================== */}
       <EditorialProgramCollection />
 
+      {/* CHAPTER 05 — HOTEL PORTFOLIO, VERIFIED AWARD AND PUBLISHED PRESS */}
+      <BrandTrustChapter />
+
       {/* =====================================================================
-          CHAPTER 05 — DOCUMENTARY STORYTELLING & MONUMENTAL CLOSING
+          CHAPTER 06 — DOCUMENTARY STORYTELLING & MONUMENTAL CLOSING
          ===================================================================== */}
       <EditorialClosingExperience />
     </>
