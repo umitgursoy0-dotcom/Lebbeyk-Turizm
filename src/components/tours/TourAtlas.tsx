@@ -1,75 +1,17 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, CalendarDays, CheckCircle2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
-import { SOURCE_FLIGHTS, localTodayIso, type SourceFlight } from '../../data/lebbeykTourInventory';
+import { ArrowRight, ArrowUpRight, CalendarDays, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { SOURCE_FLIGHTS, localTodayIso } from '../../data/lebbeykTourInventory';
 import { BRAND_ASSETS } from '../../data/brandAssets';
-import { SiteMedia, alternatingTourCover } from '../media/SiteMedia';
+import { TourCoverCard } from './TourCoverCard';
 
-const dateFormatter = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-function humanDate(iso: string) { return dateFormatter.format(new Date(iso + 'T12:00:00')); }
 function getMonth(iso: string) { return iso.slice(0, 7); }
-function norm(v: string) { return v.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function norm(v: string) { return v.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); }
 function sourceAirport(route: string) { return route.split('-')[0]; }
 const MONTHS = [...new Set(SOURCE_FLIGHTS.map((x) => getMonth(x.departureDate)))];
 const DURATIONS = [...new Set(SOURCE_FLIGHTS.map((x) => x.days))].sort((a,b)=>a-b);
 const AIRPORTS = [...new Set(SOURCE_FLIGHTS.map((x) => sourceAirport(x.departureRoute)))];
 const CARRIERS = [...new Set(SOURCE_FLIGHTS.map((x) => x.carrier).filter((x):x is string=>!!x))];
-
-function JourneyRow({item, index, today}: {item: SourceFlight; index: number; today: string}) {
-  const past = item.departureDate < today;
-  const flagged = item.reviewFlags.length > 0;
-  return (
-    <article className="group relative border-b border-[#77583A]/20 transition-colors duration-500 hover:bg-[#EDE1CE] hover:rounded-xl">
-      <Link
-        to={'/ucus-programlari/' + encodeURIComponent(item.id)}
-        className="relative grid gap-4 px-3 py-7 transition-[padding] duration-500 ease-out hover:px-5 sm:px-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-9"
-        aria-label={humanDate(item.departureDate) + ' çıkışlı ' + item.days + ' günlük uçuş planını incele'}
-      >
-        <div className="relative overflow-hidden rounded-xl lg:col-span-1">
-          <SiteMedia
-            src={alternatingTourCover(Number(item.id.split('-').at(-1)) - 1)}
-            fallback={Number(item.id.split('-').at(-1)) % 2 === 1 ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
-            alt=""
-            className="h-36 w-full object-cover sm:h-32 lg:h-[112px] lg:w-full"
-          />
-          <span className="absolute bottom-2 left-2 bg-[#24180F]/76 px-2 py-1 font-mono text-[11px] text-[#F8E5C7]">
-            {String(index+1).padStart(2,'0')}
-          </span>
-        </div>
-        <div className="lg:col-span-4">
-          <span className="font-mono text-[11px] tracking-[0.12em] text-[#8A6235]">UMRE YOLCULUĞU · {item.id.slice(-3)}</span>
-          <h3 className="mt-2 font-editorial text-[clamp(2.3rem,3.2vw,4.15rem)] font-medium leading-[1.05] tracking-[-0.023em] text-[#342117]">
-            {humanDate(item.departureDate)}
-          </h3>
-          <p className="mt-2 text-sm text-[#74604D]">{item.departureTime ? item.departureTime + ' · ' : ''}{item.departureRoute.replaceAll('-', ' → ')}</p>
-        </div>
-        <div className="grid grid-cols-2 gap-7 lg:col-span-4 lg:gap-10">
-          <div>
-            <span className="block text-[11px] font-semibold tracking-[.07em] text-[#997A58]">DÖNÜŞ</span>
-            <p className="mt-2 text-sm font-semibold text-[#453024]">{humanDate(item.returnDate)}</p>
-            <p className="mt-1 text-xs text-[#74604D]">{item.returnRoute.replaceAll('-', ' → ')}</p>
-          </div>
-          <div>
-            <span className="block text-[11px] font-semibold tracking-[.07em] text-[#997A58]">KONAKLAMA</span>
-            <p className="mt-2 font-editorial text-2xl font-medium text-[#453024]">{item.nights} gece</p>
-            <p className="text-xs text-[#74604D]">{item.days} gün · {item.carrier || 'Havayolu teyit edilecek'}</p>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 lg:col-span-2">
-          {past ? (
-            <span className="text-xs font-medium text-[#86705B]">Geçmiş tarih</span>
-          ) : (
-            <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#6A4A2A]">
-              <CheckCircle2 className="h-4 w-4" strokeWidth={1.5}/> Kaynak planı
-            </span>
-          )}
-          {flagged && <span className="text-xs text-[#A35232]">Süre teyidi gerekli</span>}
-        </div>
-        <ArrowUpRight className="hidden h-5 w-5 justify-self-end text-[#865E34] transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 lg:col-span-1 lg:block" />
-      </Link>
-    </article>
-  );
-}
 
 /**
  * Premium data-driven discovery. Independent from four older planning blueprint
@@ -93,7 +35,7 @@ export function TourAtlas() {
     if (airport !== 'all' && sourceAirport(item.departureRoute) !== airport) return false;
     if (airline !== 'all' && item.carrier !== airline) return false;
     if (query.trim()) {
-      const haystack=norm([item.departureDate,item.returnDate,item.departureRoute,item.returnRoute,item.days+' gün',item.carrier || '',humanDate(item.departureDate)].join(' '));
+      const haystack=norm([item.departureDate,item.returnDate,item.departureRoute,item.returnRoute,item.days+' gün',item.carrier || '',item.departureDate].join(' '));
       if(!haystack.includes(norm(query.trim())))return false;
     }
     return true;
@@ -204,9 +146,9 @@ export function TourAtlas() {
           </label>
         </div>
 
-        <div className="mt-10 border-t border-[#8B704C]/30" aria-live="polite">
-          {visible.length ? visible.map((item,index)=><JourneyRow key={item.id} item={item} index={index} today={today}/>) : (
-            <div className="py-24 text-center">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
+          {visible.length ? visible.map((item,index)=><TourCoverCard key={item.id} item={item} index={index} today={today}/>) : (
+            <div className="py-24 text-center sm:col-span-2 xl:col-span-4">
               <CalendarDays className="mx-auto h-10 w-10 text-[#A78A65]" strokeWidth={1} />
               <h3 className="mt-6 font-editorial text-4xl text-[#392619]">Bu tercihlerle uçuş bulunamadı.</h3>
               <p className="mx-auto mt-3 max-w-lg text-sm leading-[1.8] text-[#806951]">
