@@ -89,6 +89,7 @@ export function PreReservationPage() {
         title="Yolculuğunuz burada başlar."
         description="Bu form kesin satış veya ödeme taahhüdü oluşturmaz. Tercihleriniz sunucumuzda doğrulandıktan sonra güncel uçuş, otel ve tarife onayı için size dönüş yapılır."
         photo="makkah"
+        tone="light"
       />
 
       <section className="bg-[#0B0A09] py-14 lg:py-20">
