@@ -353,6 +353,25 @@ button:disabled { cursor: not-allowed; }
   :root { --lbk-radius-panel: 18px; --lbk-radius-card: 22px; }
 }
 
+/* Atmospheric sand remains non-interactive and above flat section backgrounds.
+   It is visually subtle by design and never introduces page reflow. */
+.lbk-sand-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: .66;
+  contain: strict;
+}
+@media (max-width: 760px) {
+  .lbk-sand-atmosphere { opacity: .44; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lbk-sand-atmosphere { opacity: .30; }
+}
+
 /* Small details that make the design language feel crafted. */
 .lbk-nav-link {
   position: relative;
