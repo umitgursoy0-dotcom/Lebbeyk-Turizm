@@ -6,6 +6,7 @@ import { BRAND_ASSETS } from '../data/brandAssets';
 const PRIMARY_NAV_ITEMS = [
   { to: '/umre-programlari', label: 'Umre Programları' },
   { to: '/mekke-medine', label: 'Mekke & Medine' },
+  { to: '/otellerimiz', label: 'Otellerimiz' },
   { to: '/umre-rehberi', label: 'Umre Rehberi' },
   { to: '/hizmetler', label: 'Hizmetlerimiz' },
   { to: '/hakkimizda', label: 'Kurumsal' },
@@ -14,7 +15,6 @@ const PRIMARY_NAV_ITEMS = [
 const SECONDARY_ITEMS = [
   { to: '/umre-takvimi', label: 'Umre Takvimi' },
   { to: '/ziyaret-noktalari', label: 'Ziyaret Noktaları' },
-  { to: '/otellerimiz', label: 'Otellerimiz & Konaklama' },
   { to: '/rehberlerimiz', label: 'Rehberlerimiz' },
   { to: '/misafir-deneyimleri', label: 'Misafir Deneyimleri' },
   { to: '/program-karsilastir', label: 'Program Karşılaştırma' },
