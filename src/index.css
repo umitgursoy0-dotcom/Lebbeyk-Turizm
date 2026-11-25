@@ -40,6 +40,15 @@
   --lbk-edge: clamp(22px, 4.3vw, 86px);
   --lbk-max: 1680px;
   --lbk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Shared tactile geometry and light-surface palette */
+  --lbk-radius-control: 12px;
+  --lbk-radius-action: 14px;
+  --lbk-radius-panel: 22px;
+  --lbk-radius-card: 28px;
+  --lbk-surface-cream: #F6F0E5;
+  --lbk-surface-sand: #EFE4D3;
+  --lbk-surface-warm: #E9DDCB;
+  --lbk-text-on-light: #342719;
 }
 
 html {
@@ -190,7 +199,8 @@ button:disabled { cursor: not-allowed; }
   border: 0;
   border-bottom: 1px solid rgba(231, 217, 198, 0.33);
   background-color: rgba(255, 255, 255, 0.015);
-  border-radius: 0;
+  border-radius: var(--lbk-radius-control);
+  padding-inline: 12px;
   transition: border-color 280ms ease, background-color 280ms ease;
 }
 .lbk-field input:not([type="checkbox"]):focus,
@@ -210,6 +220,7 @@ button:disabled { cursor: not-allowed; }
   min-height: 52px;
   padding: 15px 25px;
   background: var(--lbk-gold);
+  border-radius: var(--lbk-radius-action);
   color: var(--lbk-ink);
   font: 700 12px/1.4 var(--font-sans);
   letter-spacing: 0.07em;
@@ -219,6 +230,7 @@ button:disabled { cursor: not-allowed; }
 .lbk-action:hover { background: #E0C58E; transform: translateY(-2px); }
 .lbk-action--text {
   background: none;
+  border-radius: 0;
   border-bottom: 1px solid rgba(224, 197, 142, 0.62);
   color: #E0C58E;
   min-height: 42px;
@@ -307,6 +319,7 @@ button:disabled { cursor: not-allowed; }
 .lbk-editorial-row:hover { border-color: rgba(224,197,142,.65); }
 .lbk-editorial-row:last-child { border-bottom: 1px solid var(--lbk-line); }
 .lbk-feature-plate {
+  border-radius: var(--lbk-radius-card);
   position: relative;
   overflow: hidden;
   background: #17120D;
@@ -318,6 +331,27 @@ button:disabled { cursor: not-allowed; }
   transition: transform 1.4s var(--lbk-ease);
 }
 .lbk-feature-plate:hover img { transform: scale(1.055); }
+
+/* Refined component geometry: editorial full-bleed stages remain square. */
+.lbk-panel { border-radius: var(--lbk-radius-panel); overflow: hidden; }
+.lbk-card { border-radius: var(--lbk-radius-card); overflow: hidden; }
+.lbk-control { border-radius: var(--lbk-radius-control); }
+.lbk-light-panel {
+  background: var(--lbk-surface-sand);
+  color: var(--lbk-text-on-light);
+  border: 1px solid rgba(115, 83, 49, .14);
+  box-shadow: 0 16px 40px rgba(54, 35, 19, .055);
+}
+.lbk-light-card {
+  background: var(--lbk-surface-warm);
+  color: var(--lbk-text-on-light);
+  border: 1px solid rgba(115, 83, 49, .12);
+  box-shadow: 0 20px 48px rgba(54, 35, 19, .07);
+}
+.lbk-light-card:hover { box-shadow: 0 26px 58px rgba(54, 35, 19, .11); }
+@media (max-width: 640px) {
+  :root { --lbk-radius-panel: 18px; --lbk-radius-card: 22px; }
+}
 
 /* Small details that make the design language feel crafted. */
 .lbk-nav-link {
