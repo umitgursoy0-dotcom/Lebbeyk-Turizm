@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { BRAND_ASSETS } from '../data/brandAssets';
 
 const PRIMARY_NAV_ITEMS = [
@@ -11,7 +11,7 @@ const PRIMARY_NAV_ITEMS = [
   { to: '/hakkimizda', label: 'Kurumsal' },
 ];
 
-const MOBILE_EXTRA_ITEMS = [
+const SECONDARY_ITEMS = [
   { to: '/umre-takvimi', label: 'Umre Takvimi' },
   { to: '/ziyaret-noktalari', label: 'Ziyaret Noktaları' },
   { to: '/konaklama', label: 'Konaklama' },
@@ -31,127 +31,158 @@ export function Header() {
   const isHome = pathname === '/';
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 48);
-    };
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 38);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
 
-  const headerPositionClass = isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0';
-  const headerSurfaceClass =
-    isHome && !scrolled && !mobileOpen
-      ? 'border-b border-transparent bg-gradient-to-b from-[#0B0A09]/80 via-[#0B0A09]/35 to-transparent'
-      : 'border-b border-[#D7C5A5]/14 bg-[#0B0A09]/94';
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const oldOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = oldOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  const backgroundClass = mobileOpen || scrolled || !isHome
+    ? 'border-b border-[#B8975A]/16 bg-[#0D0A08]/94 backdrop-blur-2xl'
+    : 'border-b border-transparent bg-gradient-to-b from-[#080706]/82 via-[#080706]/36 to-transparent';
 
   return (
-    <header
-      className={`${headerPositionClass} z-40 transition-colors duration-500 ${headerSurfaceClass}`}
-    >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-6 lg:h-20 lg:px-12">
-        {/* Zone 1: Authentic Lebbeyk Brand Mark (uses verified SVG logo when configured) */}
-        <Link
-          to="/"
-          onClick={() => setMobileOpen(false)}
-          className="font-editorial text-lg tracking-[0.26em] text-[#F3ECE0] transition-colors hover:text-[#B8975A] whitespace-nowrap shrink-0 lg:text-[1.35rem]"
-          aria-label="Lebbeyk Turizm Ana Sayfa"
-        >
-          {BRAND_ASSETS.officialLogoSvgUrl && !logoError ? (
-            <img
-              src={BRAND_ASSETS.officialLogoSvgUrl}
-              alt="Lebbeyk Turizm"
-              referrerPolicy="no-referrer"
-              onError={() => setLogoError(true)}
-              className="h-12 w-auto max-w-[130px] object-contain sm:h-14 lg:h-[66px] lg:max-w-[160px]"
-            />
-          ) : (
-            'LEBBEYK TURİZM'
-          )}
-        </Link>
+    <header className={'z-50 ' + (isHome ? 'fixed inset-x-0 top-0 ' : 'sticky top-0 ')}>
+      {/* One ornamental stroke; never an enclosing gold rectangular frame. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+        style={{ background: 'linear-gradient(90deg,transparent,rgba(224,197,142,.65),transparent)' }}
+        aria-hidden="true"
+      />
 
-        {/* Zone 2: 5 concise single-line editorial navigation links */}
-        <nav
-          aria-label="Ana gezinme"
-          className="hidden lg:flex items-center gap-8 text-[13px] tracking-[0.04em] text-[#D7C5A5]/82"
-        >
-          {PRIMARY_NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `group relative py-1 whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[#F3ECE0] ${
-                  isActive ? 'text-[#F3ECE0]' : ''
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 -bottom-0.5 h-px bg-[#B8975A] transition-transform duration-300 origin-left ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                  />
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Zone 3: 1 Primary Action + Mobile Drawer Toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+      <div className={'relative z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ' + backgroundClass}>
+        <div className="lbk-container flex h-[82px] items-center justify-between gap-6 lg:h-[92px]">
           <Link
-            to="/on-rezervasyon"
+            to="/"
             onClick={() => setMobileOpen(false)}
-            className="hidden sm:inline-flex items-center justify-center border border-[#B8975A]/75 bg-transparent px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] text-[#F3ECE0] uppercase transition-colors duration-200 hover:bg-[#B8975A] hover:text-[#0B0A09] whitespace-nowrap shrink-0"
+            aria-label="Lebbeyk Turizm ana sayfa"
+            className="relative z-10 flex shrink-0 items-center gap-4"
           >
-            Ön Rezervasyon
+            {BRAND_ASSETS.officialLogoSvgUrl && !logoError ? (
+              <img
+                src={BRAND_ASSETS.officialLogoSvgUrl}
+                alt="Lebbeyk Turizm"
+                referrerPolicy="no-referrer"
+                onError={() => setLogoError(true)}
+                className="h-[60px] w-auto max-w-[155px] object-contain lg:h-[72px] lg:max-w-[175px]"
+              />
+            ) : (
+              <span className="font-editorial text-2xl text-[#D9BA81]">Lebbeyk Turizm</span>
+            )}
+            <span
+              className="hidden border-l border-[#B8975A]/35 pl-4 font-mono text-[9px] leading-[1.8] tracking-[0.16em] text-[#D7C5A5]/55 2xl:block"
+              aria-hidden="true"
+            >
+              KUTSAL TOPRAKLARA
+              <br />
+              ÖZENLİ BİR YOLCULUK
+            </span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
-            className="inline-flex h-11 w-11 items-center justify-center border border-[#D7C5A5]/25 text-[#F3ECE0] transition-colors hover:border-[#B8975A] hover:text-[#B8975A] lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          className="border-t border-[#D7C5A5]/15 bg-[#0B0A09] px-6 py-6 lg:hidden"
-        >
-          <nav aria-label="Mobil gezinme" className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-            {[...PRIMARY_NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item) => (
+          <nav aria-label="Ana menü" className="hidden items-center gap-[clamp(12px,1.5vw,28px)] xl:flex">
+            {PRIMARY_NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `py-2.5 text-sm border-b border-[#D7C5A5]/10 transition-colors ${
-                    isActive ? 'text-[#B8975A] font-medium' : 'text-[#F3ECE0]/85 hover:text-[#B8975A]'
-                  }`
-                }
+                data-active={pathname === item.to || pathname.startsWith(item.to + '/') ? 'true' : 'false'}
+                className="lbk-nav-link whitespace-nowrap"
               >
                 {item.label}
               </NavLink>
             ))}
           </nav>
-          <div className="mt-5">
+
+          <div className="flex shrink-0 items-center gap-5">
+            <Link
+              to="/on-rezervasyon"
+              className="group hidden items-center gap-3.5 border-b border-[#B8975A]/70 pb-2 pt-2 font-mono text-[10px] uppercase tracking-[.12em] text-[#E0C58E] transition-colors hover:border-[#F6F0E5] hover:text-[#F6F0E5] sm:inline-flex"
+            >
+              Ön Rezervasyon
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <button
+              type="button"
+              aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
+              aria-expanded={mobileOpen}
+              aria-controls="lebbeyk-navigation-panel"
+              onClick={() => setMobileOpen((value) => !value)}
+              className="flex h-11 w-11 items-center justify-center border-l border-[#B8975A]/24 pl-3 text-[#F6F0E5] transition-colors hover:text-[#E0C58E] xl:hidden"
+            >
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation is a full-screen editorial index rather than a vertical button grid. */}
+      {mobileOpen && (
+        <div
+          id="lebbeyk-navigation-panel"
+          className="fixed inset-0 z-40 overflow-y-auto bg-[#0D0A08] text-[#F6F0E5] xl:hidden"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-35"
+            aria-hidden="true"
+            style={{
+              background: 'radial-gradient(ellipse 55% 70% at 95% 65%,rgba(184,151,90,.16),transparent 70%)',
+            }}
+          />
+          <div className="lbk-container relative flex min-h-screen flex-col pb-12 pt-[130px]">
+            <p className="lbk-overline">LEBBEYK / KEŞİF DİZİNİ</p>
+            <nav aria-label="Mobil ana menü" className="mt-7 flex flex-col">
+              {PRIMARY_NAV_ITEMS.map((item, index) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileOpen(false)}
+                  className="group flex items-center justify-between gap-8 border-t border-[#E7D9C6]/18 py-3.5"
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="lbk-number">0{index + 1}</span>
+                    <span className="font-editorial text-[clamp(2.2rem,7.4vw,4.8rem)] leading-[.99] tracking-[-.05em] transition-colors group-hover:text-[#E0C58E]">
+                      {item.label}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-[#B8975A]" />
+                </NavLink>
+              ))}
+            </nav>
+            <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E7D9C6]/16 pt-8 sm:grid-cols-3">
+              {SECONDARY_ITEMS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileOpen(false)}
+                  className="text-xs leading-relaxed text-[#D7C5A5]/75 transition-colors hover:text-[#E0C58E]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
             <Link
               to="/on-rezervasyon"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center bg-[#B8975A] px-5 py-3 text-xs font-medium tracking-[0.14em] uppercase text-[#0B0A09]"
+              className="lbk-action mt-10 self-start"
             >
-              Ön Rezervasyon Oluştur
+              Yolculuğunuzu Planlayın <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
