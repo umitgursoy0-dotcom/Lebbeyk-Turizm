@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, ArrowUpRight, BookOpenText, Check, ChevronRight, ClipboardCheck,
-  Film, HandHeart, Headphones, MapPinned, Plane, ShieldCheck, Sparkles, Suitcase,
+  Film, HandHeart, Headphones, MapPinned, Plane, ShieldCheck, Sparkles, Luggage,
   Users, Waves, type LucideIcon,
 } from 'lucide-react';
 import { INCLUDED_SERVICES } from '../../data/lebbeykTourInventory';
@@ -80,7 +80,7 @@ export function WhyLebbeykChapter() {
 }
 
 const serviceIcons: LucideIcon[] = [
-  Plane, Waves, Users, Suitcase, MapPinned, ShieldCheck, BookOpenText, Headphones, HandHeart,
+  Plane, Waves, Users, Luggage, MapPinned, ShieldCheck, BookOpenText, Headphones, HandHeart,
 ];
 const preferred = [
   'Gidiş-dönüş uçak bileti',
@@ -136,7 +136,7 @@ export function ServiceGalleryChapter() {
 const stages: { title: string; text: string; Icon: LucideIcon }[] = [
   { title: 'Niyet & ön görüşme', text: 'İhtiyaçlarınızı, tarih ve süre tercihlerinizi paylaşın.', Icon: Users },
   { title: 'Programınızı seçin', text: 'Uçuş, oda ve hizmet ayrıntılarını birlikte değerlendirin.', Icon: ClipboardCheck },
-  { title: 'Hazırlığınızı tamamlayın', text: 'Belgeler ve ibadet hazırlığı için dijital rehberden yararlanın.', Icon: Suitcase },
+  { title: 'Hazırlığınızı tamamlayın', text: 'Belgeler ve ibadet hazırlığı için dijital rehberden yararlanın.', Icon: Luggage },
   { title: 'Mekke & Medine', text: 'Ziyaret noktalarını ve yolculuk rehberini keşfedin.', Icon: MapPinned },
   { title: 'Dönüş & hatıralar', text: 'Dönüş sürecini tamamlayın; deneyiminizi paylaşın.', Icon: HandHeart },
 ];
