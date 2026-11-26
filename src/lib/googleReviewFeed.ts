@@ -172,23 +172,21 @@ export function hasReviewCredentials(): boolean {
   );
 }
 
-/** Live data is requested on each page entry; 10 min server reuse prevents unnecessary Google API billing. */
-let cache: { at: number; data: ReviewFeed } | null = null;
+/**
+ * Never persist or cache Google Maps review content. A short-lived in-flight
+ * promise only deduplicates simultaneous incoming requests.
+ */
 let inflight: Promise<ReviewFeed> | null = null;
 export async function getGoogleReviewFeed(): Promise<ReviewFeed> {
   if (!hasReviewCredentials()) return base(null);
-  if (cache && Date.now() - cache.at < 10 * 60 * 1000) return cache.data;
   if (inflight) return inflight;
   inflight = (async () => {
     try {
-      const data = process.env.GOOGLE_BUSINESS_LOCATION_NAME
+      return process.env.GOOGLE_BUSINESS_LOCATION_NAME
         ? await businessProfileFeed()
         : await placesFeed();
-      cache = { at: Date.now(), data };
-      return data;
     } catch (error) {
       console.error('Google reviews feed unavailable:', error instanceof Error ? error.message : 'unknown');
-      // Never return stale reviews indefinitely or silently fabricate testimonials.
       return { ...base(null), status: 'error' as const };
     } finally {
       inflight = null;
