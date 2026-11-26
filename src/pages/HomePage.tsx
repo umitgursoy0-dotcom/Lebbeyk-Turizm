@@ -10,6 +10,9 @@ import { EditorialClosingExperience } from '../components/home/EditorialClosingE
 import { BrandTrustChapter } from '../components/home/BrandTrustChapter';
 import { GuestGoogleReviews } from '../components/home/GuestGoogleReviews';
 import { AppPromoSection } from '../components/home/AppPromoSection';
+import {
+  WhyLebbeykChapter, ServiceGalleryChapter, JourneyStepsChapter, GuestInterviewTeaser,
+} from '../components/home/HomeEditorialEnhancements';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,22 +134,32 @@ export function HomePage() {
         </Suspense>
       </section>
 
+      {/* CHAPTER 04 — WHY LEBBEYK: BRAND & PREPARATION PHILOSOPHY */}
+      <WhyLebbeykChapter />
+
       {/* =====================================================================
-          CHAPTER 04 — REIMAGINED EDITORIAL UMRAH COLLECTION
+          CHAPTER 05 — REIMAGINED EDITORIAL UMRAH COLLECTION
          ===================================================================== */}
       <EditorialProgramCollection />
 
-      {/* CHAPTER 05 — GOOGLE TESTIMONIALS; FILTERING AND SOURCE DISCLOSED */}
+      {/* CHAPTER 06 — SERVICE ATLAS AND THE FIVE-STAGE UMRAH JOURNEY */}
+      <ServiceGalleryChapter />
+      <JourneyStepsChapter />
+
+      {/* CHAPTER 07 — GOOGLE TESTIMONIALS; FILTERING AND SOURCE DISCLOSED */}
       <GuestGoogleReviews />
 
-      {/* CHAPTER 06 — HOTEL PORTFOLIO, VERIFIED AWARD AND PUBLISHED PRESS */}
+      {/* CHAPTER 08 — VIDEO INTERVIEW TEASER; REAL FOOTAGE ONLY WHEN VERIFIED */}
+      <GuestInterviewTeaser />
+
+      {/* CHAPTER 09 — HOTEL PORTFOLIO, VERIFIED AWARD AND PUBLISHED PRESS */}
       <BrandTrustChapter />
 
-      {/* CHAPTER 07 — MOBILE APP PREVIEW: PENULTIMATE HOMEPAGE CHAPTER */}
+      {/* CHAPTER 10 — MOBILE APP PREVIEW: PENULTIMATE HOMEPAGE CHAPTER */}
       <AppPromoSection />
 
       {/* =====================================================================
-          CHAPTER 08 — DOCUMENTARY STORYTELLING & MONUMENTAL CLOSING
+          CHAPTER 11 — DOCUMENTARY STORYTELLING & MONUMENTAL CLOSING
          ===================================================================== */}
       <EditorialClosingExperience />
     </>
