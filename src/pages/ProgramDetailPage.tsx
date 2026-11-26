@@ -5,6 +5,7 @@ import { formatOccupancyLabel } from '../lib/programFilters';
 import { useComparison } from '../context/ComparisonContext';
 import { PageMeta } from '../components/PageMeta';
 import { ArchitecturalPlate } from '../components/ArchitecturalPlate';
+import { TourBookingPanel, MobileTourBookingBar } from '../components/tours/TourBookingPanel';
 
 export function ProgramDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -97,15 +98,19 @@ export function ProgramDetailPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <ArchitecturalPlate
-                variant={program.visualPlate}
-                verifiedImageUrl={program.verifiedImageUrl}
-                alt={program.title}
-                caption={`${program.makkahNights} Gece Mekke · ${program.madinahNights} Gece Medine`}
-                className="h-72 w-full lg:h-full"
-              />
+            <div id="tur-fiyat-secimi" className="min-w-0 scroll-mt-28 lg:col-span-5">
+              <TourBookingPanel title={program.title} days={program.durationDays} programSlug={program.slug} />
             </div>
+          </div>
+
+          <div className="mt-9 overflow-hidden rounded-2xl">
+            <ArchitecturalPlate
+              variant={program.visualPlate}
+              verifiedImageUrl={program.verifiedImageUrl}
+              alt={program.title}
+              caption={`${program.makkahNights} Gece Mekke · ${program.madinahNights} Gece Medine`}
+              className="h-44 w-full sm:h-56"
+            />
           </div>
 
           {/* Key Structural Facts Strip */}
@@ -203,6 +208,7 @@ export function ProgramDetailPage() {
           </aside>
         </div>
       </section>
+      <MobileTourBookingBar title={program.title} days={program.durationDays} programSlug={program.slug} />
     </>
   );
 }
