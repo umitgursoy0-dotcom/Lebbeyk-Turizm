@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - design/cinematic-journey-01
+      - main
   pull_request:
     branches:
       - main
