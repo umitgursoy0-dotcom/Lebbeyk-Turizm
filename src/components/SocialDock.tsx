@@ -17,6 +17,7 @@ const socialIcons = {
  */
 export function SocialDock() {
   const { pathname } = useLocation();
+  const isTourDetail = pathname.startsWith('/ucus-programlari/') || pathname.startsWith('/umre-programlari/');
   const [open, setOpen] = useState(false);
   const mobileRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +77,7 @@ export function SocialDock() {
       <div
         ref={mobileRef}
         className="fixed left-4 z-[35] lg:hidden"
-        style={{ bottom: 'calc(18px + env(safe-area-inset-bottom, 0px))' }}
+        style={{ bottom: isTourDetail ? 'calc(94px + env(safe-area-inset-bottom, 0px))' : 'calc(18px + env(safe-area-inset-bottom, 0px))' }}
       >
         {open && (
           <nav
