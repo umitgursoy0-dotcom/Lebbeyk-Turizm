@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
 import { contactEnquirySchema, preReservationSchema } from './src/lib/validation.ts';
+import { getGoogleReviewFeed } from './src/lib/googleReviewFeed.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -119,6 +120,13 @@ async function createApp() {
       firestoreConfigured,
       timestamp: new Date().toISOString(),
     });
+  });
+
+  // Live, server-side Google review feed. Never expose Google API/OAuth credentials.
+  app.get('/api/google-reviews', async (_req: Request, res: Response) => {
+    const feed = await getGoogleReviewFeed();
+    res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=180');
+    res.status(200).json(feed);
   });
 
   // Dynamic Turkish sitemap.xml
