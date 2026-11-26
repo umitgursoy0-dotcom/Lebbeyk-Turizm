@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PREFERRED_MONTH_OPTIONS, UMRAH_PROGRAMS } from '../data/programs';
+import { SOURCE_FLIGHTS } from '../data/lebbeykTourInventory';
 import { preReservationSchema, type SubmissionConfirmation } from '../lib/validation';
 import { PageMeta } from '../components/PageMeta';
 import { EditorialMasthead } from '../components/design/EditorialMasthead';
@@ -9,7 +10,8 @@ import { COMPANY_CONFIG } from '../data/companyConfig';
 
 export function PreReservationPage() {
   const [searchParams] = useSearchParams();
-  const initialProgram = searchParams.get('program') || UMRAH_PROGRAMS[1].slug;
+  const flight = SOURCE_FLIGHTS.find(item => item.id === searchParams.get('ucus'));
+  const initialProgram = flight ? 'ucus-talebi' : (searchParams.get('program') || UMRAH_PROGRAMS[1].slug);
   const initialMonth = searchParams.get('donem') && searchParams.get('donem') !== 'all'
     ? searchParams.get('donem')!
     : '2026-12';
@@ -19,14 +21,14 @@ export function PreReservationPage() {
   const [formData, setFormData] = useState({
     programSlug: initialProgram,
     preferredMonth: initialMonth,
-    durationPreference: '10-gun' as '7-gun' | '10-gun' | '14-gun' | 'esnek',
+    durationPreference: (['7-gun','10-gun','14-gun'].includes(searchParams.get('sure') || '') ? searchParams.get('sure') : 'esnek') as '7-gun' | '10-gun' | '14-gun' | 'esnek',
     travelerCount: initialTravelers,
-    roomOccupancy: '2-kisilik' as '2-kisilik' | '3-kisilik' | '4-kisilik' | 'aile-odasi',
+    roomOccupancy: (['2-kisilik','3-kisilik','4-kisilik','aile-odasi'].includes(searchParams.get('oda') || '') ? searchParams.get('oda') : '2-kisilik') as '2-kisilik' | '3-kisilik' | '4-kisilik' | 'aile-odasi',
     departureCity: 'İstanbul',
     fullName: '',
     email: '',
     phone: '',
-    specialNotes: '',
+    specialNotes: flight ? 'İlgilendiğim uçuş planı: ' + flight.id + ' · Hareket: ' + flight.departureDate + ' · ' + flight.days + ' gün. Uçuş, oda ve ücret bilgileri teyit edilecektir.' : '',
     kvkkConsent: false,
   });
 
@@ -198,6 +200,10 @@ export function PreReservationPage() {
                     <h2 className="font-editorial text-3xl text-[#F3ECE0]">
                       01. Program Kurgusu ve Dönem Tercihi
                     </h2>
+                    {flight && <div className="rounded-xl border border-[#B8975A]/35 bg-[#C5A170]/10 p-4 text-sm leading-relaxed text-[#E5D0AE]">
+                      <strong className="text-[#ECD4AA]">Seçilen uçuş:</strong> {flight.id} · {flight.departureDate} · {flight.days} gün.
+                      <span className="mt-1 block text-xs text-[#C9B69A]">Tur kodu ve tarihiniz özel notlarınıza eklendi; kesin fiyat ve müsaitlik teyide tabidir.</span>
+                    </div>}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div className="sm:col-span-2">
                         <label htmlFor="pre-program" className="block text-xs text-[#D7C5A5]/80 mb-2">
@@ -216,6 +222,7 @@ export function PreReservationPage() {
                               {p.title} ({p.durationDays} Gün)
                             </option>
                           ))}
+                          <option value="ucus-talebi">Tarih ve kodu seçilmiş uçuş planı</option>
                           <option value="ozel-aile-grubu">Özel Aile / Grup Talebi</option>
                         </select>
                       </div>
