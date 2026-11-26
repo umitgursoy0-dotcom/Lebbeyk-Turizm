@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Plane } f
 import { PageMeta } from '../components/PageMeta';
 import { BRAND_ASSETS } from '../data/brandAssets';
 import { SiteMedia, alternatingTourCover } from '../components/media/SiteMedia';
+import { TourBookingPanel, MobileTourBookingBar } from '../components/tours/TourBookingPanel';
 import {
   SOURCE_FLIGHTS, PERIOD_PRICES, MAKKAH_VISITS, MADINAH_VISITS, INCLUDED_SERVICES,
 } from '../data/lebbeykTourInventory';
@@ -37,10 +38,7 @@ export function FlightJourneyDetailPage() {
   const tariff=PERIOD_PRICES.find(x=>x.days===journey.days &&
     (x.period.toLocaleLowerCase('tr-TR')===monthName(journey.departureDate).toLocaleLowerCase('tr-TR') ||
     (x.period==='Mart (Şevval)' && journey.departureDate.slice(5,7)==='03')));
-  const contactText=encodeURIComponent(
-    'Merhaba Lebbeyk Turizm. '+journey.id+' numaralı '+turkishDate(journey.departureDate)+
-    ' hareketli '+journey.days+' günlük umre uçuş planı için güncel fiyat, otel ve kontenjan bilgisi alabilir miyim?'
-  );
+
 
   return (
     <>
@@ -56,8 +54,9 @@ export function FlightJourneyDetailPage() {
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#140D08]/94 via-[#140D08]/68 to-[#140D08]/15" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-[#140D08] to-transparent"/>
-        <div className="lbk-container flex min-h-[660px] flex-col justify-end pb-20 pt-36 lg:pb-24">
-          <Link to="/umre-programlari" className="mb-10 inline-flex items-center gap-3 self-start border-b border-[#B8975A]/80 pb-2 text-sm text-[#E7D9C6]">
+        <div className="lbk-container grid min-h-[660px] items-center gap-12 pb-14 pt-32 lg:grid-cols-[minmax(0,1.22fr)_minmax(340px,.78fr)] lg:pb-20 lg:pt-36">
+          <div className="min-w-0">
+          <Link to="/umre-programlari" className="mb-8 inline-flex items-center gap-3 self-start border-b border-[#B8975A]/80 pb-2 text-sm text-[#E7D9C6]">
             <ArrowLeft className="h-4 w-4"/> Yolculuk atlasına dön
           </Link>
           <p className="font-mono text-[11px] tracking-[.14em] text-[#E0C58E]">LEBBEYK / {journey.id} · KAYNAK UÇUŞ PLANI</p>
@@ -73,10 +72,24 @@ export function FlightJourneyDetailPage() {
             Bu kayıttaki yıl sezon bağlamından çıkarılmıştır. Uçuş, otel, fiyat, kontenjan
             ve kesin program kapsamı yetkili onayını bekliyor.
           </p>
+          </div>
+          <div id="tur-fiyat-secimi" className="min-w-0 scroll-mt-28">
+            <TourBookingPanel title={turkishDate(journey.departureDate)+' · '+journey.days+' Günlük Umre'} days={journey.days} departureDate={journey.departureDate} flightId={journey.id} tariff={tariff} />
+          </div>
         </div>
       </section>
 
-      <section className="bg-[#F6F0E5] py-20 text-[#2E1F15] lg:py-28">
+      <nav aria-label="Tur detayları hızlı erişim" className="sticky top-0 z-30 overflow-x-auto border-b border-[#AF906A]/25 bg-[#F7F0E6]/95 text-[#5B4028] shadow-sm backdrop-blur-lg lg:top-[70px]">
+        <div className="lbk-container flex min-w-max items-center gap-6 py-3 text-xs font-semibold sm:gap-9">
+          <a href="#tur-fiyat-secimi" className="hover:text-[#AB7944]">Fiyat & Oda</a>
+          <a href="#tur-ucus" className="hover:text-[#AB7944]">Uçuş Bilgileri</a>
+          <a href="#tur-hizmetler" className="hover:text-[#AB7944]">Dahil Hizmetler</a>
+          <a href="#tur-ziyaretler" className="hover:text-[#AB7944]">Ziyaretler</a>
+          <a href="#tur-fiyat-detay" className="hover:text-[#AB7944]">Ücret Detayları</a>
+        </div>
+      </nav>
+
+      <section id="tur-ucus" className="scroll-mt-28 bg-[#F6F0E5] py-20 text-[#2E1F15] lg:py-28">
         <div className="lbk-container">
           <p className="font-mono text-xs tracking-[.13em] text-[#865A29]">01 / UÇUŞ VE PROGRAM BİLGİLERİ</p>
           <div className="mt-7 grid gap-10 border-t border-[#8E6B42]/25 pt-10 lg:grid-cols-12">
@@ -109,7 +122,7 @@ export function FlightJourneyDetailPage() {
         </div>
       </section>
 
-      <section className="bg-[#261910] py-20 text-[#F6F0E5] lg:py-28">
+      <section id="tur-hizmetler" className="scroll-mt-28 bg-[#261910] py-20 text-[#F6F0E5] lg:py-28">
         <div className="lbk-container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs tracking-[.12em] text-[#E0C58E]">02 / PAKETE DAHİL HİZMETLER</p>
@@ -135,7 +148,7 @@ export function FlightJourneyDetailPage() {
         </div>
       </section>
 
-      <section className="bg-[#EFE5D6] py-20 text-[#2C1C13] lg:py-28">
+      <section id="tur-ziyaretler" className="scroll-mt-28 bg-[#EFE5D6] py-20 text-[#2C1C13] lg:py-28">
         <div className="lbk-container">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -176,7 +189,7 @@ export function FlightJourneyDetailPage() {
         </div>
       </section>
 
-      <section className="bg-[#F6F0E5] py-20 text-[#2C1C13] lg:py-28">
+      <section id="tur-fiyat-detay" className="scroll-mt-28 bg-[#F6F0E5] py-20 text-[#2C1C13] lg:py-28">
         <div className="lbk-container grid gap-11 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-xs tracking-[.12em] text-[#865A29]">04 / DÖNEMSEL ÜCRET REFERANSI</p>
@@ -222,8 +235,8 @@ export function FlightJourneyDetailPage() {
             </h2>
           </div>
           <div className="flex flex-col gap-4 lg:col-span-4 lg:items-end">
-            <a href={'https://wa.me/905461922522?text='+contactText} target="_blank" rel="noopener noreferrer" className="lbk-action">
-              Bu Tur İçin Bilgi Al <ArrowUpRight className="h-4 w-4" />
+            <a href="#tur-fiyat-secimi" className="lbk-action">
+              Oda Seçimi ve Fiyat Bilgisi <ArrowUpRight className="h-4 w-4" />
             </a>
             <Link to="/on-rezervasyon" className="inline-flex items-center gap-3 border-b border-[#E0C58E]/50 pb-2 text-sm text-[#D7C5A5]">
               Genel Ön Rezervasyon <ArrowUpRight className="h-4 w-4"/>
@@ -231,6 +244,7 @@ export function FlightJourneyDetailPage() {
           </div>
         </div>
       </section>
+      <MobileTourBookingBar title={turkishDate(journey.departureDate)+' · '+journey.days+' Günlük Umre'} days={journey.days} departureDate={journey.departureDate} flightId={journey.id} />
     </>
   );
 }
