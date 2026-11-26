@@ -125,7 +125,7 @@ async function createApp() {
   // Live, server-side Google review feed. Never expose Google API/OAuth credentials.
   app.get('/api/google-reviews', async (_req: Request, res: Response) => {
     const feed = await getGoogleReviewFeed();
-    res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=180');
+    res.set('Cache-Control', 'no-store');
     res.status(200).json(feed);
   });
 
