@@ -21,7 +21,8 @@ export const COMPANY_CONFIG: CompanyConfig = {
   slogan: 'Hep Birlikte Lebbeyk Diyelim.',
   coreMessage: 'Bir Niyetle Başlayan Yolculuk.',
   phone: readEnv('VITE_COMPANY_PHONE'),
-  whatsapp: readEnv('VITE_COMPANY_WHATSAPP'),
+  // Existing Lebbeyk contact number already used on tour pages; production env overrides it.
+  whatsapp: readEnv('VITE_COMPANY_WHATSAPP') ?? '905461922522',
   email: readEnv('VITE_COMPANY_EMAIL'),
   address: readEnv('VITE_COMPANY_ADDRESS'),
   tursabBelgeNo: readEnv('VITE_TURSAB_BELGE_NO'),
