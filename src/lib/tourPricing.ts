@@ -25,7 +25,7 @@ export function calculateGroupPrice(
   travelers: number,
 ): PriceQuote | null {
   const capacity = ROOM_CAPACITY[roomType];
-  if (!Number.isFinite(perPerson) || perPerson === null || perPerson === undefined || perPerson <= 0
+  if (perPerson === null || perPerson === undefined || !Number.isFinite(perPerson) || perPerson <= 0
     || !Number.isInteger(travelers) || travelers < 1 || travelers > 50
     || travelers % capacity !== 0) {
     return null;
