@@ -85,6 +85,7 @@ export function JourneyCompanionPage(){
     </section>}
     {tab==='kutuphane'&&<section>
       <GuideDocumentLibrary variant="light" />
+      <Link to="/yolculuk-galerisi" className="mt-4 inline-flex items-center gap-2 border-b border-[#8D693E] pb-2 text-sm font-semibold text-[#6A4929]">Gerçek ziyaret fotoğraflarından Journey Gallery <ArrowUpRight className="h-4 w-4"/></Link>
       <h2 className="mt-12 font-editorial text-5xl">Yolculuk kütüphanesi</h2><p className="mt-4 max-w-3xl text-sm leading-[1.85] text-[#6D5845]">Bir rehber seçin ve “PDF olarak kaydet” düğmesine basın. Tarayıcının yazdırma penceresinde PDF olarak kaydet seçeneğini kullanın. Bu belgeler güncel resmî seyahat şartlarının yerine geçmez.</p>
       <div className="mt-9 grid gap-7 lg:grid-cols-[.85fr_1.15fr]">
        <div className="space-y-3">{resources.map(r=><button key={r.id} type="button" aria-pressed={resource===r.id} onClick={()=>setResource(r.id)} className={'w-full rounded-2xl border p-5 text-left '+(resource===r.id?'border-[#8A663C] bg-[#EDE0CE]':'border-[#A98B66]/30 bg-white/70')}><span className="block text-lg font-semibold">{r.title}</span><span className="mt-1 block text-xs leading-relaxed text-[#73604B]">{r.desc}</span></button>)}</div>
