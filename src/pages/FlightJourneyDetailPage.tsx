@@ -4,6 +4,7 @@ import { PageMeta } from '../components/PageMeta';
 import { BRAND_ASSETS } from '../data/brandAssets';
 import { SiteMedia, alternatingTourCover } from '../components/media/SiteMedia';
 import { TourBookingPanel, MobileTourBookingBar } from '../components/tours/TourBookingPanel';
+import { JourneyTimeline } from '../components/tours/JourneyTimeline';
 import {
   SOURCE_FLIGHTS, PERIOD_PRICES, MAKKAH_VISITS, MADINAH_VISITS, INCLUDED_SERVICES,
 } from '../data/lebbeykTourInventory';
@@ -83,6 +84,7 @@ export function FlightJourneyDetailPage() {
         <div className="lbk-container flex min-w-max items-center gap-6 py-3 text-xs font-semibold sm:gap-9">
           <a href="#tur-fiyat-secimi" className="hover:text-[#AB7944]">Fiyat & Oda</a>
           <a href="#tur-ucus" className="hover:text-[#AB7944]">Uçuş Bilgileri</a>
+          <a href="#tur-zaman-cizelgesi" className="hover:text-[#AB7944]">Yolculuk Akışı</a>
           <a href="#tur-hizmetler" className="hover:text-[#AB7944]">Dahil Hizmetler</a>
           <a href="#tur-ziyaretler" className="hover:text-[#AB7944]">Ziyaretler</a>
           <a href="#tur-fiyat-detay" className="hover:text-[#AB7944]">Ücret Detayları</a>
@@ -121,6 +123,8 @@ export function FlightJourneyDetailPage() {
           )}
         </div>
       </section>
+
+      <JourneyTimeline departureDate={journey.departureDate} returnDate={journey.returnDate} departureRoute={journey.departureRoute} returnRoute={journey.returnRoute} nights={journey.nights} days={journey.days} airline={journey.carrier} />
 
       <section id="tur-hizmetler" className="scroll-mt-28 bg-[#261910] py-20 text-[#F6F0E5] lg:py-28">
         <div className="lbk-container grid gap-14 lg:grid-cols-12">
