@@ -5,6 +5,7 @@ import { GUIDE_ARTICLES } from '../data/editorialContent';
 import { PageMeta } from '../components/PageMeta';
 import { ArchitecturalPlate } from '../components/ArchitecturalPlate';
 import { EditorialMasthead } from '../components/design/EditorialMasthead';
+import { GuideDocumentLibrary } from '../components/guides/GuideDocumentLibrary';
 
 const CATEGORIES = ['all', 'İbadet Rehberi', 'Manevi Hazırlık', 'Yolculuk Pratikleri'] as const;
 
@@ -36,6 +37,8 @@ export function GuideHubPage() {
           Ziyaret Noktaları <ArrowUpRight className="h-4 w-4" />
         </Link>
       </EditorialMasthead>
+
+      <GuideDocumentLibrary />
 
       <section className="lbk-section bg-[#0B0A09]">
         <div className="lbk-container">
