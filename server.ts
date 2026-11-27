@@ -2,9 +2,40 @@ import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import express, { type Request, type Response } from 'express';
 import { contactEnquirySchema, preReservationSchema } from './src/lib/validation.ts';
 import { getGoogleReviewFeed } from './src/lib/googleReviewFeed.ts';
+
+// Derive build paths from this file rather than an environment-specific cwd.
+const PROJECT_ROOT = path.dirname(fileURLToPath(import.meta.url));
+const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
+const DIST_INDEX = path.join(DIST_DIR, 'index.html');
+
+async function ensureProductionAssets(): Promise<void> {
+  try {
+    await fs.access(DIST_INDEX);
+    return;
+  } catch {
+    console.warn('Production Vite assets missing. Building frontend before accepting requests...');
+  }
+
+  // Some preview hosts launch server.ts directly, bypassing npm's prestart hook.
+  // Building here avoids serving a missing dist/index.html as an opaque ENOENT.
+  try {
+    execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build'], {
+      cwd: PROJECT_ROOT,
+      stdio: 'inherit',
+      timeout: 180_000,
+      env: process.env,
+    });
+    await fs.access(DIST_INDEX);
+  } catch (error) {
+    console.error('Production assets could not be generated. Check Vite build output and install dev dependencies.');
+    throw error;
+  }
+}
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -255,10 +286,10 @@ async function createApp() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
+    await ensureProductionAssets();
+    app.use(express.static(DIST_DIR));
     app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.resolve(distDir, 'index.html'));
+      res.sendFile(DIST_INDEX);
     });
   }
 
