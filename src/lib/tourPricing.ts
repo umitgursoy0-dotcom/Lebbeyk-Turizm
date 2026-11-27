@@ -13,12 +13,11 @@ export type PriceQuote = {
   travelers: number;
   perPerson: number;
   total: number;
+  /** The selected room capacity is not fully occupied; final sharing/supplement must be confirmed. */
+  occupancyNeedsConfirmation: boolean;
 };
 
-/**
- * Each selected room must be fully occupied. Otherwise a different room / single-use
- * tariff is required and an exact total cannot safely be inferred.
- */
+/** The estimate is per-person rate × passengers; room sharing and any single-use supplements require confirmation. */
 export function calculateGroupPrice(
   perPerson: number | null | undefined,
   roomType: RoomType,
@@ -26,16 +25,16 @@ export function calculateGroupPrice(
 ): PriceQuote | null {
   const capacity = ROOM_CAPACITY[roomType];
   if (perPerson === null || perPerson === undefined || !Number.isFinite(perPerson) || perPerson <= 0
-    || !Number.isInteger(travelers) || travelers < 1 || travelers > 50
-    || travelers % capacity !== 0) {
+    || !Number.isInteger(travelers) || travelers < 1 || travelers > 50) {
     return null;
   }
   return {
     roomCapacity: capacity,
-    roomCount: travelers / capacity,
+    roomCount: Math.ceil(travelers / capacity),
     travelers,
     perPerson,
     total: perPerson * travelers,
+    occupancyNeedsConfirmation: travelers % capacity !== 0,
   };
 }
 export const formatUsd = (amount: number): string => amount.toLocaleString('tr-TR') + ' $';
