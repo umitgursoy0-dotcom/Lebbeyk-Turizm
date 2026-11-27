@@ -25,6 +25,6 @@ export const COMPANY_CONFIG: CompanyConfig = {
   whatsapp: readEnv('VITE_COMPANY_WHATSAPP') ?? '905461922522',
   email: readEnv('VITE_COMPANY_EMAIL'),
   address: readEnv('VITE_COMPANY_ADDRESS'),
-  tursabBelgeNo: readEnv('VITE_TURSAB_BELGE_NO'),
+  tursabBelgeNo: '17384',
   workingHoursNote: 'Doğrulanmış çağrı merkezi ve ofis saatleri kurumsal yapılandırma ile yayınlanır.',
 };
