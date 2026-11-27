@@ -120,34 +120,36 @@ export function AccommodationPage() {
               </Link>
             </div>
           ) : (
-            <div className="mt-10 grid gap-9 md:grid-cols-2">
-              {hotels.map((hotel) => (
-                <article key={hotel.id} className="lbk-card lbk-light-card group transition-shadow duration-500">
-                  <div className="relative aspect-[5/3] overflow-hidden bg-[#D6C6AD]">
+            <div className="mt-12 space-y-10 lg:space-y-16">
+              {hotels.map((hotel, index) => (
+                <article key={hotel.id} data-motion-reveal className={'group grid overflow-hidden rounded-[30px] border border-[#AC8A62]/28 bg-[#FAF4EB] shadow-[0_22px_75px_rgba(74,43,20,.07)] lg:min-h-[490px] lg:grid-cols-12'}>
+                  <div data-image-reveal className={'relative min-h-[300px] overflow-hidden bg-[#DBCCB4] sm:min-h-[410px] lg:col-span-7 ' + (index % 2 === 1 ? 'lg:order-2' : '')}>
                     {hotel.heroImageUrl ? (
                       <SiteMedia
                         src={hotel.heroImageUrl}
                         fallback={hotel.city === 'Mekke' ? BRAND_ASSETS.makkahEditorialPhotoUrl : BRAND_ASSETS.madinahEditorialPhotoUrl}
-                        alt={hotel.name + ' – Lebbeyk tarafından sağlanan otel tanıtım postu'}
-                        className="h-full w-full object-cover object-top transition-transform duration-1000 group-hover:scale-105"
+                        alt={hotel.name + ' – Lebbeyk tarafından sağlanan otel tanıtım görseli'}
+                        className="h-full w-full object-cover object-top transition-transform duration-[1100ms] ease-out motion-reduce:transition-none group-hover:scale-[1.035]"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[#795E3F]/45">
-                        <Building2 className="h-20 w-20" strokeWidth={.7} aria-hidden="true" />
-                      </div>
+                      <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#E7D8C1] to-[#B99A72] text-[#715235]/45"><Building2 className="h-24 w-24" strokeWidth={.8}/></div>
                     )}
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140F0C]/30 to-transparent"/>
+                    <span className="absolute bottom-5 left-6 font-mono text-[10px] tracking-[.16em] text-[#FFF7E7]">LEBBEYK / {hotel.city.toLocaleUpperCase('tr-TR')} KONAKLAMA</span>
                   </div>
-                  <div className="p-8 sm:p-10">
-                    <p className="font-mono text-xs tracking-[.1em] text-[#7B572F]">{hotel.city}{hotel.district ? ' / ' + hotel.district : ''}</p>
-                    <h4 className="mt-4 font-editorial text-[clamp(2.25rem,3.5vw,4rem)] leading-[1.04]">{hotel.name}</h4>
-                    <p className="mt-5 text-base leading-[1.8] text-[#5D4C3E]">{hotel.summary}</p>
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#8B7252]/25 pt-6">
-                      <span className="inline-flex items-center gap-2 text-xs text-[#6E563E]">
-                        <MapPin className="h-4 w-4" /> {hotel.city}
-                      </span>
-                      <Link to={'/otellerimiz/' + hotel.slug} className="inline-flex items-center gap-2 text-sm font-semibold text-[#67451F]">
-                        Otel Detayı <ArrowUpRight className="h-4 w-4" />
-                      </Link>
+                  <div className="flex flex-col justify-between gap-10 p-7 sm:p-12 lg:col-span-5 lg:p-14">
+                    <div>
+                      <div className="flex items-center justify-between border-b border-[#99764E]/25 pb-5">
+                        <p className="font-mono text-[11px] tracking-[.15em] text-[#9B7649]">OTEL PORTFÖYÜ / {String(index+1).padStart(2,'0')}</p>
+                        <span className="font-mono text-[10px] text-[#8C704F]">{hotel.city}</span>
+                      </div>
+                      <p className="mt-8 font-mono text-[11px] tracking-[.12em] text-[#89653B]">{hotel.city}{hotel.district ? ' / ' + hotel.district : ''}</p>
+                      <h4 className="mt-4 font-editorial text-[clamp(2.55rem,4.1vw,5.3rem)] leading-[1.03] text-[#35261A]">{hotel.name}</h4>
+                      <p className="mt-6 text-sm leading-[1.9] text-[#655341]">{hotel.summary}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-5 border-t border-[#9B7853]/20 pt-6">
+                      <span className="inline-flex items-center gap-2 text-xs text-[#7A6044]"><MapPin className="h-4 w-4"/>{hotel.city}</span>
+                      <Link to={'/otellerimiz/' + hotel.slug} className="inline-flex items-center gap-2 border-b border-[#9A754A] pb-2 text-sm font-semibold text-[#6B4824]">Otel Detayını Keşfet <ArrowUpRight className="h-4 w-4"/></Link>
                     </div>
                   </div>
                 </article>
