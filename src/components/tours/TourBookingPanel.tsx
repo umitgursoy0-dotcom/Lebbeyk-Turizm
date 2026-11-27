@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, MessageCircle, ShieldCheck, Users } from 'lucide-react';
 import { COMPANY_CONFIG } from '../../data/companyConfig';
 import type { PeriodPrice } from '../../data/lebbeykTourInventory';
+import { calculateGroupPrice, formatUsd, ROOM_CAPACITY } from '../../lib/tourPricing';
 
 type Occupancy = '2-kisilik' | '3-kisilik' | '4-kisilik';
 const options: { value: Occupancy; label: string; key: 'double' | 'triple' | 'quadruple' }[] = [
@@ -28,6 +29,8 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
   const [travelers, setTravelers] = useState(2);
   const selected = options.find(item => item.value === room) ?? options[0];
   const monthlyReference = tariff?.[selected.key];
+  const quote = calculateGroupPrice(monthlyReference, room, travelers);
+  const roomCapacity = ROOM_CAPACITY[room];
   const isHistorical = Boolean(departureDate && departureDate < new Date().toLocaleDateString('sv-SE'));
   const params = useMemo(() => {
     const next = new URLSearchParams({
@@ -45,7 +48,8 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
   const message = 'Merhaba Lebbeyk Turizm, ' + title +
     (flightId ? ' (' + flightId + ')' : '') +
     ' hakkında güncel fiyat, konaklama ve kontenjan bilgisi istiyorum. ' +
-    selected.label + ' oda tercihi, ' + travelers + ' yolcu.';
+    selected.label + ' oda tercihi, ' + travelers + ' yolcu' +
+    (quote ? ' (dönemsel referans: kişi başı ' + formatUsd(quote.perPerson) + ', toplam ' + formatUsd(quote.total) + '; kesin fiyat değildir).' : '.');
   const whatsapp = whatsappUrl(message);
 
   return (
@@ -57,25 +61,38 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
       <fieldset className="mt-6">
         <legend className="mb-3 text-xs font-semibold text-[#59412A]">Oda tercihi</legend>
         <div className="grid grid-cols-3 gap-2">
-          {options.map(opt => <button key={opt.value} type="button" onClick={() => setRoom(opt.value)} aria-pressed={room===opt.value} className={'min-h-12 rounded-xl border px-2 py-2 text-center text-[11px] font-semibold transition-colors ' + (room===opt.value ? 'border-[#936B40] bg-[#362519] text-[#FAF0E1]' : 'border-[#C9B596] bg-white/50 text-[#59412A] hover:border-[#936B40]')}>{opt.label}</button>)}
+          {options.map(opt => <button key={opt.value} type="button" onClick={() => { setRoom(opt.value); setTravelers(ROOM_CAPACITY[opt.value]); }} aria-pressed={room===opt.value} className={'min-h-12 rounded-xl border px-2 py-2 text-center text-[11px] font-semibold transition-colors ' + (room===opt.value ? 'border-[#936B40] bg-[#362519] text-[#FAF0E1]' : 'border-[#C9B596] bg-white/50 text-[#59412A] hover:border-[#936B40]')}>{opt.label}</button>)}
         </div>
       </fieldset>
       <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-[#B99B72]/30 bg-white/50 px-4 py-3">
         <span className="inline-flex items-center gap-2 text-sm font-semibold"><Users className="h-4 w-4 text-[#97713F]"/> Yolcu sayısı</span>
         <div className="flex items-center gap-3">
-          <button type="button" aria-label="Yolcu sayısını azalt" disabled={travelers<=1} onClick={() => setTravelers(n=>Math.max(1,n-1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">−</button>
+          <button type="button" aria-label="Yolcu sayısını azalt" disabled={travelers<=roomCapacity} onClick={() => setTravelers(n=>Math.max(roomCapacity,n-roomCapacity))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">−</button>
           <output aria-live="polite" className="min-w-4 text-center font-mono text-sm tabular-nums">{travelers}</output>
-          <button type="button" aria-label="Yolcu sayısını artır" disabled={travelers>=20} onClick={() => setTravelers(n=>Math.min(20,n+1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">+</button>
+          <button type="button" aria-label="Yolcu sayısını artır" disabled={travelers+roomCapacity>20} onClick={() => setTravelers(n=>Math.min(20,n+roomCapacity))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">+</button>
         </div>
       </div>
+      <p className="mt-2 text-xs leading-[1.6] text-[#816445]">Tam dolu oda hesabı: {travelers} yolcu / {roomCapacity} kişilik oda = {travelers / roomCapacity} oda.</p>
       <div className="mt-6 border-t border-[#A88C67]/30 pt-5">
         <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-[#8B6742]">{tariff ? 'Dönemsel referans · Kesin fiyat değildir' : 'Güncel fiyat bilgisi'}</p>
-        <p className="mt-2 font-editorial text-[clamp(2.1rem,3vw,3.4rem)] leading-none text-[#3A291C]">
-          {tariff && typeof monthlyReference === 'number' ? monthlyReference.toLocaleString('tr-TR') + ' $' : 'Fiyat Sorunuz'}
-        </p>
+        {quote ? (
+          <div aria-live="polite" className="mt-3 space-y-3">
+            <div className="flex items-end justify-between gap-3 border-b border-[#A88C67]/20 pb-3">
+              <span className="text-xs text-[#6E5540]">Kişi başı referans</span>
+              <span className="font-editorial text-[clamp(1.8rem,2.2vw,2.6rem)] leading-none text-[#3A291C]">{formatUsd(quote.perPerson)}</span>
+            </div>
+            <div className="rounded-xl bg-[#E9D8BD]/65 p-4">
+              <p className="text-xs font-semibold uppercase tracking-[.10em] text-[#7D5937]">Tahmini grup toplamı · {quote.travelers} kişi</p>
+              <p className="mt-2 font-editorial text-[clamp(2.6rem,4vw,4rem)] leading-none text-[#342318]">{formatUsd(quote.total)}</p>
+              <p className="mt-2 text-[11px] text-[#73593E]">{formatUsd(quote.perPerson)} × {quote.travelers} yolcu = {formatUsd(quote.total)} · {quote.roomCount} oda</p>
+            </div>
+          </div>
+        ) : (
+          <p className="mt-2 font-editorial text-[clamp(2.1rem,3vw,3.4rem)] leading-none text-[#3A291C]">Güncel Fiyat Sorunuz</p>
+        )}
         <p className="mt-3 text-xs leading-[1.75] text-[#80654C]">
           {tariff
-            ? 'Kaynak fiyatın yılı ve kişi/oda esası doğrulanmamıştır. Seçtiğiniz uçuşun satış fiyatı veya toplam tutarı değildir.'
+            ? 'Bu hesap, kaynak tablodaki oda tipine göre ücretin kişi başı olduğu kabul edilerek yapılmıştır. Yıl, ilgili uçuşa uygulanması ve güncelliği doğrulanmadığından gösterilen tutar kesin teklif veya satış bedeli değildir.'
             : 'Kesin ücret, müsaitlik ve otel bilgileri yetkili danışman tarafından paylaşılır.'}
         </p>
       </div>
@@ -91,14 +108,12 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
 }
 
 export function MobileTourBookingBar({ title, days, flightId, departureDate, programSlug }: Omit<Props, 'tariff' | 'variant'>) {
-  const params = new URLSearchParams({ program: programSlug || 'ucus-talebi', sure: [7,10,14].includes(days) ? days+'-gun':'esnek' });
-  if (flightId && departureDate) { params.set('ucus',flightId); params.set('donem',departureDate.slice(0,7)); }
   const whatsapp = whatsappUrl('Merhaba Lebbeyk Turizm, ' + title + (flightId ? ' ('+flightId+')':'') + ' için güncel fiyat ve kontenjan bilgisi alabilir miyim?');
   return <div className="fixed inset-x-0 bottom-0 z-[46] border-t border-[#B8975A]/45 bg-[#21170F]/95 px-4 py-3 text-[#FAEEDD] shadow-[0_-10px_35px_rgba(0,0,0,.2)] backdrop-blur-xl lg:hidden" style={{paddingBottom:'calc(12px + env(safe-area-inset-bottom, 0px))'}}>
     <div className="mx-auto flex max-w-xl items-center gap-2">
       <div className="min-w-0 flex-1"><p className="truncate text-[10px] text-[#D7BC90]">{days} Günlük Umre</p><p className="text-xs font-semibold">Fiyat & Ön Talep</p></div>
       {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile bilgi al" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B8975A]/65 text-[#EFD3A3]"><MessageCircle className="h-5 w-5"/></a>}
-      <Link to={'/on-rezervasyon?'+params.toString()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#D8B478] px-4 py-2 text-xs font-bold text-[#26180D]">Ön Rezervasyon <ArrowUpRight className="h-4 w-4"/></Link>
+      <a href="#tur-fiyat-secimi" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#D8B478] px-4 py-2 text-xs font-bold text-[#26180D]">Oda & Fiyat Seç <ArrowUpRight className="h-4 w-4"/></a>
     </div>
   </div>;
 }
