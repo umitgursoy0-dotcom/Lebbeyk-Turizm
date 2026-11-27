@@ -56,7 +56,7 @@ export function HotelPropertyDetailPage() {
               </div>
             )}
             {hotel.galleryUrls.map((src,i)=>(
-              <img key={src} src={src} alt={hotel.name + ' galeri görseli ' + (i+1)}
+              <img data-image-reveal key={src} src={src} alt={hotel.name + ' galeri görseli ' + (i+1)}
                 loading="lazy" className="aspect-[4/3] w-full object-cover md:col-span-4" />
             ))}
           </div>
