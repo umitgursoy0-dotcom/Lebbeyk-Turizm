@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MapPin, Plane, Printer, Search } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { GUIDE_ARTICLES } from '../data/editorialContent';
+import { GuideDocumentLibrary } from '../components/guides/GuideDocumentLibrary';
 import { SACRED_PLACES } from '../data/sacredPlaces';
 import { SOURCE_FLIGHTS, localTodayIso } from '../data/lebbeykTourInventory';
 
@@ -83,7 +84,8 @@ export function JourneyCompanionPage(){
       <h3 className="mt-14 font-editorial text-3xl">Rehber arşivimizden</h3><div className="mt-6 grid gap-4 md:grid-cols-3">{GUIDE_ARTICLES.slice(0,6).map(a=><Link key={a.slug} to={'/umre-rehberi/'+a.slug} className="rounded-2xl border border-[#9A7648]/20 bg-white/70 p-5 text-sm font-medium text-[#62472E] hover:border-[#947247]">{a.title} <ArrowUpRight className="ml-2 inline h-4 w-4"/></Link>)}</div>
     </section>}
     {tab==='kutuphane'&&<section>
-      <h2 className="font-editorial text-5xl">Yolculuk kütüphanesi</h2><p className="mt-4 max-w-3xl text-sm leading-[1.85] text-[#6D5845]">Bir rehber seçin ve “PDF olarak kaydet” düğmesine basın. Tarayıcının yazdırma penceresinde PDF olarak kaydet seçeneğini kullanın. Bu belgeler güncel resmî seyahat şartlarının yerine geçmez.</p>
+      <GuideDocumentLibrary variant="light" />
+      <h2 className="mt-12 font-editorial text-5xl">Yolculuk kütüphanesi</h2><p className="mt-4 max-w-3xl text-sm leading-[1.85] text-[#6D5845]">Bir rehber seçin ve “PDF olarak kaydet” düğmesine basın. Tarayıcının yazdırma penceresinde PDF olarak kaydet seçeneğini kullanın. Bu belgeler güncel resmî seyahat şartlarının yerine geçmez.</p>
       <div className="mt-9 grid gap-7 lg:grid-cols-[.85fr_1.15fr]">
        <div className="space-y-3">{resources.map(r=><button key={r.id} type="button" aria-pressed={resource===r.id} onClick={()=>setResource(r.id)} className={'w-full rounded-2xl border p-5 text-left '+(resource===r.id?'border-[#8A663C] bg-[#EDE0CE]':'border-[#A98B66]/30 bg-white/70')}><span className="block text-lg font-semibold">{r.title}</span><span className="mt-1 block text-xs leading-relaxed text-[#73604B]">{r.desc}</span></button>)}</div>
        <article className="lbk-print-sheet lbk-glass lbk-glass--ivory p-7 sm:p-10">
