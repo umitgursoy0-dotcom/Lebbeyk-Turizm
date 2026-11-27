@@ -119,6 +119,28 @@ export function MotionDirector() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Only image wrappers explicitly opting in are animated; never affect forms, 3D, or hero LCP images.
+    const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-image-reveal]'));
+    const observers: IntersectionObserver[] = [];
+    for (const frame of frames) {
+      const image = frame.querySelector<HTMLElement>('img');
+      if (!image) continue;
+      const observer = new IntersectionObserver((entries, obs) => {
+        if (!entries[0]?.isIntersecting) return;
+        const animation = gsap.fromTo(image,
+          { scale: 1.055, clipPath: 'inset(5% 0% 5% 0%)' },
+          { scale: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: 'power3.out', clearProps: 'scale,clipPath' });
+        obs.disconnect();
+        void animation;
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+      observer.observe(frame);
+      observers.push(observer);
+    }
+    return () => observers.forEach(observer => observer.disconnect());
+  }, [pathname]);
+
   return (
     <>
       <div
@@ -138,6 +160,11 @@ export function MotionDirector() {
         className="pointer-events-none fixed inset-x-0 top-0 z-[80] h-[2px] origin-left bg-[#B8975A]"
         style={{ transform: 'scaleX(0)' }}
       />
+      <div aria-hidden="true" className="pointer-events-none fixed right-4 top-1/2 z-[30] hidden -translate-y-1/2 flex-col items-center gap-3 opacity-60 2xl:flex">
+        <span className="font-mono text-[9px] tracking-[.16em] text-[#B8975A]" style={{ writingMode: 'vertical-rl' }}>LEBBEYK · BİR NİYETLE BAŞLAYAN YOLCULUK</span>
+        <span className="h-16 w-px bg-gradient-to-b from-[#B8975A]/10 via-[#B8975A]/90 to-[#B8975A]/10"/>
+        <span className="h-1.5 w-1.5 rotate-45 border border-[#B8975A]"/>
+      </div>
     </>
   );
 }
