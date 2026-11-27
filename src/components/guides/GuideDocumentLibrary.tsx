@@ -31,7 +31,7 @@ const documents = [
     number: '02',
     title: 'Lebbeyk Umre Fotoğraf Galerisi',
     eyebrow: 'YOLCULUKTAN KARELER · FOTOĞRAF ARŞİVİ',
-    summary: 'Kâbe ve Mescid-i Nebevî ziyaretlerinden Arafat, Hira, Kuba, Kıbleteyn, Ci'râne, Hudeybiye ve diğer ziyaret alanlarına uzanan 16 sayfalık görsel arşiv.',
+    summary: 'Kâbe ve Mescid-i Nebevî ziyaretlerinden Arafat, Hira, Kuba, Kıbleteyn, Cirane, Hudeybiye ve diğer ziyaret alanlarına uzanan 16 sayfalık görsel arşiv.',
     pages: 16,
     caption: 'Ziyaret fotoğrafları',
     url: import.meta.env.VITE_LEBBEYK_GALLERY_PDF_URL as string | undefined,
