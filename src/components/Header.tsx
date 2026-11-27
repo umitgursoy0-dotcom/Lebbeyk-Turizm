@@ -23,6 +23,7 @@ const SECONDARY_ITEMS = [
   { to: '/ziyaret-noktalari', label: 'Ziyaret Noktaları' },
   { to: '/rehberlerimiz', label: 'Rehberlerimiz' },
   { to: '/misafir-deneyimleri', label: 'Misafir Deneyimleri' },
+  { to: '/yolculuk-galerisi', label: 'Yolculuk Galerisi' },
   { to: '/program-karsilastir', label: 'Program Karşılaştırma' },
   { to: '/sss', label: 'Sıkça Sorulan Sorular' },
   { to: '/kurumsal-belgeler', label: 'Kurumsal Belgeler' },
@@ -107,7 +108,34 @@ export function Header() {
 
           <nav aria-label="Ana menü" className="hidden items-center gap-[clamp(12px,1.5vw,28px)] xl:flex">
             {PRIMARY_NAV_ITEMS.map((item) =>
-              item.to === '/hakkimizda' ? (
+              item.to === '/umre-programlari' ? (
+                <div key={item.to} className="group relative">
+                  <NavLink to={item.to} data-active={pathname.startsWith(item.to) || pathname.startsWith('/ucus-programlari/') ? 'true' : 'false'} className="lbk-nav-link whitespace-nowrap">{item.label}</NavLink>
+                  <div className="lbk-glass lbk-glass--obsidian invisible absolute left-[-62px] top-full z-[70] w-[min(720px,85vw)] translate-y-2 overflow-hidden border border-[#BD985F]/25 opacity-0 shadow-[0_26px_90px_rgba(0,0,0,.25)] transition-[opacity,transform,visibility] duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                    <div className="grid grid-cols-2 text-[#F8EADB]">
+                      <div className="border-r border-[#D9BB89]/15 p-8">
+                        <p className="font-mono text-[10px] tracking-[.15em] text-[#DABA84]">LEBBEYK / TUR KOLEKSİYONU</p>
+                        <h3 className="mt-4 font-editorial text-4xl leading-[1.04]">Yolculuğunuz<br/><span className="italic text-[#DCBA87]">burada başlar.</span></h3>
+                        <p className="mt-4 text-xs leading-[1.8] text-[#E0D0B9]/75">Dönem, süre ve kalkış tercihinize göre ön uçuş planlarını keşfedin.</p>
+                        <Link to="/umre-programlari" className="mt-6 inline-flex items-center gap-2 border-b border-[#DABA84]/60 pb-2 text-xs font-semibold text-[#E5C28B]">Tüm Umre Programları <ArrowUpRight className="h-4 w-4"/></Link>
+                      </div>
+                      <nav aria-label="Tur menüsü" className="p-6">
+                        {[
+                          {to:'/umre-programlari',title:'Yolculuk Atlası',subtitle:'Tarih ve süre filtreleri'},
+                          {to:'/umre-takvimi',title:'Umre Takvimi',subtitle:'Dönemleri karşılaştırın'},
+                          {to:'/program-karsilastir',title:'Program Karşılaştırma',subtitle:'Tercihleri yan yana görün'},
+                          {to:'/yolculuk-galerisi',title:'Journey Gallery',subtitle:'Gerçek ziyaret fotoğrafları'},
+                          {to:'/umre-rehberi',title:'Umre Rehberleri',subtitle:'Hazırlık ve yayınlar'},
+                        ].map((link,i)=><Link key={link.to} to={link.to} className="group/link flex items-center gap-4 border-b border-[#D9BB89]/15 px-2 py-3 last:border-0 hover:bg-[#C6A06E]/10">
+                          <span className="font-mono text-[10px] text-[#DABA84]">{String(i+1).padStart(2,'0')}</span>
+                          <span className="flex-1"><span className="block font-editorial text-xl">{link.title}</span><span className="mt-1 block text-[10px] text-[#CFBDA4]">{link.subtitle}</span></span>
+                          <ArrowUpRight className="h-4 w-4 text-[#DABA84] transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"/>
+                        </Link>)}
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              ) : item.to === '/hakkimizda' ? (
                 <div key={item.to} className="group relative">
                   <NavLink
                     to={item.to}
