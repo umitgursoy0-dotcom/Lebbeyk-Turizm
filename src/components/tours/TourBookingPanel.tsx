@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, MessageCircle, ShieldCheck, Users } from 'lucide-react';
 import { COMPANY_CONFIG } from '../../data/companyConfig';
 import type { PeriodPrice } from '../../data/lebbeykTourInventory';
-import { calculateGroupPrice, formatUsd, ROOM_CAPACITY } from '../../lib/tourPricing';
+import { calculateGroupPrice, formatUsd } from '../../lib/tourPricing';
 
 type Occupancy = '2-kisilik' | '3-kisilik' | '4-kisilik';
 const options: { value: Occupancy; label: string; key: 'double' | 'triple' | 'quadruple' }[] = [
@@ -30,7 +30,6 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
   const selected = options.find(item => item.value === room) ?? options[0];
   const monthlyReference = tariff?.[selected.key];
   const quote = calculateGroupPrice(monthlyReference, room, travelers);
-  const roomCapacity = ROOM_CAPACITY[room];
   const isHistorical = Boolean(departureDate && departureDate < new Date().toLocaleDateString('sv-SE'));
   const params = useMemo(() => {
     const next = new URLSearchParams({
@@ -61,18 +60,19 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
       <fieldset className="mt-6">
         <legend className="mb-3 text-xs font-semibold text-[#59412A]">Oda tercihi</legend>
         <div className="grid grid-cols-3 gap-2">
-          {options.map(opt => <button key={opt.value} type="button" onClick={() => { setRoom(opt.value); setTravelers(ROOM_CAPACITY[opt.value]); }} aria-pressed={room===opt.value} className={'min-h-12 rounded-xl border px-2 py-2 text-center text-[11px] font-semibold transition-colors ' + (room===opt.value ? 'border-[#936B40] bg-[#362519] text-[#FAF0E1]' : 'border-[#C9B596] bg-white/50 text-[#59412A] hover:border-[#936B40]')}>{opt.label}</button>)}
+          {options.map(opt => <button key={opt.value} type="button" onClick={() => setRoom(opt.value)} aria-pressed={room===opt.value} className={'min-h-12 rounded-xl border px-2 py-2 text-center text-[11px] font-semibold transition-colors ' + (room===opt.value ? 'border-[#936B40] bg-[#362519] text-[#FAF0E1]' : 'border-[#C9B596] bg-white/50 text-[#59412A] hover:border-[#936B40]')}>{opt.label}</button>)}
         </div>
       </fieldset>
       <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-[#B99B72]/30 bg-white/50 px-4 py-3">
         <span className="inline-flex items-center gap-2 text-sm font-semibold"><Users className="h-4 w-4 text-[#97713F]"/> Yolcu sayısı</span>
         <div className="flex items-center gap-3">
-          <button type="button" aria-label="Yolcu sayısını azalt" disabled={travelers<=roomCapacity} onClick={() => setTravelers(n=>Math.max(roomCapacity,n-roomCapacity))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">−</button>
+          <button type="button" aria-label="Yolcu sayısını azalt" disabled={travelers<=1} onClick={() => setTravelers(n=>Math.max(1,n-1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">−</button>
           <output aria-live="polite" className="min-w-4 text-center font-mono text-sm tabular-nums">{travelers}</output>
-          <button type="button" aria-label="Yolcu sayısını artır" disabled={travelers+roomCapacity>20} onClick={() => setTravelers(n=>Math.min(20,n+roomCapacity))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">+</button>
+          <button type="button" aria-label="Yolcu sayısını artır" disabled={travelers>=20} onClick={() => setTravelers(n=>Math.min(20,n+1))} className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A88C67]/60 text-xl disabled:opacity-30">+</button>
         </div>
       </div>
-      <p className="mt-2 text-xs leading-[1.6] text-[#816445]">Tam dolu oda hesabı: {travelers} yolcu / {roomCapacity} kişilik oda = {travelers / roomCapacity} oda.</p>
+      <p className="mt-2 text-xs leading-[1.6] text-[#816445]">Oda tercihi yolcu sayısından bağımsızdır. {travelers} kişi için {selected.label.toLocaleLowerCase('tr-TR')} tercih ettiniz.</p>
+      {quote?.occupancyNeedsConfirmation && <p role="status" className="mt-3 rounded-xl border border-[#B99B72]/40 bg-[#F3E5CE]/60 p-3 text-xs leading-[1.75] text-[#765331]">Seçilen oda kapasitesi tam dolmuyor. Paylaşımlı konaklama, tek kullanım veya ek ücret durumu danışmanımız tarafından teyit edilecektir. Hesaplanan tutara olası farklar dahil değildir.</p>}
       <div className="mt-6 border-t border-[#A88C67]/30 pt-5">
         <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-[#8B6742]">{tariff ? 'Dönemsel referans · Kesin fiyat değildir' : 'Güncel fiyat bilgisi'}</p>
         {quote ? (
@@ -84,7 +84,7 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
             <div className="rounded-xl bg-[#E9D8BD]/65 p-4">
               <p className="text-xs font-semibold uppercase tracking-[.10em] text-[#7D5937]">Tahmini grup toplamı · {quote.travelers} kişi</p>
               <p className="mt-2 font-editorial text-[clamp(2.6rem,4vw,4rem)] leading-none text-[#342318]">{formatUsd(quote.total)}</p>
-              <p className="mt-2 text-[11px] text-[#73593E]">{formatUsd(quote.perPerson)} × {quote.travelers} yolcu = {formatUsd(quote.total)} · {quote.roomCount} oda</p>
+              <p className="mt-2 text-[11px] text-[#73593E]">{formatUsd(quote.perPerson)} × {quote.travelers} yolcu = {formatUsd(quote.total)} · {quote.roomCount} oda için kapasite referansı</p>
             </div>
           </div>
         ) : (
@@ -92,7 +92,7 @@ export function TourBookingPanel({ title, days, departureDate, flightId, program
         )}
         <p className="mt-3 text-xs leading-[1.75] text-[#80654C]">
           {tariff
-            ? 'Bu hesap, kaynak tablodaki oda tipine göre ücretin kişi başı olduğu kabul edilerek yapılmıştır. Yıl, ilgili uçuşa uygulanması ve güncelliği doğrulanmadığından gösterilen tutar kesin teklif veya satış bedeli değildir.'
+            ? 'Kişi başı dönem referansı seçilen kişi sayısıyla çarpılmıştır. Oda paylaşımı, tek kullanım farkı ve tarifenin güncelliği doğrulanmadığından toplam kesin satış bedeli değildir.'
             : 'Kesin ücret, müsaitlik ve otel bilgileri yetkili danışman tarafından paylaşılır.'}
         </p>
       </div>
