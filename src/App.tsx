@@ -26,6 +26,7 @@ import { CorporateDocumentsPage } from './pages/CorporateDocumentsPage';
 import { CompareProgramsPage } from './pages/CompareProgramsPage';
 import { PreReservationPage } from './pages/PreReservationPage';
 import { JourneyCompanionPage } from './pages/JourneyCompanionPage';
+import { JourneyGalleryPage } from './pages/JourneyGalleryPage';
 
 function NotFoundPage() {
   return (
@@ -89,6 +90,7 @@ export default function App() {
             {/* 08 Hizmetlerimiz */}
             <Route path="/hizmetler" element={<ServicesPage />} />
             <Route path="/yolculuk-merkezi" element={<JourneyCompanionPage />} />
+            <Route path="/yolculuk-galerisi" element={<JourneyGalleryPage />} />
             {/* 09 Umre Rehberi */}
             <Route path="/umre-rehberi" element={<GuideHubPage />} />
             {/* 20 Rehber İçerik Detayı */}
