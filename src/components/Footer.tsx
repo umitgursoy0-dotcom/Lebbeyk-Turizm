@@ -28,6 +28,7 @@ const FOOTER_COLUMNS = [
     title: 'Rehberlik',
     links: [
       { to: '/umre-rehberi', label: 'Umre Rehberi' },
+      { to: '/yolculuk-galerisi', label: 'Journey Gallery · Fotoğraflar' },
       { to: '/yolculuk-merkezi', label: 'Yolculuk Merkezi' },
       { to: '/rehberlerimiz', label: 'Rehberlerimiz' },
       { to: '/misafir-deneyimleri', label: 'Misafir Deneyimleri' },
