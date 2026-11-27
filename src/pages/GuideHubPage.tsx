@@ -39,6 +39,7 @@ export function GuideHubPage() {
       </EditorialMasthead>
 
       <GuideDocumentLibrary />
+      <section className="bg-[#20160F] pb-20 text-[#F3E8D8]"><div className="lbk-container flex flex-wrap items-center justify-between gap-7 border-t border-[#C5A06E]/30 pt-10"><div><p className="font-mono text-xs tracking-[.15em] text-[#DCBA87]">LEBBEYK / GERÇEK YOLCULUK KARELERİ</p><h2 className="mt-3 font-editorial text-4xl">Yolculuk Galerisi</h2><p className="mt-3 max-w-lg text-sm text-[#D8C6AE]">16 sayfalık özgün fotoğraf arşivimizi mekânlara göre keşfedin.</p></div><Link className="lbk-action" to="/yolculuk-galerisi">Fotoğraf Galerisini Keşfet <ArrowUpRight className="h-4 w-4"/></Link></div></section>
 
       <section className="lbk-section bg-[#0B0A09]">
         <div className="lbk-container">
