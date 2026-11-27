@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Images } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PageMeta } from '../components/PageMeta';
@@ -145,6 +147,19 @@ export function HomePage() {
       {/* CHAPTER 06 — SERVICE ATLAS AND THE FIVE-STAGE UMRAH JOURNEY */}
       <ServiceGalleryChapter />
       <JourneyStepsChapter />
+
+      <section className="relative overflow-hidden border-y border-[#B8975A]/25 bg-[#23180F] py-20 text-[#F6EBDD] lg:py-28" aria-labelledby="home-gallery-title">
+        <div className="lbk-container grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-[11px] tracking-[.16em] text-[#D6B47D]">LEBBEYK JOURNEY GALLERY / ÖZGÜN ARŞİV</p>
+            <h2 id="home-gallery-title" className="mt-5 font-editorial text-[clamp(3.4rem,6.5vw,8rem)] leading-[1.02]">Gözlerimizde kalan <span className="italic text-[#D8B984]">izler.</span></h2>
+            <p className="mt-6 max-w-xl text-sm leading-[1.95] text-[#D6C2A4]">Kâbe'den Mescid-i Nebevî'ye, Arafat'tan Hira'ya uzanan gerçek ziyaretlerimizin 16 sayfalık fotoğraf arşivi.</p>
+          </div>
+          <Link to="/yolculuk-galerisi" className="inline-flex items-center justify-center gap-3 rounded-2xl border border-[#D5B786]/45 bg-[#D2AF79]/10 px-6 py-5 text-sm font-semibold text-[#F5D6A1] transition-colors hover:bg-[#D2AF79]/20 lg:col-span-4">
+            <Images className="h-5 w-5"/> Yolculuk Galerisini Aç <ArrowUpRight className="h-4 w-4"/>
+          </Link>
+        </div>
+      </section>
 
       {/* CHAPTER 07 — GOOGLE TESTIMONIALS; FILTERING AND SOURCE DISCLOSED */}
       <GuestGoogleReviews />
