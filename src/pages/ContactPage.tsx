@@ -283,8 +283,7 @@ export function ContactPage() {
                         className="mt-0.5 h-4 w-4 accent-[#B8975A]"
                       />
                       <span>
-                        Kişisel verilerimin yalnızca talebime yanıt verilmesi amacıyla işlenmesini
-                        onaylıyorum.
+                        <Link to="/kvkk-aydinlatma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[#E2C28B]">KVKK Aydınlatma Metni</Link>'ni okudum ve kişisel verilerimin talebime yanıt verilmesi amacıyla işlenmesi hakkında bilgilendirildim. Bu beyan pazarlama izni değildir.
                       </span>
                     </label>
                     {fieldErrors.kvkkConsent && (
