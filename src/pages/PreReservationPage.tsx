@@ -5,6 +5,7 @@ import { SOURCE_FLIGHTS, localTodayIso } from '../data/lebbeykTourInventory';
 const availableFlights=SOURCE_FLIGHTS.filter(f=>f.departureDate>=localTodayIso()).sort((a,b)=>a.departureDate.localeCompare(b.departureDate));
 const months=[...new Set(availableFlights.map(f=>f.departureDate.slice(0,7)))];
 const monthName=(m:string)=>new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric'}).format(new Date(m+'-01T12:00:00'));
+const departureCityOf=(route:string)=>{const code=route.split('-')[0].toUpperCase(); return code==='ESB'?'Ankara':code==='SAW'||code==='İST'||code==='IST'?'İstanbul':'';};
 
 import { preReservationSchema, type SubmissionConfirmation } from '../lib/validation';
 import { PageMeta } from '../components/PageMeta';
@@ -27,14 +28,15 @@ export function PreReservationPage() {
     durationPreference: (['7-gun','10-gun','14-gun'].includes(searchParams.get('sure') || '') ? searchParams.get('sure') : 'esnek') as '7-gun' | '10-gun' | '14-gun' | 'esnek',
     travelerCount: initialTravelers,
     roomOccupancy: (['2-kisilik','3-kisilik','4-kisilik','aile-odasi'].includes(searchParams.get('oda') || '') ? searchParams.get('oda') : '2-kisilik') as '2-kisilik' | '3-kisilik' | '4-kisilik' | 'aile-odasi',
-    departureCity: 'İstanbul',
+    departureCity: flight ? departureCityOf(flight.departureRoute) : 'İstanbul',
     fullName: '',
     email: '',
     phone: '',
-    specialNotes: flight ? 'İlgilendiğim uçuş planı: ' + flight.id + ' · Hareket: ' + flight.departureDate + ' · ' + flight.days + ' gün. Uçuş, oda ve ücret bilgileri teyit edilecektir.' : '',
+    specialNotes: '',
     kvkkConsent: false,
   });
 
+  const currentFlight = SOURCE_FLIGHTS.find(item => item.id === formData.programSlug);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -216,7 +218,7 @@ export function PreReservationPage() {
                           id="pre-program"
                           value={formData.programSlug}
                           onChange={(e) =>
-                            setFormData((prev) => { const f=SOURCE_FLIGHTS.find(x=>x.id===e.target.value); return { ...prev, programSlug: e.target.value, preferredMonth:f?.departureDate.slice(0,7)||prev.preferredMonth, durationPreference: f && [7,10,14].includes(f.days) ? (String(f.days)+'-gun') as typeof prev.durationPreference : 'esnek' }; })
+                            setFormData((prev) => { const f=SOURCE_FLIGHTS.find(x=>x.id===e.target.value); return { ...prev, programSlug: e.target.value, preferredMonth:f?.departureDate.slice(0,7)||prev.preferredMonth, departureCity:f ? departureCityOf(f.departureRoute)||prev.departureCity:prev.departureCity, durationPreference: f && [7,10,14].includes(f.days) ? (String(f.days)+'-gun') as typeof prev.durationPreference : 'esnek' }; })
                           }
                           className="h-11 w-full border border-[#D7C5A5]/22 bg-[#0B0A09] px-3.5 text-sm text-[#F3ECE0]"
                         >
