@@ -16,7 +16,7 @@ const SECONDARY_ITEMS = [
   { to: '/umre-rehberi', label: 'Umre Rehberi Arşivi' },
   { to: '/yolculuk-merkezi?bolum=hazirlik', label: 'Hazırlık Merkezi' },
   { to: '/yolculuk-merkezi?bolum=ibadet', label: 'İbadet Rehberi' },
-  { to: '/yolculuk-merkezi?bolum=kutuphane', label: 'PDF Kütüphanesi' },
+  { to: '/umre-rehberi#lebbeyk-pdf-arsivi', label: 'PDF Yayınları' },
   { to: '/yolculuk-merkezi?bolum=atlas', label: 'Mekân Atlası' },
   { to: '/yolculuk-merkezi?bolum=plan', label: 'Yolculuğum' },
   { to: '/umre-takvimi', label: 'Umre Takvimi' },
