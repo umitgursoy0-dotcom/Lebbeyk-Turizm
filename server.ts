@@ -119,12 +119,13 @@ const STATIC_SITEMAP_ROUTES = [
   '/umre-takvimi',
   '/mekke-medine',
   '/ziyaret-noktalari',
-  '/konaklama',
   '/otellerimiz',
   '/basinda-biz',
   '/odullerimiz',
   '/hizmetler',
   '/umre-rehberi',
+  '/yolculuk-merkezi',
+  '/yolculuk-galerisi',
   '/rehberlerimiz',
   '/misafir-deneyimleri',
   '/hakkimizda',
@@ -140,6 +141,12 @@ async function createApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '64kb' }));
+
+  // Permanent redirects for retired duplicate addresses. Keep React Navigate
+  // fallbacks for hosts serving the Vite bundle without the Express layer.
+  app.get('/konaklama', (_req: Request, res: Response) => res.redirect(308, '/otellerimiz'));
+  app.get('/konaklama/:slug', (_req: Request, res: Response) => res.redirect(308, '/otellerimiz#konaklama-standartlari'));
+  app.get('/umre-programlari/:slug', (_req: Request, res: Response) => res.redirect(308, '/umre-programlari'));
 
   // Health & backend capability status (zero PII exposed)
   app.get('/api/health', (_req: Request, res: Response) => {
