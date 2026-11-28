@@ -132,6 +132,11 @@ const STATIC_SITEMAP_ROUTES = [
   '/sss',
   '/iletisim',
   '/kurumsal-belgeler',
+  '/kvkk-aydinlatma',
+  '/gizlilik-politikasi',
+  '/cerez-politikasi',
+  '/veri-sahibi-basvurusu',
+  '/on-rezervasyon-kosullari',
   '/program-karsilastir',
   '/on-rezervasyon',
 ];
