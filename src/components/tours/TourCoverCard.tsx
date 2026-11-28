@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, CheckCircle2, Plane, Clock3 } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, CheckCircle2, Plane, Clock3, GitCompareArrows } from 'lucide-react';
+import { useComparison } from '../../context/ComparisonContext';
 import type { SourceFlight } from '../../data/lebbeykTourInventory';
 import { BRAND_ASSETS } from '../../data/brandAssets';
 import { SiteMedia, alternatingTourCover } from '../media/SiteMedia';
@@ -9,6 +10,8 @@ const dateLabel = (iso: string) => dateFormatter.format(new Date(iso + 'T12:00:0
 
 export function TourCoverCard({ item, index, today }: { item: SourceFlight; index: number; today: string }) {
   const past = item.departureDate < today;
+  const { isSelected, toggleSlug, selectedSlugs } = useComparison();
+  const compared = isSelected(item.id);
   const coverIndex = Number(item.id.split('-').at(-1)) - 1;
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-[#B8975A]/20 bg-[#FFFCF6] shadow-[0_14px_40px_rgba(58,39,20,.06)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8975A]/45 hover:shadow-[0_22px_52px_rgba(58,39,20,.12)]">
@@ -55,6 +58,9 @@ export function TourCoverCard({ item, index, today }: { item: SourceFlight; inde
           </div>
         </div>
       </Link>
+      <button type="button" disabled={!compared && selectedSlugs.length>=3} onClick={()=>toggleSlug(item.id)} aria-pressed={compared} className={'mx-5 mb-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-35 sm:mx-6 sm:mb-6 ' + (compared ? 'border-[#80603A] bg-[#EAD8BE] text-[#5D3D1D]' : 'border-[#B8975A]/40 text-[#6C4E30] hover:bg-[#EFE4D1]')}>
+        <GitCompareArrows className="h-4 w-4"/> {compared ? 'Karşılaştırmadan Çıkar' : 'Karşılaştırmaya Ekle'}
+      </button>
     </article>
   );
 }
