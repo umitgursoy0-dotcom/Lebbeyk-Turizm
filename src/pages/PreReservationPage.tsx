@@ -33,7 +33,7 @@ export function PreReservationPage() {
     email: '',
     phone: '',
     specialNotes: '',
-    kvkkConsent: false,
+    privacyNoticeAcknowledged: false,
   });
 
   const currentFlight = SOURCE_FLIGHTS.find(item => item.id === formData.programSlug);
@@ -459,9 +459,9 @@ export function PreReservationPage() {
                         <label className="flex items-start gap-3 text-xs leading-relaxed text-[#D7C5A5]/85">
                           <input
                             type="checkbox"
-                            checked={formData.kvkkConsent}
+                            checked={formData.privacyNoticeAcknowledged}
                             onChange={(e) =>
-                              setFormData((prev) => ({ ...prev, kvkkConsent: e.target.checked }))
+                              setFormData((prev) => ({ ...prev, privacyNoticeAcknowledged: e.target.checked }))
                             }
                             className="mt-0.5 h-4 w-4 accent-[#B8975A]"
                           />
@@ -469,8 +469,8 @@ export function PreReservationPage() {
                             <Link to="/kvkk-aydinlatma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[#E2C28B]">KVKK Aydınlatma Metni</Link>'ni okudum; seyahat tercihi ve iletişim bilgilerimin ön talebin değerlendirilmesi için işlenmesi hakkında bilgilendirildim. Bu beyan ticari ileti izni değildir. <Link to="/on-rezervasyon-kosullari" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[#E2C28B]">Ön Rezervasyon Koşulları</Link>'nı da inceledim.
                           </span>
                         </label>
-                        {fieldErrors.kvkkConsent && (
-                          <p className="mt-1.5 text-xs text-red-300">{fieldErrors.kvkkConsent[0]}</p>
+                        {fieldErrors.privacyNoticeAcknowledged && (
+                          <p className="mt-1.5 text-xs text-red-300">{fieldErrors.privacyNoticeAcknowledged[0]}</p>
                         )}
                       </div>
                     </div>
