@@ -48,7 +48,7 @@ export function JourneyCompanionPage(){
    const hydrate=()=>{
      const permitted=getPrivacyChoice()?.functionalStorage===true;
      setStorageAllowed(permitted);
-     if(!permitted){setSaved(initial);return;}
+     if(!permitted){setSaved(initial);try{localStorage.removeItem(KEY);}catch{/* Storage unavailable */}return;}
      try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw) as Partial<Saved>;setSaved({tasks:Array.isArray(v.tasks)?v.tasks:[],flightId:typeof v.flightId==='string'?v.flightId:'',favorites:Array.isArray(v.favorites)?v.favorites:[],ravza:typeof v.ravza==='string'?v.ravza:'',ravzaNotes:typeof v.ravzaNotes==='string' ? v.ravzaNotes:''});}}catch{/* Storage unavailable */}
    };
    hydrate();setReady(true);
