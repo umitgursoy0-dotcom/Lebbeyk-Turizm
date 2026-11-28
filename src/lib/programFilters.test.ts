@@ -137,7 +137,7 @@ test('Zod validation enforces required Turkish rules for enquiries and pre-reser
     phone: '123',
     topic: 'program-bilgi',
     message: 'Kısa',
-    kvkkConsent: false,
+    privacyNoticeAcknowledged: false,
   });
   assert.equal(badContact.success, false);
 
@@ -147,7 +147,7 @@ test('Zod validation enforces required Turkish rules for enquiries and pre-reser
     phone: '+90 532 111 22 33',
     topic: 'program-bilgi',
     message: 'Aralık ayı için 2 kişilik umre programı hakkında bilgi almak istiyorum.',
-    kvkkConsent: true,
+    privacyNoticeAcknowledged: true,
   });
   assert.equal(goodContact.success, true);
 
@@ -162,7 +162,7 @@ test('Zod validation enforces required Turkish rules for enquiries and pre-reser
     email: 'fatma@example.com',
     phone: '+90 555 222 33 44',
     specialNotes: 'Yaşlı ebeveyn için yakın yürüme mesafesi tercih ediyoruz.',
-    kvkkConsent: true,
+    privacyNoticeAcknowledged: true,
   });
   assert.equal(goodPreRes.success, true);
 });
