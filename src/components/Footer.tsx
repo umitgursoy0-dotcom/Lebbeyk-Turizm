@@ -160,9 +160,24 @@ export function Footer() {
 
         <div className="flex flex-col gap-4 pt-8 font-mono text-[11px] leading-[1.7] tracking-[.07em] text-[#D7C5A5]/45 sm:flex-row sm:items-start sm:justify-between">
           <p>© {new Date().getFullYear()} LEBBEYK TURİZM · TÜM HAKLARI SAKLIDIR.</p>
-          <p className="max-w-[475px] sm:text-right">
-            3D mimari sahneler eğitim ve keşif amaçlı temsillerdir; ibadet yerine geçmez.
-          </p>
+          <a
+            href="https://www.gaseagency.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Designed by GASE Agency — ajansın web sitesini yeni sekmede aç"
+            className="group inline-flex min-h-11 items-center gap-3 self-start rounded-lg border border-transparent px-1 py-2 text-[#D7C5A5]/65 transition-colors hover:text-[#F3ECE0] focus-visible:border-[#B8975A] sm:self-auto"
+          >
+            <span className="whitespace-nowrap text-[10px] tracking-[.13em]">DESIGNED BY</span>
+            <img
+              src="/assets/lebbeyk/gase-agency-logo.svg"
+              alt="GASE Agency"
+              className="h-[15px] w-auto max-w-[150px] object-contain opacity-80 transition-opacity group-hover:opacity-100"
+              loading="lazy"
+              width="146"
+              height="15"
+            />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#B8975A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>
