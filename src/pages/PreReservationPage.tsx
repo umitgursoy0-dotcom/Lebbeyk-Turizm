@@ -450,7 +450,7 @@ export function PreReservationPage() {
                           onChange={(e) =>
                             setFormData((prev) => ({ ...prev, specialNotes: e.target.value }))
                           }
-                          placeholder="Yaşlı ebeveyn için yakın yürüme mesafesi, tekerlekli sandalye desteği, özel dönem soruları..."
+                          placeholder="Tercih ettiğiniz konaklama bölgesi veya programla ilgili genel sorularınız (sağlık, ilaç, kimlik ve pasaport bilgisi yazmayınız)..."
                           className="w-full border border-[#D7C5A5]/22 bg-[#0B0A09] p-3.5 text-sm text-[#F3ECE0]"
                         />
                       </div>
@@ -466,9 +466,7 @@ export function PreReservationPage() {
                             className="mt-0.5 h-4 w-4 accent-[#B8975A]"
                           />
                           <span>
-                            İletişim bilgilerimin yalnızca umre ön rezervasyon danışmanlığı
-                            kapsamında tarafıma dönüş yapılması amacıyla işlenmesini kabul ediyorum
-                            (KVKK Aydınlatma İlkesi).
+                            <Link to="/kvkk-aydinlatma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[#E2C28B]">KVKK Aydınlatma Metni</Link>'ni okudum; seyahat tercihi ve iletişim bilgilerimin ön talebin değerlendirilmesi için işlenmesi hakkında bilgilendirildim. Bu beyan ticari ileti izni değildir. <Link to="/on-rezervasyon-kosullari" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[#E2C28B]">Ön Rezervasyon Koşulları</Link>'nı da inceledim.
                           </span>
                         </label>
                         {fieldErrors.kvkkConsent && (
