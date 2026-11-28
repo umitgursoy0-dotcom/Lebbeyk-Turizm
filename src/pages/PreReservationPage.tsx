@@ -1,8 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
-import { PREFERRED_MONTH_OPTIONS, UMRAH_PROGRAMS } from '../data/programs';
-import { SOURCE_FLIGHTS } from '../data/lebbeykTourInventory';
+import { SOURCE_FLIGHTS, localTodayIso } from '../data/lebbeykTourInventory';
+const availableFlights=SOURCE_FLIGHTS.filter(f=>f.departureDate>=localTodayIso()).sort((a,b)=>a.departureDate.localeCompare(b.departureDate));
+const months=[...new Set(availableFlights.map(f=>f.departureDate.slice(0,7)))];
+const monthName=(m:string)=>new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric'}).format(new Date(m+'-01T12:00:00'));
+
 import { preReservationSchema, type SubmissionConfirmation } from '../lib/validation';
 import { PageMeta } from '../components/PageMeta';
 import { EditorialMasthead } from '../components/design/EditorialMasthead';
@@ -11,10 +14,10 @@ import { COMPANY_CONFIG } from '../data/companyConfig';
 export function PreReservationPage() {
   const [searchParams] = useSearchParams();
   const flight = SOURCE_FLIGHTS.find(item => item.id === searchParams.get('ucus'));
-  const initialProgram = flight ? 'ucus-talebi' : (searchParams.get('program') || UMRAH_PROGRAMS[1].slug);
+  const initialProgram = flight?.id || (searchParams.get('program') && (searchParams.get('program') === 'ozel-aile-grubu' || SOURCE_FLIGHTS.some(f=>f.id===searchParams.get('program'))) ? searchParams.get('program')! : 'ozel-aile-grubu');
   const initialMonth = searchParams.get('donem') && searchParams.get('donem') !== 'all'
     ? searchParams.get('donem')!
-    : '2026-12';
+    : flight?.departureDate.slice(0,7) || months[0] || '2027-01';
   const initialTravelers = Math.max(1, Number(searchParams.get('yolcu')) || 2);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -198,7 +201,7 @@ export function PreReservationPage() {
                 {step === 1 && (
                   <>
                     <h2 className="font-editorial text-3xl text-[#F3ECE0]">
-                      01. Program Kurgusu ve Dönem Tercihi
+                      01. Uçuş Planı ve Dönem Tercihi
                     </h2>
                     {flight && <div className="rounded-xl border border-[#B8975A]/35 bg-[#C5A170]/10 p-4 text-sm leading-relaxed text-[#E5D0AE]">
                       <strong className="text-[#ECD4AA]">Seçilen uçuş:</strong> {flight.id} · {flight.departureDate} · {flight.days} gün.
@@ -207,23 +210,19 @@ export function PreReservationPage() {
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div className="sm:col-span-2">
                         <label htmlFor="pre-program" className="block text-xs text-[#D7C5A5]/80 mb-2">
-                          İlgilendiğiniz Program Kurgusu
+                          İlgilendiğiniz Uçuş Planı
                         </label>
                         <select
                           id="pre-program"
                           value={formData.programSlug}
                           onChange={(e) =>
-                            setFormData((prev) => ({ ...prev, programSlug: e.target.value }))
+                            setFormData((prev) => { const f=SOURCE_FLIGHTS.find(x=>x.id===e.target.value); return { ...prev, programSlug: e.target.value, preferredMonth:f?.departureDate.slice(0,7)||prev.preferredMonth, durationPreference: f && [7,10,14].includes(f.days) ? (String(f.days)+'-gun') as typeof prev.durationPreference : 'esnek' }; })
                           }
                           className="h-11 w-full border border-[#D7C5A5]/22 bg-[#0B0A09] px-3.5 text-sm text-[#F3ECE0]"
                         >
-                          {UMRAH_PROGRAMS.map((p) => (
-                            <option key={p.slug} value={p.slug}>
-                              {p.title} ({p.durationDays} Gün)
-                            </option>
-                          ))}
-                          <option value="ucus-talebi">Tarih ve kodu seçilmiş uçuş planı</option>
                           <option value="ozel-aile-grubu">Özel Aile / Grup Talebi</option>
+                          {availableFlights.map(f=><option key={f.id} value={f.id}>{f.departureDate} · {f.days} gün · {f.departureRoute} ({f.id})</option>)}
+                          {flight && !availableFlights.some(f=>f.id===flight.id) && <option value={flight.id}>{flight.departureDate} · {flight.days} gün (geçmiş plan)</option>}
                         </select>
                       </div>
 
@@ -239,11 +238,8 @@ export function PreReservationPage() {
                           }
                           className="h-11 w-full border border-[#D7C5A5]/22 bg-[#0B0A09] px-3.5 text-sm text-[#F3ECE0]"
                         >
-                          {PREFERRED_MONTH_OPTIONS.filter((o) => o.value !== 'all').map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </option>
-                          ))}
+                          {months.map(m=><option key={m} value={m}>{monthName(m)}</option>)}
+                          {formData.preferredMonth && !months.includes(formData.preferredMonth) && <option value={formData.preferredMonth}>{monthName(formData.preferredMonth)}</option>}
                         </select>
                       </div>
 
