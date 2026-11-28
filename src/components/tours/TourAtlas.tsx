@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays, RotateCcw, Search, SlidersHoriz
 import { SOURCE_FLIGHTS, localTodayIso } from '../../data/lebbeykTourInventory';
 import { BRAND_ASSETS } from '../../data/brandAssets';
 import { TourCoverCard } from './TourCoverCard';
+import { useComparison } from '../../context/ComparisonContext';
 
 function getMonth(iso: string) { return iso.slice(0, 7); }
 function norm(v: string) { return v.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -18,6 +19,7 @@ const CARRIERS = [...new Set(SOURCE_FLIGHTS.map((x) => x.carrier).filter((x):x i
  * concepts. The flight information is source-transcribed, not booking inventory.
  */
 export function TourAtlas() {
+  const { selectedSlugs } = useComparison();
   const [query, setQuery] = useState('');
   const [month, setMonth] = useState('all');
   const [duration, setDuration] = useState('all');
@@ -146,6 +148,10 @@ export function TourAtlas() {
           </label>
         </div>
 
+        {selectedSlugs.length>0&&<div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#B8975A]/40 bg-[#EAE0CD] px-6 py-4">
+          <p className="text-sm text-[#60442B]"><strong>{selectedSlugs.length}/3 tur</strong> karşılaştırmak için seçildi.</p>
+          <Link to="/program-karsilastir" className="inline-flex items-center gap-2 rounded-xl bg-[#7F5D35] px-5 py-3 text-xs font-semibold text-white">Turları Karşılaştır <ArrowUpRight className="h-4 w-4"/></Link>
+        </div>}
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
           {visible.length ? visible.map((item,index)=><TourCoverCard key={item.id} item={item} index={index} today={today}/>) : (
             <div className="py-24 text-center sm:col-span-2 xl:col-span-4">
