@@ -4,6 +4,7 @@ import { LEBBEYK_SOCIAL_LINKS, type LebbeykSocialPlatform } from '../data/social
 import { COMPANY_CONFIG } from '../data/companyConfig';
 import { BRAND_ASSETS } from '../data/brandAssets';
 import { AppStoreBadges } from './app/AppStoreBadges';
+import { openPrivacyPreferences } from './privacy/PrivacyPreferences';
 
 const FOOTER_COLUMNS = [
   {
@@ -158,6 +159,16 @@ export function Footer() {
           <AppStoreBadges compact className="lg:max-w-[500px] lg:justify-end" />
         </div>
 
+        <nav aria-label="Hukuki bilgilendirmeler" className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-[#D7C5A5]/15 py-7">
+          {[
+            {to:"/kvkk-aydinlatma",label:"KVKK Aydınlatma"},
+            {to:"/gizlilik-politikasi",label:"Gizlilik Politikası"},
+            {to:"/cerez-politikasi",label:"Çerez Politikası"},
+            {to:"/veri-sahibi-basvurusu",label:"Veri Sahibi Başvurusu"},
+            {to:"/on-rezervasyon-kosullari",label:"Ön Rezervasyon Koşulları"},
+          ].map(link=><Link key={link.to} to={link.to} className="text-[11px] text-[#D7C5A5]/70 transition-colors hover:text-[#D8B780]">{link.label}</Link>)}
+          <button type="button" onClick={openPrivacyPreferences} className="inline-flex items-center gap-2 text-[11px] text-[#D8B780] underline underline-offset-4">Gizlilik Tercihleri</button>
+        </nav>
         <div className="flex flex-col gap-4 pt-8 font-mono text-[11px] leading-[1.7] tracking-[.07em] text-[#D7C5A5]/45 sm:flex-row sm:items-start sm:justify-between">
           <p>© {new Date().getFullYear()} LEBBEYK TURİZM · TÜM HAKLARI SAKLIDIR.</p>
           <a
