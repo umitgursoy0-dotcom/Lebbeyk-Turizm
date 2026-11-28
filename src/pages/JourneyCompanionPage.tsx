@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MapPin, Plane, Printer, Search } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
+import { getPrivacyChoice, openPrivacyPreferences } from '../components/privacy/PrivacyPreferences';
 import { GUIDE_ARTICLES } from '../data/editorialContent';
 import { SACRED_PLACES } from '../data/sacredPlaces';
 import { SOURCE_FLIGHTS, localTodayIso } from '../data/lebbeykTourInventory';
@@ -38,12 +39,23 @@ export function JourneyCompanionPage(){
  useEffect(()=>{const v=new URLSearchParams(location.search).get('bolum');if(tabs.some(t=>t[0]===v))setTab(v as Tab);},[location.search]);
  const [saved,setSaved]=useState<Saved>(initial);
  const [ready,setReady]=useState(false);
+ const [storageAllowed,setStorageAllowed]=useState(false);
  const [query,setQuery]=useState('');
  const [city,setCity]=useState<'all'|'Mekke'|'Medine'>('all');
  const [resource,setResource]=useState(resources[0].id);
  const [selectedPlace,setSelectedPlace]=useState(SACRED_PLACES[0]?.slug||'');
- useEffect(()=>{try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw) as Partial<Saved>;setSaved({tasks:Array.isArray(v.tasks)?v.tasks:[],flightId:typeof v.flightId==='string'?v.flightId:'',favorites:Array.isArray(v.favorites)?v.favorites:[],ravza:typeof v.ravza==='string'?v.ravza:'',ravzaNotes:typeof v.ravzaNotes==='string'?v.ravzaNotes:''});}}catch{ /* Storage may be disabled */ }setReady(true);},[]);
- useEffect(()=>{if(!ready)return;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{ /* keep session state */ }},[ready,saved]);
+ useEffect(()=>{
+   const hydrate=()=>{
+     const permitted=getPrivacyChoice()?.functionalStorage===true;
+     setStorageAllowed(permitted);
+     if(!permitted){setSaved(initial);return;}
+     try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw) as Partial<Saved>;setSaved({tasks:Array.isArray(v.tasks)?v.tasks:[],flightId:typeof v.flightId==='string'?v.flightId:'',favorites:Array.isArray(v.favorites)?v.favorites:[],ravza:typeof v.ravza==='string'?v.ravza:'',ravzaNotes:typeof v.ravzaNotes==='string' ? v.ravzaNotes:''});}}catch{/* Storage unavailable */}
+   };
+   hydrate();setReady(true);
+   window.addEventListener('lebbeyk:privacy-changed',hydrate);
+   return()=>window.removeEventListener('lebbeyk:privacy-changed',hydrate);
+ },[]);
+ useEffect(()=>{if(!ready||!storageAllowed)return;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{/* Keep temporary session state */}},[ready,storageAllowed,saved]);
  const update=(value:Partial<Saved>)=>setSaved(p=>({...p,...value}));
  const choose=(value:Tab)=>{setTab(value);window.history.replaceState(null,'',window.location.pathname+'?bolum='+value);};
  const toggle=(task:string)=>update({tasks:saved.tasks.includes(task)?saved.tasks.filter(t=>t!==task):[...saved.tasks,task]});
@@ -61,7 +73,8 @@ export function JourneyCompanionPage(){
     <div className="lbk-container">
       <p className="micro-kicker text-[#855D31]">LEBBEYK / KİŞİSEL DİJİTAL REHBER</p>
       <h1 className="mt-5 max-w-[1050px] font-editorial text-[clamp(3.7rem,7vw,8rem)] leading-[.98]">Yolculuğunuzun <em className="text-[#987347]">yanı başında.</em></h1>
-      <p className="mt-7 max-w-[750px] text-base leading-[1.85] text-[#65513E]">Umre öncesi hazırlık, ibadet adımları, kutsal mekân bilgileri ve seçtiğiniz yolculuk tek bir yerde. İşaretlediğiniz hazırlıklar yalnızca bu tarayıcıda saklanır.</p>
+      <p className="mt-7 max-w-[750px] text-base leading-[1.85] text-[#65513E]">Umre öncesi hazırlık, ibadet adımları, kutsal mekân bilgileri ve seçtiğiniz yolculuk tek bir yerde. Hazırlıklarınızı bu oturumda kullanabilirsiniz. Kalıcı kaydetmek için isteğe bağlı cihaz depolamasını açabilirsiniz.</p>
+      <button type="button" onClick={openPrivacyPreferences} className="mt-5 inline-flex items-center gap-2 border-b border-[#967447] pb-1 text-xs font-semibold text-[#815D34]">{storageAllowed?'Cihazda kaydetme açık — tercihi düzenle':'Cihazda kaydetmeyi isteğe bağlı etkinleştir'} <ArrowUpRight className="h-3.5 w-3.5"/></button>
       <div className="lbk-glass lbk-glass--champagne mt-8 inline-flex flex-wrap items-center gap-5 px-5 py-4"><div className="h-2 w-52 overflow-hidden rounded-full bg-[#CCB99D]"><div className="h-full rounded-full bg-[#A07840] transition-all" style={{width:percent+'%'}}/></div><span className="font-mono text-xs text-[#795735]">HAZIRLIK %{percent}</span></div>
     </div>
    </section>
