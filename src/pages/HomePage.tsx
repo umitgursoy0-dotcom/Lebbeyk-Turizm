@@ -13,7 +13,7 @@ import { BrandTrustChapter } from '../components/home/BrandTrustChapter';
 import { GuestGoogleReviews } from '../components/home/GuestGoogleReviews';
 import { AppPromoSection } from '../components/home/AppPromoSection';
 import {
-  WhyLebbeykChapter, ServiceGalleryChapter, JourneyStepsChapter, GuestInterviewTeaser,
+  WhyLebbeykChapter, JourneyStepsChapter,
 } from '../components/home/HomeEditorialEnhancements';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -144,8 +144,7 @@ export function HomePage() {
          ===================================================================== */}
       <EditorialProgramCollection />
 
-      {/* CHAPTER 06 — SERVICE ATLAS AND THE FIVE-STAGE UMRAH JOURNEY */}
-      <ServiceGalleryChapter />
+      {/* CHAPTER 06 — FIVE-STAGE UMRAH PREPARATION JOURNEY */}
       <JourneyStepsChapter />
 
       <section className="relative overflow-hidden border-y border-[#B8975A]/25 bg-[#23180F] py-20 text-[#F6EBDD] lg:py-28" aria-labelledby="home-gallery-title">
@@ -164,8 +163,7 @@ export function HomePage() {
       {/* CHAPTER 07 — GOOGLE TESTIMONIALS; FILTERING AND SOURCE DISCLOSED */}
       <GuestGoogleReviews />
 
-      {/* CHAPTER 08 — VIDEO INTERVIEW TEASER; REAL FOOTAGE ONLY WHEN VERIFIED */}
-      <GuestInterviewTeaser />
+      {/* Interview videos are presented once in the cinematic documentary closing chapter. */}
 
       {/* CHAPTER 09 — HOTEL PORTFOLIO, VERIFIED AWARD AND PUBLISHED PRESS */}
       <BrandTrustChapter />
