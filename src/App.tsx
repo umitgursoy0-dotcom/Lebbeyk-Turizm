@@ -25,6 +25,7 @@ import { CompareProgramsPage } from './pages/CompareProgramsPage';
 import { PreReservationPage } from './pages/PreReservationPage';
 import { JourneyCompanionPage } from './pages/JourneyCompanionPage';
 import { JourneyGalleryPage } from './pages/JourneyGalleryPage';
+import { LegalPage } from './pages/LegalPage';
 
 function NotFoundPage() {
   return (
@@ -106,6 +107,11 @@ export default function App() {
             <Route path="/iletisim" element={<ContactPage />} />
             {/* 15 Kurumsal Belgeler */}
             <Route path="/kurumsal-belgeler" element={<CorporateDocumentsPage />} />
+            <Route path="/kvkk-aydinlatma" element={<LegalPage kind="kvkk" />} />
+            <Route path="/gizlilik-politikasi" element={<LegalPage kind="gizlilik" />} />
+            <Route path="/cerez-politikasi" element={<LegalPage kind="cerez" />} />
+            <Route path="/veri-sahibi-basvurusu" element={<LegalPage kind="basvuru" />} />
+            <Route path="/on-rezervasyon-kosullari" element={<LegalPage kind="on-rezervasyon-kosullari" />} />
             {/* 16 Program Karşılaştırma */}
             <Route path="/program-karsilastir" element={<CompareProgramsPage />} />
             {/* 17 Ön Rezervasyon */}
