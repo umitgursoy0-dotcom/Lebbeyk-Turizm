@@ -17,7 +17,7 @@ export function ContactPage() {
       | 'kurumsal-isbirligi'
       | 'diger',
     message: '',
-    kvkkConsent: false,
+    privacyNoticeAcknowledged: false,
   });
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
@@ -150,7 +150,7 @@ export function ContactPage() {
                       phone: '',
                       topic: 'program-bilgi',
                       message: '',
-                      kvkkConsent: false,
+                      privacyNoticeAcknowledged: false,
                     });
                   }}
                   className="border border-[#D7C5A5]/30 px-5 py-2.5 text-xs text-[#F3ECE0]"
@@ -276,9 +276,9 @@ export function ContactPage() {
                     <label className="flex items-start gap-3 text-xs leading-relaxed text-[#D7C5A5]/85">
                       <input
                         type="checkbox"
-                        checked={formData.kvkkConsent}
+                        checked={formData.privacyNoticeAcknowledged}
                         onChange={(e) =>
-                          setFormData((p) => ({ ...p, kvkkConsent: e.target.checked }))
+                          setFormData((p) => ({ ...p, privacyNoticeAcknowledged: e.target.checked }))
                         }
                         className="mt-0.5 h-4 w-4 accent-[#B8975A]"
                       />
@@ -286,8 +286,8 @@ export function ContactPage() {
                         <Link to="/kvkk-aydinlatma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-[#E2C28B]">KVKK Aydınlatma Metni</Link>'ni okudum ve kişisel verilerimin talebime yanıt verilmesi amacıyla işlenmesi hakkında bilgilendirildim. Bu beyan pazarlama izni değildir.
                       </span>
                     </label>
-                    {fieldErrors.kvkkConsent && (
-                      <p className="mt-1.5 text-xs text-red-300">{fieldErrors.kvkkConsent[0]}</p>
+                    {fieldErrors.privacyNoticeAcknowledged && (
+                      <p className="mt-1.5 text-xs text-red-300">{fieldErrors.privacyNoticeAcknowledged[0]}</p>
                     )}
                   </div>
                 </div>
