@@ -170,7 +170,7 @@ export function AccommodationPage() {
             </p>
           </div>
 
-          <div className="mt-12 border-t border-[#886A4A]/25">
+          <div id="konaklama-standartlari" className="mt-12 scroll-mt-28 border-t border-[#886A4A]/25">
             {standards.map((standard, index) => (
               <article key={standard.id} data-motion-reveal className="group grid gap-6 border-b border-[#886A4A]/25 py-11 lg:grid-cols-12 lg:items-start lg:gap-10 lg:py-14">
                 <div className="lg:col-span-1">
@@ -189,13 +189,9 @@ export function AccommodationPage() {
                     {standard.suitabilityTags.map((tag) => <span key={tag} className="text-xs text-[#7A624A]">{tag}</span>)}
                   </div>
                 </div>
-                <Link
-                  to={'/konaklama/' + standard.slug}
-                  aria-label={standard.name + ' kriterlerini incele'}
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#8C6B45]/50 text-[#63401F] transition-transform hover:translate-x-1 lg:col-span-1 lg:justify-self-end"
-                >
-                  <ArrowUpRight className="h-5 w-5" />
-                </Link>
+                <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#8C6B45]/35 text-[#967044] lg:col-span-1 lg:justify-self-end">
+                  <Building2 className="h-5 w-5" />
+                </span>
               </article>
             ))}
           </div>
