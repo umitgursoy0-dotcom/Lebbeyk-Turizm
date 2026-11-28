@@ -31,7 +31,7 @@ export const contactEnquirySchema = z
       .min(12, 'Lütfen talebinizi en az 12 karakterle açıklayın.')
       .max(2000, 'Mesajınız 2000 karakteri aşamaz.'),
     kvkkConsent: z.literal(true, {
-      message: 'Devam etmek için KVKK aydınlatma onayını işaretlemeniz gerekir.',
+      message: 'Devam etmek için KVKK aydınlatmasını okuduğunuzu belirtiniz.',
     }),
   })
   .strict();
@@ -62,7 +62,7 @@ export const preReservationSchema = z
       .regex(turkishPhoneRegex, 'Lütfen ulaşılabilir bir telefon numarası girin.'),
     specialNotes: z.string().trim().max(1500, 'Özel notlar 1500 karakteri aşamaz.').optional().default(''),
     kvkkConsent: z.literal(true, {
-      message: 'Ön kayıt talebi için KVKK aydınlatma onayı gereklidir.',
+      message: 'Ön kayıt talebi için KVKK aydınlatma metnini okuduğunuzu belirtiniz.',
     }),
   })
   .strict();
