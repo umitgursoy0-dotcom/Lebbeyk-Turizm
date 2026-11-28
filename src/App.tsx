@@ -1,16 +1,14 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { ComparisonProvider } from './context/ComparisonContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { ProgramsPage } from './pages/ProgramsPage';
 import { FlightJourneyDetailPage } from './pages/FlightJourneyDetailPage';
-import { ProgramDetailPage } from './pages/ProgramDetailPage';
 import { CalendarPage } from './pages/CalendarPage';
 import { MakkahMadinahPage } from './pages/MakkahMadinahPage';
 import { SacredPlacesPage } from './pages/SacredPlacesPage';
 import { SacredPlaceDetailPage } from './pages/SacredPlaceDetailPage';
 import { AccommodationPage } from './pages/AccommodationPage';
-import { HotelDetailPage } from './pages/HotelDetailPage';
 import { HotelPropertyDetailPage } from './pages/HotelPropertyDetailPage';
 import { PressPage } from './pages/PressPage';
 import { AwardsPage } from './pages/AwardsPage';
@@ -67,7 +65,8 @@ export default function App() {
             {/* 02 Umre Programları */}
             <Route path="/umre-programlari" element={<ProgramsPage />} />
             {/* 03 Program Detayı */}
-            <Route path="/umre-programlari/:slug" element={<ProgramDetailPage />} />
+            {/* Legacy prototype URLs now consolidate into the current source-flight tour atlas. */}
+          <Route path="/umre-programlari/:slug" element={<Navigate to="/umre-programlari" replace />} />
             <Route path="/ucus-programlari/:id" element={<FlightJourneyDetailPage />} />
             {/* 04 Umre Takvimi */}
             <Route path="/umre-takvimi" element={<CalendarPage />} />
@@ -78,9 +77,9 @@ export default function App() {
             {/* 18 Ziyaret Noktası Detayı */}
             <Route path="/ziyaret-noktalari/:slug" element={<SacredPlaceDetailPage />} />
             {/* 07 Konaklama */}
-            <Route path="/konaklama" element={<AccommodationPage />} />
+            <Route path="/konaklama" element={<Navigate to="/otellerimiz" replace />} />
             {/* 19 Otel Detayı */}
-            <Route path="/konaklama/:slug" element={<HotelDetailPage />} />
+            <Route path="/konaklama/:slug" element={<Navigate to="/otellerimiz#konaklama-standartlari" replace />} />
             {/* Named and source-verified hotel inventory — separate from planning standards */}
             <Route path="/otellerimiz" element={<AccommodationPage />} />
             <Route path="/otellerimiz/:slug" element={<HotelPropertyDetailPage />} />
