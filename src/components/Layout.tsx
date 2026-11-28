@@ -6,6 +6,7 @@ import { SandAtmosphere } from './motion/SandAtmosphere';
 import { SandCursor } from './motion/SandCursor';
 import { SocialDock } from './SocialDock';
 import { Footer } from './Footer';
+import { PrivacyPreferences } from './privacy/PrivacyPreferences';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
@@ -38,6 +39,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
+      <PrivacyPreferences />
       <Footer />
     </div>
   );
