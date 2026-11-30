@@ -373,7 +373,8 @@ button:disabled { cursor: not-allowed; }
   html.lbk-custom-cursor .lbk-privacy-surface * {
     cursor: default !important;
   }
-  html.lbk-custom-cursor .lbk-privacy-surface :is(a, button, label, input[type="checkbox"]) {
+  html.lbk-custom-cursor .lbk-privacy-surface :is(a, button, label, input[type="checkbox"]),
+  html.lbk-custom-cursor .lbk-privacy-surface :is(a, button, label) * {
     cursor: pointer !important;
   }
 }
