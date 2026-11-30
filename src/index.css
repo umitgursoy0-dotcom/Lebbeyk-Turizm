@@ -366,6 +366,25 @@ button:disabled { cursor: not-allowed; }
     cursor: auto !important;
   }
 }
+/* Native pointer zone for privacy choices: custom canvas intentionally sits
+   behind dialogs and should not hide pointer or clickable affordances. */
+@media (hover: hover) and (pointer: fine) {
+  html.lbk-custom-cursor .lbk-privacy-surface,
+  html.lbk-custom-cursor .lbk-privacy-surface * {
+    cursor: default !important;
+  }
+  html.lbk-custom-cursor .lbk-privacy-surface :is(a, button, label, input[type="checkbox"]) {
+    cursor: pointer !important;
+  }
+}
+.lbk-privacy-surface { pointer-events: auto; }
+.lbk-privacy-surface button:focus-visible,
+.lbk-privacy-surface a:focus-visible,
+.lbk-privacy-surface input:focus-visible {
+  outline: 2px solid #E0C58E;
+  outline-offset: 3px;
+}
+
 /* LEBBEYK SANDSTONE GLASS SYSTEM
    Scoped components only: no full-page glass and no blur on imagery.
    Solid fallback is first, translucent surface comes second. */
